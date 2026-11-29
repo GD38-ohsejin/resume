@@ -137,6 +137,17 @@ details code{background:var(--chip);padding:1px 6px;border-radius:4px;font-size:
         <li>아래 <b>회사별 링크 만들기</b>에서 지원하는 회사마다 링크를 만들어 보내면, 그 링크로 들어온 열람이 회사별로 정리돼요.</li>
       </ol>
     </details>
+    <details style="margin-top:8px">
+      <summary>스팀 라이브러리 연동 (선택)</summary>
+      <ol>
+        <li><a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener">steamcommunity.com/dev/apikey</a>에서 스팀 웹 API 키를 받습니다. 도메인 칸에는 <code>gd38-ohsejin.github.io</code>를 적으면 됩니다.</li>
+        <li>스팀 <b>프로필 → 프로필 편집 → 개인정보 설정</b>에서 <b>게임 세부 정보</b>를 <b>공개</b>로 바꿉니다. 비공개면 목록을 받아올 수 없어요.</li>
+        <li>Apps Script 왼쪽 <b>프로젝트 설정(톱니바퀴) → 스크립트 속성</b>에 두 개를 추가합니다: <code>STEAM_API_KEY</code> = 받은 키, <code>STEAM_ID</code> = 17자리 스팀 ID(7656…) 또는 프로필 주소의 사용자 지정 이름. 키는 코드나 GitHub에 적지 마세요.</li>
+        <li>편집기 위쪽 함수 선택에서 <b>steamTest</b>를 골라 <b>실행</b>합니다. 처음엔 외부 접속 권한을 묻는데 허용하고, 실행 로그에 게임 목록이 나오면 성공입니다.</li>
+        <li><b>배포 → 배포 관리 → 수정(연필) → 버전: 새 버전 → 배포</b>로 반영합니다. 주소는 그대로예요.</li>
+        <li>이제 홈페이지 <b>게임 플레이 경험</b>에서 목록에 있는 게임에 스팀 플레이 시간이 붙고, 10시간이 넘으면 <b>10시간 이상</b>에 자동으로 들어갑니다. 목록에 없는 스팀 게임은 <b>보류</b> 칸에 모이고 통계에는 들어가지 않아요. 스팀 정보는 1시간마다 새로 받습니다.</li>
+      </ol>
+    </details>
   </section>
 
   <section class="card" aria-labelledby="h-link">
