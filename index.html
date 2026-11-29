@@ -134,19 +134,6 @@ a:hover,a:active{color:#1a3866}
 .gmore:hover{border-color:#181d26}
 .gmore[hidden]{display:none}
 .gtag.st{background:#eef1f5;color:#333840;font-variant-numeric:tabular-nums}
-.ghold{display:flex;flex-direction:column;gap:12px;margin-top:40px;padding:24px 28px;border:1px dashed #c9cdd3;border-radius:8px;background:#f8fafc}
-.ghold[hidden]{display:none}
-.ghold-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
-.ghold-t{margin:0;display:flex;align-items:baseline;gap:8px;font-size:20px;font-weight:600;letter-spacing:-0.01em;color:#181d26}
-.ghold-t span{font-size:14px;font-weight:500;color:#5b616b;font-variant-numeric:tabular-nums}
-.ghold-src{font-size:12px;color:#5b616b}
-.ghold-d{margin:0;font-size:14px;color:#41454d;line-height:1.6}
-.hlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:32px;border-top:1px solid #c9cdd3}
-.hitem{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #dddddd}
-.hitem[hidden]{display:none}
-.hname{font-size:15px;font-weight:500;color:#181d26;min-width:0;overflow-wrap:anywhere}
-.htime{flex:none;font-size:12px;color:#5b616b;font-variant-numeric:tabular-nums}
-@media (max-width:720px){.ghold{padding:20px 16px}}
 .about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;min-height:calc(100vh - 72px);padding:48px 0;scroll-snap-align:start}
 .dlg-bg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0.5);animation:dlgFade .35s ease both}
 .dlg{animation:dlgRise .45s cubic-bezier(.2,.7,.2,1) both;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:20px;padding:32px;background:#ffffff;border:1px solid #dddddd;border-radius:8px;box-shadow:0 16px 48px rgba(24,29,38,0.24)}
@@ -400,12 +387,6 @@ a:hover,a:active{color:#1a3866}
       <p class="gempty" id="gempty" hidden>이 조건에 맞는 게임이 없어요.</p>
       <button type="button" class="gmore" id="gmore" hidden data-click="플레이 경험 · 더 보기">더 보기</button>
     </div>
-    <div class="ghold" id="ghold" hidden data-track="플레이 경험 · 보류" data-skip="431960,363890,837510,993090,1812620,2674810,3065170,3081410,2738000,2074930,1952120,4003800,1836450,961440,2062120,2814870,1034140,1129540,2651410,958260,557180,1239020">
-      <div class="ghold-h"><h3 class="ghold-t">보류<span id="hcount"></span></h3><span class="ghold-src" id="hsrc"></span></div>
-      <p class="ghold-d">스팀에서 5시간 이상 플레이했지만 아직 장르를 나누지 않은 게임입니다. 위 통계에는 들어가지 않습니다.</p>
-      <ul class="hlist" id="hlist"></ul>
-      <button type="button" class="gmore" id="hmore" hidden data-click="플레이 경험 · 보류 더 보기">더 보기</button>
-    </div>
   </div>
 </section>
 <section id="projects-sec" style="border-top:1px solid #dddddd">
@@ -635,22 +616,6 @@ a:hover,a:active{color:#1a3866}
       gf.querySelector('.gsub').textContent = '전체 ' + tot + '개 중 ' + pct + '%';
       var a = lab + ' ' + h10 + '개, 전체 ' + tot + '개 중 ' + pct + '%'; gf.setAttribute('aria-label', a); gf.setAttribute('title', a);
     }
-    var skip = {}; (document.getElementById('ghold').getAttribute('data-skip') || '').split(',').forEach(function(x){ if (x) skip[x] = 1; });
-    var rest = d.games.filter(function(g){ return !used[g.appid] && !skip[g.appid] && g.minutes >= 300; });   // 5시간 미만은 보류에도 표시하지 않음
-    if (!rest.length) return;
-    var box = document.getElementById('ghold'), hl = document.getElementById('hlist'), hm = document.getElementById('hmore'), HL = 12, open = false;
-    rest.forEach(function(g){
-      var li = document.createElement('li'); li.className = 'hitem';
-      var a = document.createElement('span'); a.className = 'hname'; a.textContent = g.name;
-      var b = document.createElement('span'); b.className = 'htime'; b.textContent = hrs(g.minutes);
-      li.appendChild(a); li.appendChild(b); hl.appendChild(li);
-    });
-    document.getElementById('hcount').textContent = rest.length + '개';
-    if (d.updated) { var dt = new Date(d.updated); if (!isNaN(dt)) document.getElementById('hsrc').textContent = '스팀 플레이 시간 기준 · ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 갱신'; }
-    function hr(){ [].forEach.call(hl.children, function(li, i){ li.hidden = !open && i >= HL; }); hm.hidden = open || rest.length <= HL; if (!hm.hidden) hm.textContent = '더 보기 (+' + (rest.length - HL) + ')'; }
-    hm.addEventListener('click', function(){ open = true; hr(); });
-    hr();
-    box.hidden = false;
   }).catch(function(){});
 })();
 (function(){
