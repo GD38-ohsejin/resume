@@ -393,7 +393,8 @@ a:hover,a:active{color:#1a3866}
       </div>
       <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
     </a>
-<a data-rv id="pr02" href="#pd02" class="proj" data-track="프로젝트 목록 02 · CYBER KNIGHT" data-click="프로젝트 02 자세히 보기 · CYBER KNIGHT">
+<a data-rv id="pr02" href="#pd02" class="proj has-bg" data-track="프로젝트 목록 02 · CYBER KNIGHT" data-click="프로젝트 02 자세히 보기 · CYBER KNIGHT">
+      <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="cyberknight-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
       <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
         <div class="eyebrow" style="color:#41454d;min-width:32px">02</div>
         <div style="display:flex;flex-direction:column;gap:8px">
@@ -642,10 +643,10 @@ a:hover,a:active{color:#1a3866}
     var proj = v.closest('.proj') || v;
     if (still || !('IntersectionObserver' in window)) { proj.classList.add('is-on'); v.preload = 'auto'; if (!still) v.play().catch(function(){}); return; }
     var loaded = false, shown = false;
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !loaded) { loaded = true; v.preload = 'auto'; v.load(); } }); }, { rootMargin: '100% 0px' }).observe(v);
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !loaded && !shown) { loaded = true; v.preload = 'auto'; v.load(); } }); }, { rootMargin: '100% 0px' }).observe(v);
     new IntersectionObserver(function(es){ es.forEach(function(e){
       var on = e.intersectionRatio >= 0.6;
-      if (on && !shown) { shown = true; try { v.currentTime = 0; } catch (x) {} v.play().catch(function(){}); proj.classList.add('is-on'); }
+      if (on && !shown) { shown = true; if (!loaded) { loaded = true; v.preload = 'auto'; } try { v.currentTime = 0; } catch (x) {} v.play().catch(function(){}); proj.classList.add('is-on'); }
       else if (!on && shown) { shown = false; v.pause(); proj.classList.remove('is-on'); }
     }); }, { threshold: [0, 0.6] }).observe(proj);
   });
