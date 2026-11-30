@@ -102,12 +102,12 @@ a:hover,a:active{color:#1a3866}
 .proj.has-bg.is-on *{transition:color 1.4s ease,border-color 1.4s ease}
 .proj.has-bg.is-on .eyebrow,.proj.has-bg.is-on .drow-k{color:rgba(255,255,255,.72)!important}
 .proj.has-bg.is-on .ptitle,.proj.has-bg.is-on .drow-v{color:#ffffff!important}
-.proj.has-bg.is-on .drow{border-color:rgba(255,255,255,.22)!important}
+.proj.has-bg.is-on .drow{border-color:transparent!important}
 .proj{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:clamp(14px,3vh,36px);padding:clamp(16px,3vh,40px) 0 calc(46px + clamp(12px,3vh,32px))}
 .phead{display:flex;align-items:baseline;gap:32px;min-width:0}
 .pcard{display:flex;flex-direction:column;gap:inherit;min-width:0}
-.proj.has-bg .pcard{align-self:flex-start;max-width:1064px;margin:0 -32px;padding:clamp(18px,3vh,32px) 32px;border-radius:14px;background:rgba(10,14,12,0);border:1px solid transparent;transition:background-color 1.4s ease,border-color 1.4s ease}
-.proj.has-bg.is-on .pcard{background:rgba(10,14,12,.62);border-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.proj.has-bg .pcard{align-self:flex-start;max-width:1064px;margin:0 -32px;padding:clamp(18px,3vh,32px) 32px;border-radius:14px;background:rgba(10,14,12,0);transition:background-color 1.4s ease}
+.proj.has-bg.is-on .pcard{background:rgba(10,14,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:720px){.proj.has-bg .pcard{margin:0 -16px;padding:16px}}
 .pno{color:#41454d;min-width:32px}
 .pht{display:flex;flex-direction:column;gap:8px}
