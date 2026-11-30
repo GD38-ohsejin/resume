@@ -106,9 +106,10 @@ a:hover,a:active{color:#1a3866}
 .proj{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:clamp(14px,3vh,36px);padding:clamp(16px,3vh,40px) 0 calc(46px + clamp(12px,3vh,32px))}
 .phead{display:flex;align-items:baseline;gap:32px;min-width:0}
 .pcard{display:flex;flex-direction:column;gap:inherit;min-width:0}
-.proj.has-bg .pcard{align-self:flex-start;max-width:1064px;margin:0 -32px;padding:clamp(18px,3vh,32px) 32px;border-radius:14px;background:rgba(10,14,12,0);transition:background-color 1.4s ease}
-.proj.has-bg.is-on .pcard{background:rgba(10,14,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-@media (max-width:720px){.proj.has-bg .pcard{margin:0 -16px;padding:16px}}
+.proj.has-bg .pcard{position:relative;align-self:flex-start;max-width:1064px;margin:0 -32px;padding:clamp(18px,3vh,32px) 32px}
+.proj.has-bg .pcard::before{content:'';position:absolute;top:-64px;bottom:-64px;left:-120px;right:-200px;z-index:-1;pointer-events:none;background:rgba(10,14,12,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 150px,#000 calc(100% - 260px),transparent 100%),linear-gradient(to bottom,transparent 0,#000 88px,#000 calc(100% - 88px),transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 150px,#000 calc(100% - 260px),transparent 100%),linear-gradient(to bottom,transparent 0,#000 88px,#000 calc(100% - 88px),transparent 100%);mask-composite:intersect}
+.proj.has-bg.is-on .pcard::before{opacity:1}
+@media (max-width:720px){.proj.has-bg .pcard{margin:0 -16px;padding:16px}.proj.has-bg .pcard::before{top:-40px;bottom:-40px;left:-24px;right:-24px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}}
 .pno{color:#41454d;min-width:32px}
 .pht{display:flex;flex-direction:column;gap:8px}
 .pteam{text-transform:uppercase;color:#41454d}
