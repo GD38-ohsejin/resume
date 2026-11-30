@@ -91,11 +91,22 @@ a:hover,a:active{color:#1a3866}
 .proj-vid{display:block;width:100%;height:100%;object-fit:cover}
 .proj-fade{position:absolute;inset:0;z-index:2;background:#ffffff;opacity:1}
 .proj.has-bg.is-on .proj-fade{opacity:0;transition:opacity 1.4s ease}
-.proj-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,12,.85) 0%,rgba(10,14,12,.6) 50%,rgba(10,14,12,.35) 100%)}
-.proj.has-bg.is-on div{transition:color 1.4s ease}
-.proj.has-bg.is-on .eyebrow{color:rgba(255,255,255,.72)!important}
-.proj.has-bg.is-on div{color:#ffffff!important}
-.proj.has-bg.is-on>div:last-child{color:#8fdcb4!important}
+.proj-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,12,.88) 0%,rgba(10,14,12,.76) 55%,rgba(10,14,12,.5) 100%)}
+.proj.has-bg.is-on *{transition:color 1.4s ease,border-color 1.4s ease}
+.proj.has-bg.is-on .eyebrow,.proj.has-bg.is-on .drow-k{color:rgba(255,255,255,.72)!important}
+.proj.has-bg.is-on .ptitle,.proj.has-bg.is-on .drow-v{color:#ffffff!important}
+.proj.has-bg.is-on .drow{border-color:rgba(255,255,255,.22)!important}
+.proj{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:clamp(14px,3vh,36px);padding:clamp(16px,3vh,40px) 0 calc(46px + clamp(12px,3vh,32px))}
+.phead{display:flex;align-items:baseline;gap:32px;min-width:0}
+.pno{color:#41454d;min-width:32px}
+.pht{display:flex;flex-direction:column;gap:8px}
+.pteam{text-transform:uppercase;color:#41454d}
+.ptitle{margin:0;font-size:clamp(30px,4.6vh,48px);font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26}
+.pdet{max-width:900px;margin-left:64px;display:flex;flex-direction:column}
+.pdet .drow{font-size:clamp(14px,1.9vh,17px);line-height:1.55;padding:clamp(8px,1.5vh,16px) 0;grid-template-columns:88px minmax(0,1fr)}
+.pdet .drow-k{font-size:13px;padding-top:2px}
+.drow-v{display:flex;flex-direction:column;gap:6px;color:#181d26;text-wrap:pretty}
+@media (max-width:720px){.pdet{margin-left:0}.phead{gap:16px}.pdet .drow{grid-template-columns:minmax(0,1fr);gap:4px}}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:0.1em}
 .back{font-size:14px;font-weight:500;color:#41454d}
 .back:hover{color:#181d26}
@@ -433,97 +444,49 @@ a:hover,a:active{color:#1a3866}
       <h2 class="big">프로젝트 경험</h2>
       <ol class="pidx"><li><a href="#pr01" class="pidx-a" data-click="프로젝트 전체 목록 · Aftermath"><span class="pidx-no">01</span><span class="pidx-g">Aftermath</span><span class="pidx-t">TEAM 5</span><span class="pidx-p">2026.09.22 – 2026.12.03 · 73일</span><span class="pidx-go" aria-hidden="true">→</span></a></li><li><a href="#pr02" class="pidx-a" data-click="프로젝트 전체 목록 · CYBER KNIGHT"><span class="pidx-no">02</span><span class="pidx-g">CYBER KNIGHT</span><span class="pidx-t">언리얼 개인 프로젝트</span><span class="pidx-p">2026.07 – 현재 · 36일 · 갱신 중</span><span class="pidx-go" aria-hidden="true">→</span></a></li><li><a href="#pr03" class="pidx-a" data-click="프로젝트 전체 목록 · 흑막님 돌맞을 시간입니다"><span class="pidx-no">03</span><span class="pidx-g">흑막님 돌맞을 시간입니다</span><span class="pidx-t">흑막님 팀</span><span class="pidx-p">2026.05 – 2026.06 · 14일</span><span class="pidx-go" aria-hidden="true">→</span></a></li><li><a href="#pr04" class="pidx-a" data-click="프로젝트 전체 목록 · 화이트 로그"><span class="pidx-no">04</span><span class="pidx-g">화이트 로그</span><span class="pidx-t">화이트로그 팀</span><span class="pidx-p">2026.04 – 2026.04 · 10일</span><span class="pidx-go" aria-hidden="true">→</span></a></li></ol>
     </div>
-<a data-rv id="pr01" href="#pd01" class="proj has-bg" data-track="프로젝트 목록 01 · Aftermath" data-click="프로젝트 01 자세히 보기 · Aftermath">
+<article data-rv id="pr01" class="proj has-bg" data-track="프로젝트 01 · Aftermath">
       <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="aftermath-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
-      <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
-        <div class="eyebrow" style="color:#41454d;min-width:32px">01</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="eyebrow" style="text-transform:uppercase;color:#41454d">TEAM 5</div>
-          <div style="font-size:40px;font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26">Aftermath</div>
+      <div class="phead">
+        <div class="eyebrow pno">01</div>
+        <div class="pht">
+          <div class="eyebrow pteam">TEAM 5</div>
+          <h3 class="ptitle">Aftermath</h3>
         </div>
       </div>
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
-    </a>
-<a data-rv id="pr02" href="#pd02" class="proj has-bg" data-track="프로젝트 목록 02 · CYBER KNIGHT" data-click="프로젝트 02 자세히 보기 · CYBER KNIGHT">
+      <div class="pdet"><div class="drow"><span class="drow-k">게임 소개</span><div class="drow-v"><div>3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3</div><div>멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임</div></div></div><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.09.22 – 2026.12.03 · 73일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성</div><div>사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결</div></div></div></div>
+    </article>
+<article data-rv id="pr02" class="proj has-bg" data-track="프로젝트 02 · CYBER KNIGHT">
       <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="cyberknight-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
-      <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
-        <div class="eyebrow" style="color:#41454d;min-width:32px">02</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="eyebrow" style="text-transform:uppercase;color:#41454d">언리얼 개인 프로젝트</div>
-          <div style="font-size:40px;font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26">CYBER KNIGHT</div>
+      <div class="phead">
+        <div class="eyebrow pno">02</div>
+        <div class="pht">
+          <div class="eyebrow pteam">언리얼 개인 프로젝트</div>
+          <h3 class="ptitle">CYBER KNIGHT</h3>
         </div>
       </div>
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
-    </a>
-<a data-rv id="pr03" href="#pd03" class="proj" data-track="프로젝트 목록 03 · 흑막님 돌맞을 시간입니다" data-click="프로젝트 03 자세히 보기 · 흑막님 돌맞을 시간입니다">
-      <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
-        <div class="eyebrow" style="color:#41454d;min-width:32px">03</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="eyebrow" style="text-transform:uppercase;color:#41454d">흑막님 팀</div>
-          <div style="font-size:40px;font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26">흑막님 돌맞을 시간입니다</div>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.07 – 현재 · 36일 · 갱신 중</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현</div></div></div></div>
+    </article>
+<article data-rv id="pr03" class="proj" data-track="프로젝트 03 · 흑막님 돌맞을 시간입니다">
+      <div class="phead">
+        <div class="eyebrow pno">03</div>
+        <div class="pht">
+          <div class="eyebrow pteam">흑막님 팀</div>
+          <h3 class="ptitle">흑막님 돌맞을 시간입니다</h3>
         </div>
       </div>
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
-    </a>
-<a data-rv id="pr04" href="#pd04" class="proj" data-track="프로젝트 목록 04 · 화이트 로그" data-click="프로젝트 04 자세히 보기 · 화이트 로그">
-      <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
-        <div class="eyebrow" style="color:#41454d;min-width:32px">04</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="eyebrow" style="text-transform:uppercase;color:#41454d">화이트로그 팀</div>
-          <div style="font-size:40px;font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26">화이트 로그</div>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.05 – 2026.06 · 14일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성</div></div></div></div>
+    </article>
+<article data-rv id="pr04" class="proj" data-track="프로젝트 04 · 화이트 로그">
+      <div class="phead">
+        <div class="eyebrow pno">04</div>
+        <div class="pht">
+          <div class="eyebrow pteam">화이트로그 팀</div>
+          <h3 class="ptitle">화이트 로그</h3>
         </div>
       </div>
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
-    </a>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.04 – 2026.04 · 10일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성</div></div></div></div>
+    </article>
 </div>
-</section>
-<section id="pd01" data-rv class="sec" data-track="프로젝트 01 상세 · Aftermath">
-  <div class="wrap" style="min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:48px">
-    <a href="#projects-sec" class="back">← 프로젝트 목록</a>
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="eyebrow" style="text-transform:uppercase;color:#1f6b4e">TEAM 5</div>
-      <h3 style="font-size:clamp(44px,7vw,80px);font-weight:500;line-height:1.1;letter-spacing:-0.035em;color:#181d26">Aftermath</h3>
-    </div>
-    <div style="max-width:720px;display:flex;flex-direction:column">
-      <div class="drow"><span class="drow-k">게임 소개</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3</div><div>멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임</div></div></div><div class="drow"><span class="drow-k">작업 기간</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>2026.09.22 – 2026.12.03 · 73일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성</div><div>사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결</div></div></div>
-    </div>
-  </div>
-</section>
-<section id="pd02" data-rv class="sec" data-track="프로젝트 02 상세 · CYBER KNIGHT">
-  <div class="wrap" style="min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:48px">
-    <a href="#projects-sec" class="back">← 프로젝트 목록</a>
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="eyebrow" style="text-transform:uppercase;color:#1f6b4e">언리얼 개인 프로젝트</div>
-      <h3 style="font-size:clamp(44px,7vw,80px);font-weight:500;line-height:1.1;letter-spacing:-0.035em;color:#181d26">CYBER KNIGHT</h3>
-    </div>
-    <div style="max-width:720px;display:flex;flex-direction:column">
-      <div class="drow"><span class="drow-k">작업 기간</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>2026.07 – 현재 · 36일 · 갱신 중</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현</div></div></div>
-    </div>
-  </div>
-</section>
-<section id="pd03" data-rv class="sec" data-track="프로젝트 03 상세 · 흑막님 돌맞을 시간입니다">
-  <div class="wrap" style="min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:48px">
-    <a href="#projects-sec" class="back">← 프로젝트 목록</a>
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="eyebrow" style="text-transform:uppercase;color:#1f6b4e">흑막님 팀</div>
-      <h3 style="font-size:clamp(44px,7vw,80px);font-weight:500;line-height:1.1;letter-spacing:-0.035em;color:#181d26">흑막님 돌맞을 시간입니다</h3>
-    </div>
-    <div style="max-width:720px;display:flex;flex-direction:column">
-      <div class="drow"><span class="drow-k">작업 기간</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>2026.05 – 2026.06 · 14일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성</div></div></div>
-    </div>
-  </div>
-</section>
-<section id="pd04" data-rv class="sec" data-track="프로젝트 04 상세 · 화이트 로그">
-  <div class="wrap" style="min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:48px">
-    <a href="#projects-sec" class="back">← 프로젝트 목록</a>
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="eyebrow" style="text-transform:uppercase;color:#1f6b4e">화이트로그 팀</div>
-      <h3 style="font-size:clamp(44px,7vw,80px);font-weight:500;line-height:1.1;letter-spacing:-0.035em;color:#181d26">화이트 로그</h3>
-    </div>
-    <div style="max-width:720px;display:flex;flex-direction:column">
-      <div class="drow"><span class="drow-k">작업 기간</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>2026.04 – 2026.04 · 10일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><div>시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성</div></div></div>
-    </div>
-  </div>
 </section>
 <section id="about-sec" style="border-top:1px solid #dddddd">
   <div class="wrap">
@@ -686,7 +649,7 @@ a:hover,a:active{color:#1a3866}
 })();
 (function(){
   var links = [].slice.call(document.querySelectorAll('.nl'));
-  var map = { experience: '#experience', play: '#play', 'projects-sec': '#projects-sec', pd01: '#projects-sec', pd02: '#projects-sec', pd03: '#projects-sec', pd04: '#projects-sec', 'about-sec': '#about-sec' };
+  var map = { experience: '#experience', play: '#play', 'projects-sec': '#projects-sec', 'about-sec': '#about-sec' };
   var secs = Object.keys(map).map(function(id){ return document.getElementById(id); }).filter(Boolean);
   var cur = null, raf = 0;
   function spy(){
