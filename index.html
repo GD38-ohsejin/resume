@@ -62,6 +62,14 @@ a:hover,a:active{color:#1a3866}
 .btn-ghost:hover{border-color:#1f6b4e;color:#1f6b4e}
 .proj{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;align-content:center;min-height:calc(100vh - 72px);scroll-snap-align:start;color:#181d26}
 .proj:hover{color:#181d26}
+#projects-sec{overflow-x:clip}
+.proj.has-bg{position:relative;isolation:isolate}
+.proj-bg{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;overflow:hidden;background:#141a16}
+.proj-vid{display:block;width:100%;height:100%;object-fit:cover}
+.proj-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,12,.85) 0%,rgba(10,14,12,.6) 50%,rgba(10,14,12,.35) 100%)}
+.proj.has-bg .eyebrow{color:rgba(255,255,255,.72)!important}
+.proj.has-bg div{color:#ffffff!important}
+.proj.has-bg>div:last-child{color:#8fdcb4!important}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:0.1em}
 .back{font-size:14px;font-weight:500;color:#41454d}
 .back:hover{color:#181d26}
@@ -371,7 +379,8 @@ a:hover,a:active{color:#1a3866}
       <h2 class="big">프로젝트 경험</h2>
       <a href="#pr01" class="btn-ghost" data-click="프로젝트 보기 버튼">프로젝트 보기</a>
     </div>
-<a data-rv id="pr01" href="#pd01" class="proj" data-track="프로젝트 목록 01 · Aftermath" data-click="프로젝트 01 자세히 보기 · Aftermath">
+<a data-rv id="pr01" href="#pd01" class="proj has-bg" data-track="프로젝트 목록 01 · Aftermath" data-click="프로젝트 01 자세히 보기 · Aftermath">
+      <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none" poster="media/aftermath-bg.jpg"><source src="media/aftermath-bg.mp4" type="video/mp4"></video></div>
       <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
         <div class="eyebrow" style="color:#41454d;min-width:32px">01</div>
         <div style="display:flex;flex-direction:column;gap:8px">
@@ -619,6 +628,17 @@ a:hover,a:active{color:#1a3866}
   addEventListener('wheel', function(e){ if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
   setTimeout(sync, 60);
   setTimeout(sync, 700);
+})();
+(function(){
+  var vids = [].slice.call(document.querySelectorAll('.proj-vid'));
+  if (!vids.length) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function(v){
+    var src = v.querySelector('source');
+    if (src) src.addEventListener('error', function(){ v.style.display = 'none'; });
+    if (still || !('IntersectionObserver' in window)) { if (!still) { v.preload = 'auto'; v.play().catch(function(){}); } return; }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function(){}); } else v.pause(); }); }, { rootMargin: '200px 0px' }).observe(v);
+  });
 })();
 </script>
 <script>
