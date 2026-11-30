@@ -66,10 +66,13 @@ a:hover,a:active{color:#1a3866}
 .proj.has-bg{position:relative;isolation:isolate}
 .proj-bg{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;overflow:hidden;background:#141a16}
 .proj-vid{display:block;width:100%;height:100%;object-fit:cover}
-.proj-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,12,.85) 0%,rgba(10,14,12,.6) 50%,rgba(10,14,12,.35) 100%)}
-.proj.has-bg .eyebrow{color:rgba(255,255,255,.72)!important}
-.proj.has-bg div{color:#ffffff!important}
-.proj.has-bg>div:last-child{color:#8fdcb4!important}
+.proj-fade{position:absolute;inset:0;z-index:2;background:#ffffff;opacity:1}
+.proj.has-bg.is-on .proj-fade{opacity:0;transition:opacity 1.4s ease}
+.proj-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,12,.85) 0%,rgba(10,14,12,.6) 50%,rgba(10,14,12,.35) 100%)}
+.proj.has-bg.is-on div{transition:color 1.4s ease}
+.proj.has-bg.is-on .eyebrow{color:rgba(255,255,255,.72)!important}
+.proj.has-bg.is-on div{color:#ffffff!important}
+.proj.has-bg.is-on>div:last-child{color:#8fdcb4!important}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:0.1em}
 .back{font-size:14px;font-weight:500;color:#41454d}
 .back:hover{color:#181d26}
@@ -380,7 +383,7 @@ a:hover,a:active{color:#1a3866}
       <a href="#pr01" class="btn-ghost" data-click="프로젝트 보기 버튼">프로젝트 보기</a>
     </div>
 <a data-rv id="pr01" href="#pd01" class="proj has-bg" data-track="프로젝트 목록 01 · Aftermath" data-click="프로젝트 01 자세히 보기 · Aftermath">
-      <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="aftermath-bg.mp4" type="video/mp4"></video></div>
+      <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="aftermath-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
       <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
         <div class="eyebrow" style="color:#41454d;min-width:32px">01</div>
         <div style="display:flex;flex-direction:column;gap:8px">
@@ -636,14 +639,15 @@ a:hover,a:active{color:#1a3866}
   vids.forEach(function(v){
     var src = v.querySelector('source');
     if (src) src.addEventListener('error', function(){ v.style.display = 'none'; });
-    if (still || !('IntersectionObserver' in window)) { if (!still) { v.preload = 'auto'; v.play().catch(function(){}); } return; }
+    var proj = v.closest('.proj') || v;
+    if (still || !('IntersectionObserver' in window)) { proj.classList.add('is-on'); v.preload = 'auto'; if (!still) v.play().catch(function(){}); return; }
     var loaded = false, shown = false;
     new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !loaded) { loaded = true; v.preload = 'auto'; v.load(); } }); }, { rootMargin: '100% 0px' }).observe(v);
     new IntersectionObserver(function(es){ es.forEach(function(e){
       var on = e.intersectionRatio >= 0.6;
-      if (on && !shown) { shown = true; try { v.currentTime = 0; } catch (x) {} v.play().catch(function(){}); }
-      else if (!on && shown) { shown = false; v.pause(); }
-    }); }, { threshold: [0, 0.6] }).observe(v.closest('.proj') || v);
+      if (on && !shown) { shown = true; try { v.currentTime = 0; } catch (x) {} v.play().catch(function(){}); proj.classList.add('is-on'); }
+      else if (!on && shown) { shown = false; v.pause(); proj.classList.remove('is-on'); }
+    }); }, { threshold: [0, 0.6] }).observe(proj);
   });
 })();
 </script>
