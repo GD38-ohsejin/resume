@@ -98,13 +98,17 @@ a:hover,a:active{color:#1a3866}
 .proj-vid{display:block;width:100%;height:100%;object-fit:cover}
 .proj-fade{position:absolute;inset:0;z-index:2;background:#ffffff;opacity:1}
 .proj.has-bg.is-on .proj-fade{opacity:0;transition:opacity 1.4s ease}
-.proj-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,12,.92) 0%,rgba(10,14,12,.84) 55%,rgba(10,14,12,.62) 100%)}
+.proj-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,12,.88) 0%,rgba(10,14,12,.76) 55%,rgba(10,14,12,.5) 100%)}
 .proj.has-bg.is-on *{transition:color 1.4s ease,border-color 1.4s ease}
 .proj.has-bg.is-on .eyebrow,.proj.has-bg.is-on .drow-k{color:rgba(255,255,255,.72)!important}
 .proj.has-bg.is-on .ptitle,.proj.has-bg.is-on .drow-v{color:#ffffff!important}
 .proj.has-bg.is-on .drow{border-color:rgba(255,255,255,.22)!important}
 .proj{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:clamp(14px,3vh,36px);padding:clamp(16px,3vh,40px) 0 calc(46px + clamp(12px,3vh,32px))}
 .phead{display:flex;align-items:baseline;gap:32px;min-width:0}
+.pcard{display:flex;flex-direction:column;gap:inherit;min-width:0}
+.proj.has-bg .pcard{align-self:flex-start;max-width:1064px;margin:0 -32px;padding:clamp(18px,3vh,32px) 32px;border-radius:14px;background:rgba(10,14,12,0);border:1px solid transparent;transition:background-color 1.4s ease,border-color 1.4s ease}
+.proj.has-bg.is-on .pcard{background:rgba(10,14,12,.62);border-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:720px){.proj.has-bg .pcard{margin:0 -16px;padding:16px}}
 .pno{color:#41454d;min-width:32px}
 .pht{display:flex;flex-direction:column;gap:8px}
 .pteam{text-transform:uppercase;color:#41454d}
@@ -461,45 +465,45 @@ a:hover,a:active{color:#1a3866}
     </div>
 <article data-rv id="pr01" class="proj has-bg" data-track="프로젝트 01 · Aftermath">
       <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="aftermath-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
-      <div class="phead">
+      <div class="pcard"><div class="phead">
         <div class="eyebrow pno">01</div>
         <div class="pht">
           <div class="eyebrow pteam">TEAM 5</div>
           <h3 class="ptitle">Aftermath</h3>
         </div>
       </div>
-      <div class="pdet"><div class="drow"><span class="drow-k">게임 소개</span><div class="drow-v"><div>3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3</div><div>멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임</div></div></div><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.09.22 – 2026.12.03 · 73일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성</div><div>사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결</div></div></div><button type="button" class="pvbtn" data-video="aftermath-demo-web.mp4" data-title="Aftermath" data-click="프로젝트 영상 · Aftermath"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button></div>
+      <div class="pdet"><div class="drow"><span class="drow-k">게임 소개</span><div class="drow-v"><div>3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3</div><div>멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임</div></div></div><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.09.22 – 2026.12.03 · 73일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성</div><div>사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결</div></div></div><button type="button" class="pvbtn" data-video="aftermath-demo-web.mp4" data-title="Aftermath" data-click="프로젝트 영상 · Aftermath"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button></div></div>
     </article>
 <article data-rv id="pr02" class="proj has-bg" data-track="프로젝트 02 · CYBER KNIGHT">
       <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="cyberknight-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
-      <div class="phead">
+      <div class="pcard"><div class="phead">
         <div class="eyebrow pno">02</div>
         <div class="pht">
           <div class="eyebrow pteam">언리얼 개인 프로젝트</div>
           <h3 class="ptitle">CYBER KNIGHT</h3>
         </div>
       </div>
-      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.07 – 현재 · 36일 · 갱신 중</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현</div></div></div><button type="button" class="pvbtn" data-video="cyberknight-demo.mp4" data-title="CYBER KNIGHT" data-click="프로젝트 영상 · CYBER KNIGHT"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button></div>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.07 – 현재 · 36일 · 갱신 중</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현</div></div></div><button type="button" class="pvbtn" data-video="cyberknight-demo.mp4" data-title="CYBER KNIGHT" data-click="프로젝트 영상 · CYBER KNIGHT"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button></div></div>
     </article>
 <article data-rv id="pr03" class="proj" data-track="프로젝트 03 · 흑막님 돌맞을 시간입니다">
-      <div class="phead">
+      <div class="pcard"><div class="phead">
         <div class="eyebrow pno">03</div>
         <div class="pht">
           <div class="eyebrow pteam">흑막님 팀</div>
           <h3 class="ptitle">흑막님 돌맞을 시간입니다</h3>
         </div>
       </div>
-      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.05 – 2026.06 · 14일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성</div></div></div></div>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.05 – 2026.06 · 14일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성</div></div></div></div></div>
     </article>
 <article data-rv id="pr04" class="proj" data-track="프로젝트 04 · 화이트 로그">
-      <div class="phead">
+      <div class="pcard"><div class="phead">
         <div class="eyebrow pno">04</div>
         <div class="pht">
           <div class="eyebrow pteam">화이트로그 팀</div>
           <h3 class="ptitle">화이트 로그</h3>
         </div>
       </div>
-      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.04 – 2026.04 · 10일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성</div></div></div></div>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.04 – 2026.04 · 10일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성</div></div></div></div></div>
     </article>
 </div>
 </section>
