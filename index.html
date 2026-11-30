@@ -73,6 +73,16 @@ a:hover,a:active{color:#1a3866}
 .big{font-size:clamp(56px,9vw,128px);font-weight:500;line-height:1;letter-spacing:-0.04em;color:#181d26}
 .btn-ghost{align-self:flex-start;display:inline-flex;align-items:center;height:56px;padding:0 32px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;color:#181d26;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
 .btn-ghost:hover{border-color:#1f6b4e;color:#1f6b4e}
+.pidx{list-style:none;margin:12px 0 0;padding:0;max-width:1040px;border-top:1px solid #181d26}
+.pidx-a{display:grid;grid-template-columns:40px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) 24px;align-items:baseline;gap:16px;padding:clamp(12px,2vh,20px) 8px;border-bottom:1px solid #dddddd;color:#181d26;transition:background-color .2s}
+.pidx-a:hover{color:#181d26;background:#f3f7f5}
+.pidx-no{font-size:12px;font-weight:600;letter-spacing:0.1em;color:#41454d;font-variant-numeric:tabular-nums}
+.pidx-g{font-size:clamp(18px,2.4vh,24px);font-weight:500;letter-spacing:-0.02em}
+.pidx-t{font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#41454d}
+.pidx-p{font-size:14px;color:#41454d;font-variant-numeric:tabular-nums}
+.pidx-go{color:#1f6b4e;font-weight:600;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.pidx-a:hover .pidx-go{opacity:1;transform:none}
+@media (max-width:720px){.pidx-a{grid-template-columns:28px minmax(0,1fr) 16px;row-gap:2px;padding:10px 4px}.pidx-g{font-size:18px}.pidx-p{font-size:13px}.pidx-t,.pidx-p{grid-column:2}.pidx-go{grid-column:3;grid-row:1;opacity:1;transform:none}}
 .proj{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;align-content:center;min-height:calc(100vh - 72px);scroll-snap-align:start;color:#181d26}
 .proj:hover{color:#181d26}
 #projects-sec{overflow-x:clip}
@@ -421,7 +431,7 @@ a:hover,a:active{color:#1a3866}
   <div class="wrap">
     <div data-rv class="big-intro" data-track="프로젝트 경험 (표지)">
       <h2 class="big">프로젝트 경험</h2>
-      <a href="#pr01" class="btn-ghost" data-click="프로젝트 보기 버튼">프로젝트 보기</a>
+      <ol class="pidx"><li><a href="#pr01" class="pidx-a" data-click="프로젝트 전체 목록 · Aftermath"><span class="pidx-no">01</span><span class="pidx-g">Aftermath</span><span class="pidx-t">TEAM 5</span><span class="pidx-p">2026.09.22 – 2026.12.03 · 73일</span><span class="pidx-go" aria-hidden="true">→</span></a></li><li><a href="#pr02" class="pidx-a" data-click="프로젝트 전체 목록 · CYBER KNIGHT"><span class="pidx-no">02</span><span class="pidx-g">CYBER KNIGHT</span><span class="pidx-t">언리얼 개인 프로젝트</span><span class="pidx-p">2026.07 – 현재 · 36일 · 갱신 중</span><span class="pidx-go" aria-hidden="true">→</span></a></li><li><a href="#pr03" class="pidx-a" data-click="프로젝트 전체 목록 · 흑막님 돌맞을 시간입니다"><span class="pidx-no">03</span><span class="pidx-g">흑막님 돌맞을 시간입니다</span><span class="pidx-t">흑막님 팀</span><span class="pidx-p">2026.05 – 2026.06 · 14일</span><span class="pidx-go" aria-hidden="true">→</span></a></li><li><a href="#pr04" class="pidx-a" data-click="프로젝트 전체 목록 · 화이트 로그"><span class="pidx-no">04</span><span class="pidx-g">화이트 로그</span><span class="pidx-t">화이트로그 팀</span><span class="pidx-p">2026.04 – 2026.04 · 10일</span><span class="pidx-go" aria-hidden="true">→</span></a></li></ol>
     </div>
 <a data-rv id="pr01" href="#pd01" class="proj has-bg" data-track="프로젝트 목록 01 · Aftermath" data-click="프로젝트 01 자세히 보기 · Aftermath">
       <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="aftermath-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
