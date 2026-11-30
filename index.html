@@ -38,6 +38,12 @@ a:hover,a:active{color:#1a3866}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .sec{border-top:1px solid #dddddd;min-height:calc(100vh - 72px);scroll-snap-align:start}
 .sec-in{padding-top:128px;padding-bottom:128px;display:flex;flex-direction:column;gap:64px}
+#experience .sec-in{min-height:calc(100vh - 73px);justify-content:center;padding-top:clamp(28px,6vh,88px);padding-bottom:calc(48px + clamp(20px,5vh,72px));gap:clamp(24px,4.5vh,56px)}
+#experience .exp{gap:clamp(24px,4.5vh,56px)}
+#experience .grp{gap:clamp(12px,2.4vh,28px)}
+#experience .skills{row-gap:clamp(16px,3vh,40px)}
+@media (max-height:900px) and (min-width:721px){#experience .tile-ico{width:52px;height:52px;border-radius:12px}#experience .tile-ico img{width:32px;height:32px}#experience .tile-svg{width:26px;height:26px}#experience .tile{gap:6px;padding:6px 4px}#experience .h2{font-size:34px}}
+@media (max-height:800px) and (min-width:721px){#experience .tile-ico{width:40px;height:40px;border-radius:10px}#experience .tile-ico img{width:26px;height:26px}#experience .tile-svg{width:20px;height:20px}#experience .tile{gap:4px;padding:4px}#experience .tile-name{font-size:12px}#experience .grp-t{font-size:19px}#experience .sub{gap:8px}#experience .sub-t{padding-bottom:5px;font-size:12px}#experience .h2{font-size:30px}#experience .desk{row-gap:6px}}
 .h2{font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#181d26}
 .card{background:#d6efe3;border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:24px}
 .exp{display:flex;flex-direction:column;gap:64px}
@@ -168,7 +174,7 @@ a:hover,a:active{color:#1a3866}
       <a href="#top" class="brand">오세진</a>
       <div class="nav-links">
 <a href="#experience" class="nl">경험</a>
-<a href="#play" class="nl">플레이 경험</a>
+<a href="#play" class="nl">플레이 내역</a>
 <a href="#projects-sec" class="nl">프로젝트</a>
 <a href="#about-sec" class="nl">자기소개</a>
 </div>
@@ -213,9 +219,9 @@ a:hover,a:active{color:#1a3866}
 </div>
   </div>
 </section>
-<section id="play" class="sec" data-track="플레이 경험">
+<section id="play" class="sec" data-track="플레이 내역">
   <div class="wrap sec-in">
-    <h2 data-rv class="h2">게임 플레이 경험</h2>
+    <h2 data-rv class="h2">게임 플레이 내역</h2>
     <div class="gstats">
 <figure data-rv class="pie-card" role="img" aria-label="플레이한 게임 115개: 액션 34개, 그 외 장르 81개"><figcaption class="pie-t">플레이한 게임</figcaption><div class="pie-num"><span class="gnum">115</span><span class="gunit">개</span></div><div class="pie-body"><span class="stack" aria-hidden="true"><span class="sseg" style="flex:34 1 0;background:#c8553d" title="액션 34개 (30%)"></span><span class="sseg" style="flex:81 1 0;background:#e0a526" title="그 외 장르 81개 (70%)"></span></span><ul class="pie-leg">
 <li><span class="sw" style="background:#c8553d"></span><span class="leg-n">액션<span class="leg-incv"><span style="background:#f6e3dd">액션 28</span><span style="background:#f6e3dd">액션 RPG 6</span></span></span><span class="leg-v">34<small> · 30%</small></span></li>
@@ -246,14 +252,14 @@ a:hover,a:active{color:#1a3866}
     <div data-rv class="glib">
       <div class="gfilters">
       <div class="gfrow"><span class="gflab">장르</span><div class="gtabs" role="toolbar" aria-label="장르별로 보기">
-<button type="button" class="gtab" aria-pressed="true" data-genre="" data-click="플레이 경험 · 장르: 전체">전체<span>115</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-genre="액션" data-click="플레이 경험 · 장르: 액션" style="--gc:#c8553d;--gt:#f6e3dd"><i class="gdot" aria-hidden="true"></i>액션<span>34</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-genre="__other__" data-click="플레이 경험 · 장르: 그 외 장르" style="--gc:#e0a526;--gt:#fbf3dc"><i class="gdot" aria-hidden="true"></i>그 외 장르<span>83</span></button>
+<button type="button" class="gtab" aria-pressed="true" data-genre="" data-click="플레이 내역 · 장르: 전체">전체<span>115</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-genre="액션" data-click="플레이 내역 · 장르: 액션" style="--gc:#c8553d;--gt:#f6e3dd"><i class="gdot" aria-hidden="true"></i>액션<span>34</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-genre="__other__" data-click="플레이 내역 · 장르: 그 외 장르" style="--gc:#e0a526;--gt:#fbf3dc"><i class="gdot" aria-hidden="true"></i>그 외 장르<span>83</span></button>
 </div></div><div class="gfrow"><span class="gflab">플랫폼</span><div class="gtabs" role="toolbar" aria-label="플랫폼별로 보기">
-<button type="button" class="gtab" aria-pressed="true" data-plat="" data-click="플레이 경험 · 플랫폼: 전체">전체<span>115</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-plat="PC" data-click="플레이 경험 · 플랫폼: PC">PC<span>98</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-plat="Xbox" data-click="플레이 경험 · 플랫폼: Xbox">Xbox<span>4</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-plat="PS" data-click="플레이 경험 · 플랫폼: PS">PS<span>14</span></button>
+<button type="button" class="gtab" aria-pressed="true" data-plat="" data-click="플레이 내역 · 플랫폼: 전체">전체<span>115</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-plat="PC" data-click="플레이 내역 · 플랫폼: PC">PC<span>98</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-plat="Xbox" data-click="플레이 내역 · 플랫폼: Xbox">Xbox<span>4</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-plat="PS" data-click="플레이 내역 · 플랫폼: PS">PS<span>14</span></button>
 </div></div></div><ul class="glist" id="glist">
 <li class="gitem" data-grp="액션" data-genre="액션" data-plat="PS" data-h10="0" data-end="1"><span class="gname">귀무자 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PS2</span></span></li>
 <li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="460790"><span class="gname">베요네타</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 61시간</span><span class="gplat">PC</span></span></li>
@@ -372,7 +378,7 @@ a:hover,a:active{color:#1a3866}
 <li class="gitem" data-grp="__other__" data-genre="퍼즐" data-plat="PC" data-h10="0" data-end="1" data-steam="1240210"><span class="gname">데어 이즈 노 게임: 롱 디멘션</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>퍼즐<span class="gtag end" title="짧은 분량, 엔딩까지 완료">엔딩</span><span class="gtag st">스팀 3.9시간</span><span class="gplat">PC</span></span></li>
 </ul>
       <p class="gempty" id="gempty" hidden>이 조건에 맞는 게임이 없어요.</p>
-      <button type="button" class="gmore" id="gmore" hidden data-click="플레이 경험 · 더 보기">더 보기</button>
+      <button type="button" class="gmore" id="gmore" hidden data-click="플레이 내역 · 더 보기">더 보기</button>
     </div>
   </div>
 </section>
