@@ -106,7 +106,7 @@ a:hover,a:active{color:#1a3866}
 .pdet .drow{font-size:clamp(14px,1.9vh,17px);line-height:1.55;padding:clamp(8px,1.5vh,16px) 0;grid-template-columns:88px minmax(0,1fr)}
 .pdet .drow-k{font-size:13px;padding-top:2px}
 .drow-v{display:flex;flex-direction:column;gap:6px;color:#181d26;text-wrap:pretty}
-@media (max-width:720px){.pdet{margin-left:0}.phead{gap:16px}.pdet .drow{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (max-width:720px){.pdet{margin-left:0}.phead{gap:16px}.pdet .drow{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 0;font-size:14px}.proj{gap:12px}.pvbtn{margin-top:10px;height:40px}}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:0.1em}
 .back{font-size:14px;font-weight:500;color:#41454d}
 .back:hover{color:#181d26}
@@ -218,6 +218,14 @@ a:hover,a:active{color:#1a3866}
 .dlg{animation:dlgRise .45s cubic-bezier(.2,.7,.2,1) both;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:20px;padding:32px;background:#ffffff;border:1px solid #dddddd;border-radius:8px;box-shadow:0 16px 48px rgba(24,29,38,0.24)}
 .btn-close{height:36px;padding:0 16px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;font:inherit;font-size:13px;font-weight:600;color:#181d26;cursor:pointer}
 .btn-close:hover{border-color:#1f6b4e;color:#1f6b4e}
+.vdlg{animation:dlgRise .45s cubic-bezier(.2,.7,.2,1) both;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(1120px,calc(100vw - 32px));display:flex;flex-direction:column;gap:14px;padding:18px;background:#ffffff;border:1px solid #dddddd;border-radius:10px;box-shadow:0 16px 48px rgba(24,29,38,0.3)}
+.vdlg-h{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#vdlg-v{display:block;width:100%;max-height:calc(100vh - 140px);background:#000000;border-radius:6px}
+.pvbtn{align-self:flex-start;margin-top:clamp(12px,2.2vh,24px);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:8px;border:1px solid #c9cdd3;background:#ffffff;color:#181d26;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.pvbtn:hover{border-color:#1f6b4e;color:#1f6b4e}
+.pvico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.proj.has-bg.is-on .pvbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#ffffff}
+.proj.has-bg.is-on .pvbtn:hover{background:#ffffff;border-color:#ffffff;color:#181d26}
 .tel{font-size:32px;font-weight:500;letter-spacing:-0.02em;color:#181d26}
 .tel:hover{color:#1f6b4e}
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#ffffff;border-top:1px solid #dddddd}
@@ -453,7 +461,7 @@ a:hover,a:active{color:#1a3866}
           <h3 class="ptitle">Aftermath</h3>
         </div>
       </div>
-      <div class="pdet"><div class="drow"><span class="drow-k">게임 소개</span><div class="drow-v"><div>3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3</div><div>멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임</div></div></div><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.09.22 – 2026.12.03 · 73일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성</div><div>사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결</div></div></div></div>
+      <div class="pdet"><div class="drow"><span class="drow-k">게임 소개</span><div class="drow-v"><div>3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3</div><div>멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임</div></div></div><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.09.22 – 2026.12.03 · 73일</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성</div><div>사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결</div></div></div><button type="button" class="pvbtn" data-video="aftermath-demo-web.mp4" data-title="Aftermath" data-click="프로젝트 영상 · Aftermath"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button></div>
     </article>
 <article data-rv id="pr02" class="proj has-bg" data-track="프로젝트 02 · CYBER KNIGHT">
       <div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="cyberknight-bg.mp4" type="video/mp4"></video><div class="proj-fade"></div></div>
@@ -464,7 +472,7 @@ a:hover,a:active{color:#1a3866}
           <h3 class="ptitle">CYBER KNIGHT</h3>
         </div>
       </div>
-      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.07 – 현재 · 36일 · 갱신 중</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현</div></div></div></div>
+      <div class="pdet"><div class="drow"><span class="drow-k">작업 기간</span><div class="drow-v"><div>2026.07 – 현재 · 36일 · 갱신 중</div></div></div><div class="drow" style="border-bottom:1px solid #dddddd"><span class="drow-k">작업 내용</span><div class="drow-v"><div>CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현</div></div></div><button type="button" class="pvbtn" data-video="cyberknight-demo.mp4" data-title="CYBER KNIGHT" data-click="프로젝트 영상 · CYBER KNIGHT"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button></div>
     </article>
 <article data-rv id="pr03" class="proj" data-track="프로젝트 03 · 흑막님 돌맞을 시간입니다">
       <div class="phead">
@@ -543,6 +551,16 @@ a:hover,a:active{color:#1a3866}
     </div>
 </div>
 </section>
+<div id="vdlg" hidden>
+  <div class="dlg-bg" data-vclose></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="vdlg-t" class="vdlg">
+    <div class="vdlg-h">
+      <span id="vdlg-t" class="eyebrow" style="text-transform:uppercase;color:#1f6b4e">프로젝트 영상</span>
+      <button type="button" data-vclose class="btn-close">닫기</button>
+    </div>
+    <video id="vdlg-v" controls playsinline preload="none"></video>
+  </div>
+</div>
 <div id="dlg" hidden>
   <div class="dlg-bg" data-close></div>
   <div role="dialog" aria-modal="true" aria-labelledby="dlg-t" class="dlg">
@@ -646,6 +664,31 @@ a:hover,a:active{color:#1a3866}
   addEventListener('wheel', function(e){ if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
   setTimeout(sync, 60);
   setTimeout(sync, 700);
+})();
+(function(){
+  var box = document.getElementById('vdlg'); if (!box) return;
+  var v = document.getElementById('vdlg-v'), t = document.getElementById('vdlg-t'), last = null, held = [];
+  function open(btn){
+    last = btn;
+    t.textContent = btn.getAttribute('data-title') + ' · 프로젝트 영상';
+    held = [].slice.call(document.querySelectorAll('.proj-vid')).filter(function(x){ return !x.paused; });
+    held.forEach(function(x){ x.pause(); });
+    v.src = btn.getAttribute('data-video');
+    box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    v.play().catch(function(){});
+    box.querySelector('.btn-close').focus();
+  }
+  function close(){
+    if (box.hidden) return;
+    v.pause(); v.removeAttribute('src'); v.load();
+    box.hidden = true; document.documentElement.style.overflow = '';
+    held.forEach(function(x){ if (x.closest('.proj').classList.contains('is-on')) x.play().catch(function(){}); });
+    held = [];
+    if (last) last.focus();
+  }
+  [].slice.call(document.querySelectorAll('.pvbtn')).forEach(function(b){ b.addEventListener('click', function(){ open(b); }); });
+  [].slice.call(box.querySelectorAll('[data-vclose]')).forEach(function(el){ el.addEventListener('click', close); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
 })();
 (function(){
   var links = [].slice.call(document.querySelectorAll('.nl'));
