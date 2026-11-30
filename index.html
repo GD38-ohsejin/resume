@@ -22,10 +22,11 @@ a:hover,a:active{color:#1a3866}
 .nav-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 56px}
 .brand{font-size:17px;font-weight:600;color:#181d26;letter-spacing:-0.02em}
 .nav-links{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:8px 32px;font-size:13px;font-weight:500;letter-spacing:0.08em}
-.nl{color:#41454d;padding-bottom:4px;border-bottom:1px solid transparent}
-.nl:hover{color:#181d26;border-bottom-color:#181d26}
-.nl.is-cur{color:#1f6b4e}
-.nl.is-cur:hover{color:#1f6b4e;border-bottom-color:#1f6b4e}
+.nl{display:inline-grid;justify-items:center;color:#41454d;padding:6px 12px;margin:-6px -12px;border-radius:8px;transition:background-color .2s,color .2s}
+.nl::after{content:attr(data-t);font-weight:700;height:0;visibility:hidden;overflow:hidden}
+.nl:hover{color:#181d26;background:#f1f3f5}
+.nl.is-cur{color:#1f6b4e;font-weight:700;background:#e1f1e8}
+.nl.is-cur:hover{color:#1f6b4e;background:#d3eadd}
 .btn-mint{display:flex;align-items:center;height:40px;padding:0 20px;background:#d6efe3;color:#181d26;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:0.04em}
 .btn-mint:hover{background:#c4e6d6;color:#181d26}
 .hero{min-height:calc(100vh - 72px);max-width:1440px;margin:0 auto;padding:96px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;scroll-snap-align:start}
@@ -86,12 +87,40 @@ a:hover,a:active{color:#1a3866}
 .drow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:20px;line-height:1.6;padding:24px 0;border-top:1px solid #dddddd}
 .drow-k{font-size:14px;color:#41454d;padding-top:4px}
 .gstats{display:flex;flex-direction:column;gap:20px}
-#play{scroll-snap-align:none}
-#play .sec-in{padding-top:0;padding-bottom:0;gap:0}
-.play-a,.play-b{min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,48px);padding:clamp(24px,5vh,72px) 0 calc(48px + clamp(16px,4vh,56px));scroll-snap-align:start}
-.play-a{min-height:calc(100vh - 73px)}
-.play-b .glib{margin-top:0}
-@media (min-width:1100px){#play .gstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}#play .gauges{min-height:0}}
+.play-a,.play-b{display:flex;flex-direction:column;gap:inherit}
+@media (min-width:721px){
+#play .sec-in{min-height:calc(100vh - 73px);justify-content:center;padding-top:clamp(12px,3vh,48px);padding-bottom:calc(48px + clamp(10px,2.5vh,36px));gap:clamp(10px,2vh,24px)}
+#play .h2{font-size:clamp(24px,3.3vh,36px)}
+#play .pie-card{padding:12px 20px;gap:8px}
+#play .pie-t{font-size:14px}
+#play .pie-num .gnum{font-size:26px}
+#play .pie-body{gap:6px}
+#play .stack{height:10px}
+#play .pie-leg li{padding:6px 0;font-size:13px;gap:8px}
+#play .sw{width:10px;height:10px;margin-top:4px}
+#play .leg-incv{gap:4px;margin-top:4px;font-size:11.5px;line-height:1.35}
+#play .leg-incv span{padding:1px 6px}
+#play .gauges{min-height:0;padding:2px 20px;justify-content:space-evenly}
+#play .gauge{padding:6px 0;gap:2px 16px;grid-template-columns:minmax(0,170px) minmax(0,1fr) 64px}
+#play .glab{font-size:13px}
+#play .gsub{font-size:11px}
+#play .gtrack{height:10px}
+#play .gauge .gnum{font-size:20px}
+#play .glib{gap:10px;margin-top:0}
+#play .gfilters{gap:6px}
+#play .gtab{height:30px;padding:0 12px;font-size:13px}
+#play .gflab{padding-top:7px}
+#play .glist{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));column-gap:20px}
+#play .gitem{padding:8px 0;gap:4px}
+#play .gname{font-size:15px}
+#play .gtag{height:18px;padding:0 6px;font-size:10.5px}
+#play .gmeta{gap:5px;font-size:11.5px}
+#play .gmore{height:32px;padding:0 16px;font-size:13px}
+}
+@media (min-width:1100px){#play .gstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+@media (min-width:1200px){#play .glist{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:721px) and (max-height:740px){#play .sec-in{gap:8px;padding-top:6px}#play .h2{font-size:22px}#play .pie-leg li{padding:4px 0}#play .gtab{height:28px}#play .pie-card{padding:10px 18px}}
+@media (min-width:721px) and (max-height:800px){#play .pie-num{display:none}#play .leg-incv{font-size:11px}#play .gauge{padding:4px 0}#play .gitem{padding:6px 0;gap:3px}#play .gname{font-size:14px}}
 .pie-card{margin:0;display:flex;flex-direction:column;gap:18px;border:1px solid #dddddd;border-radius:8px;padding:24px 28px;background:#ffffff}
 .pie-t{font-size:16px;font-weight:600;color:#181d26}
 .pie-num{display:flex;align-items:baseline;gap:2px}
@@ -180,10 +209,10 @@ a:hover,a:active{color:#1a3866}
     <div class="nav-l">
       <a href="#top" class="brand">오세진</a>
       <div class="nav-links">
-<a href="#experience" class="nl">경험</a>
-<a href="#play" class="nl">플레이 내역</a>
-<a href="#projects-sec" class="nl">프로젝트</a>
-<a href="#about-sec" class="nl">자기소개</a>
+<a href="#experience" class="nl" data-t="경험">경험</a>
+<a href="#play" class="nl" data-t="플레이 내역">플레이 내역</a>
+<a href="#projects-sec" class="nl" data-t="프로젝트">프로젝트</a>
+<a href="#about-sec" class="nl" data-t="자기소개">자기소개</a>
 </div>
     </div>
     <a href="mailto:gccx1903@naver.com" class="btn-mint" data-click="이메일 보내기 (상단 메뉴)">이메일 보내기</a>
