@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Light.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-padding-top:72px}
+body{margin:0;background:#ffffff;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#333840}
+h1,h2,h3,p{margin:0}
+a{color:#1b61c9;text-decoration:none}
+a:hover,a:active{color:#1a3866}
+:focus-visible{outline:2px solid #458fff;outline-offset:2px}
+@keyframes dlgFade{from{opacity:0}to{opacity:1}}
+@keyframes dlgRise{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#ffffff;color:#333840;font-family:'Pretendard',system-ui,sans-serif;word-break:keep-all">
+
+  <nav style="position:sticky;top:0;z-index:10;background:#ffffff">
+    <div style="max-width:1440px;min-height:72px;margin:0 auto;padding:0 64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 56px">
+        <a href="{{ homeHref }}" style="font-size:17px;font-weight:600;color:#181d26;letter-spacing:-0.02em;text-transform:uppercase">{{ profile.name }}</a>
+        <div style="display:flex;flex-wrap:nowrap;white-space:nowrap;gap:8px 32px;font-size:13px;font-weight:500;letter-spacing:0.08em">
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+            <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><a href="{{ n.href }}" style="color:#181d26;font-weight:600;padding-bottom:4px;border-bottom:1px solid #181d26">{{ n.label }}</a></sc-if>
+            <sc-if value="{{ n.idle }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" style="color:#41454d;padding-bottom:4px;border-bottom:1px solid transparent" style-hover="color:#181d26;border-bottom-color:#181d26">{{ n.label }}</a></sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <a href="{{ mailto }}" style="display:flex;align-items:center;height:40px;padding:0 20px;background:#d6efe3;color:#181d26;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:0.04em" style-hover="background:#c4e6d6">이메일 보내기</a>
+    </div>
+  </nav>
+
+  <section>
+    <div style="min-height:calc(100vh - 72px);max-width:1440px;margin:0 auto;padding:96px 64px;display:flex;flex-direction:column;justify-content:center;gap:48px;scroll-snap-align:start">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e;{{ h1s }}" data-rv="h1">{{ profile.role }} 지원</div>
+        <h1 data-rv="h2" data-delay="0.15" style="font-size:clamp(56px,9vw,128px);font-weight:500;line-height:1;letter-spacing:-0.04em;color:#181d26;{{ h2s }}">프로젝트 경험</h1>
+      </div>
+      <a data-rv="h3" data-delay="0.3" href="#projects" style="align-self:flex-start;display:inline-flex;align-items:center;height:56px;padding:0 32px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;color:#181d26;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;{{ h3s }}" style-hover="border-color:#1f6b4e;color:#1f6b4e">프로젝트 보기</a>
+    </div>
+    <div id="projects" style="max-width:1440px;margin:0 auto;padding:96px 64px 128px;display:flex;flex-direction:column;gap:48px;border-top:1px solid #dddddd">
+      <sc-if value="{{ isCards }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+            <a data-rv="{{ p.rk }}" href="{{ p.href }}" style="display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:240px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;padding:32px;{{ p.rs }}" style-hover="border-color:#1f6b4e">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#41454d">{{ p.team }}</div>
+                <h3 style="font-size:28px;font-weight:500;line-height:1.3;letter-spacing:-0.02em;color:#181d26">{{ p.game }}</h3>
+              </div>
+              <div style="border-top:1px solid #dddddd;padding-top:20px;font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+        <div style="border-bottom:1px solid #dddddd">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+            <a data-rv="{{ p.rk }}" href="{{ p.href }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:0;align-content:center;min-height:calc(100vh - 72px);scroll-snap-align:start;color:#181d26;{{ p.rs }}">
+              <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
+                <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:#41454d;min-width:32px">{{ p.no }}</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#41454d">{{ p.team }}</div>
+                  <div style="font-size:40px;font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26">{{ p.game }}</div>
+                </div>
+              </div>
+              <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+<sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePhone }}" style="position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0.5);animation:dlgFade .35s ease both"></div>
+  <div role="dialog" style="animation:dlgRise .45s cubic-bezier(.2,.7,.2,1) both;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:20px;padding:32px;background:#ffffff;border:1px solid #dddddd;border-radius:8px;box-shadow:0 16px 48px rgba(24,29,38,0.24)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">전화 번호</span>
+      <button onClick="{{ closePhone }}" style="height:36px;padding:0 16px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;font-size:13px;font-weight:600;color:#181d26;cursor:pointer" style-hover="border-color:#1f6b4e;color:#1f6b4e">닫기</button>
+    </div>
+    <div style="font-size:24px;font-weight:600;color:#181d26">{{ profile.name }}</div>
+    <a href="tel:010-5703-5406" style="font-size:32px;font-weight:500;letter-spacing:-0.02em;color:#181d26;text-decoration:none" style-hover="color:#1f6b4e">010-5703-5406</a>
+  </div>
+  </sc-if>
+  <footer style="position:fixed;left:0;right:0;bottom:0;z-index:10;background:#ffffff;border-top:1px solid #dddddd">
+    <div style="max-width:1440px;margin:0 auto;padding:14px 64px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#41454d">
+      <span>© 2026 {{ profile.name }} · {{ profile.role }}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 32px">
+        <button onClick="{{ openPhone }}" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#41454d" style-hover="color:#181d26">전화 번호</button>
+        <a href="https://drive.google.com/drive/folders/1CHsS_aN1KsW5pksvAhXzX_cLN66UHsDw?usp=drive_link" target="_blank" rel="noopener" style="color:#41454d" style-hover="color:#181d26">포트폴리오</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;projectView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;카드&quot;,&quot;리스트&quot;],&quot;default&quot;:&quot;리스트&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { seen: {}, dlg: false };
+  openPhone = () => this.setState({ dlg: true }, () => { document.documentElement.style.overflow = 'hidden'; });
+  closePhone = () => this.setState({ dlg: false }, () => { document.documentElement.style.overflow = ''; });
+  componentDidMount() {
+    document.documentElement.style.overflow = this.state.dlg ? 'hidden' : '';
+    const go = () => { const els = document.querySelectorAll('[data-rv]'); if (!els.length) return setTimeout(go, 100); let fired = false; const io = new IntersectionObserver(es => { fired = true; es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1) ' + (el.dataset.delay || 0) + 's, transform .9s cubic-bezier(.2,.7,.2,1) ' + (el.dataset.delay || 0) + 's'; el.style.opacity = '1'; el.style.transform = 'none'; io.unobserve(el); } }); }, { threshold: 0.1 }); els.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(32px)'; io.observe(el); });
+      const show = el => { if (el.dataset.shown) return; el.dataset.shown = '1'; const d = el.dataset.delay || 0; el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1) ' + d + 's, transform .9s cubic-bezier(.2,.7,.2,1) ' + d + 's'; el.style.opacity = '1'; el.style.transform = 'none'; };
+      els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) show(el); });
+      setTimeout(() => { if (!fired) els.forEach(show); }, 1500); };
+    go();
+    this.rvWatch();
+  }
+  rvWatch() {
+    const els = [...document.querySelectorAll('[data-rv]')];
+    if (!els.length) return setTimeout(() => this.rvWatch(), 100);
+    const E = 'cubic-bezier(.2,.7,.2,1)';
+    const set = (el, on, d) => { el.dataset.on = on ? '1' : ''; el.style.transition = `opacity .65s ${E} ${d}s, transform .65s ${E} ${d}s`; el.style.opacity = on ? '1' : '0'; el.style.transform = 'none'; };
+    const inv = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15; };
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const enter = els.filter(el => !el.dataset.on && inv(el));
+      enter.forEach((el, k) => set(el, true, k * 0.06 + Number(el.dataset.delay || 0)));
+      els.forEach(el => { if (!inv(el)) set(el, false, 0); });
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+    addEventListener('wheel', e => { if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
+    setTimeout(sync, 60);
+    setTimeout(sync, 700);
+  }
+  renderVals() {
+    const HOME = '오세진%20홈페이지%20v3.dc.html';
+    const profile = { name: '오세진', role: '전투 시스템 기획자', email: 'gccx1903@naver.com' };
+    const nav = [
+      { k: 'exp', label: '경험', href: HOME + '#experience' },
+      { k: 'proj', label: '프로젝트', href: '프로젝트.dc.html' },
+      { k: 'about', label: '자기소개', href: '자기소개.dc.html' },
+    ].map(n => ({ ...n, active: n.k === 'proj', idle: n.k !== 'proj' }));
+    const projects = [
+      { game: '게임이름 1', team: 'TEAM 5', period: '2026.09.22 – 2026.12.03', days: '73일', detail: '프로젝트 게임의 전체 스토리, 설정 구성' },
+      { game: '게임이름 2', team: '언리얼 개인 프로젝트', period: '2026.07 – 현재', days: '36일 · 갱신 중', detail: 'CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현' },
+      { game: '게임이름 3', team: '흑막님 팀', period: '2026.05 – 2026.06', days: '14일', detail: '뱀서라이크 장르 게임에 맞는 전투 요소 구현에 필요한 시스템 문서 작성' },
+      { game: '게임이름 4', team: '화이트로그 팀', period: '2026.04 – 2026.04', days: '10일', detail: '시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성' },
+    ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0'), href: `프로젝트상세.dc.html?p=${i + 1}` }));
+    const on = k => !!this.state.seen[k];
+    const t = 'transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)';
+    const fx = () => '';
+    const view = this.props.projectView ?? '리스트';
+    return {
+      dlg: this.state.dlg, openPhone: this.openPhone, closePhone: this.closePhone, profile, nav, projects: projects.map((p, i) => ({ ...p, rk: 'p' + i, rs: fx('p' + i, 0.05 * i) })), h1s: fx('h1'), h2s: fx('h2', 0.15), h3s: fx('h3', 0.3),
+      homeHref: HOME,
+      mailto: `mailto:${profile.email}`,
+      isCards: view === '카드', isList: view === '리스트',
+    };
+  }
+}
+</script>
+</body>
+</html>

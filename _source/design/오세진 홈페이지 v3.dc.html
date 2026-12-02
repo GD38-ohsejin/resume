@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./icons-inline.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Light.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-padding-top:72px}
+body{margin:0;background:#ffffff;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#333840}
+h1,h2,h3,p{margin:0}
+a{color:#1b61c9;text-decoration:none}
+a:hover,a:active{color:#1a3866}
+:focus-visible{outline:2px solid #458fff;outline-offset:2px}
+@keyframes dlgFade{from{opacity:0}to{opacity:1}}
+@keyframes dlgRise{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;background:#ffffff;color:#333840;font-family:'Pretendard',system-ui,sans-serif;word-break:keep-all">
+
+  <nav style="position:sticky;top:0;z-index:10;background:#ffffff">
+    <div style="max-width:1440px;min-height:72px;margin:0 auto;padding:0 64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 56px">
+        <a href="{{ homeHref }}" style="font-size:17px;font-weight:600;color:#181d26;letter-spacing:-0.02em">{{ profile.name }}</a>
+        <div style="display:flex;flex-wrap:nowrap;white-space:nowrap;gap:8px 32px;font-size:13px;font-weight:500;letter-spacing:0.08em">
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+            <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}"><a href="{{ n.href }}" style="color:#181d26;font-weight:600;padding-bottom:4px;border-bottom:1px solid #181d26">{{ n.label }}</a></sc-if>
+            <sc-if value="{{ n.idle }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" style="color:#41454d;padding-bottom:4px;border-bottom:1px solid transparent" style-hover="color:#181d26;border-bottom-color:#181d26">{{ n.label }}</a></sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <a href="{{ mailto }}" style="display:flex;align-items:center;height:40px;padding:0 20px;background:#d6efe3;color:#181d26;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:0.04em" style-hover="background:#c4e6d6">이메일 보내기</a>
+    </div>
+  </nav>
+
+  <header id="top" style="min-height:calc(100vh - 72px);max-width:1440px;margin:0 auto;padding:96px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;scroll-snap-align:start">
+    <div style="grid-column:span 8;display:flex;flex-direction:column;gap:24px;min-width:0">
+      <div data-rv="h1" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e;{{ h1s }}">{{ profile.role }} 지원</div>
+      <h1 data-rv="h2" data-delay="0.15" style="font-size:clamp(64px,10vw,128px);font-weight:500;line-height:1;letter-spacing:-0.035em;color:#181d26;{{ h2s }}">{{ profile.name }}</h1>
+      <div data-rv="h3" data-delay="0.3" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;{{ h3s }}">
+        <a href="{{ mailto }}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;background:#d6efe3;color:#181d26;border-radius:8px;font-size:14px;font-weight:500"><span style="display:block;width:15px;height:15px;background:{{ icons.mail }}"></span>{{ profile.email }}</a>
+        <div style="display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:8px;font-size:14px;font-weight:500"><span style="display:block;width:15px;height:15px;background:{{ icons.phone }}"></span>{{ profile.phone }}</div>
+        <a href="https://drive.google.com/drive/folders/1CHsS_aN1KsW5pksvAhXzX_cLN66UHsDw?usp=drive_link" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:8px;font-size:14px;font-weight:500" style-hover="border-color:#9297a0"><img src="assets/logo-gdrive.png" alt="" style="display:block;width:16px;height:16px;object-fit:contain">{{ profile.portfolio }}</a>
+      </div>
+    </div>
+    <sc-if value="{{ showPhoto }}" hint-placeholder-val="{{ true }}">
+      <div data-rv="h4" data-delay="0.2" style="grid-column:span 4;aspect-ratio:4/5;background:#f8fafc;border-radius:8px;overflow:hidden;{{ h4s }}"><image-slot id="id-photo" shape="rounded" radius="8" src="assets/photo.jpg" placeholder="증명사진"></image-slot></div>
+    </sc-if>
+  </header>
+
+  <section id="experience" style="border-top:1px solid #dddddd;min-height:calc(100vh - 72px);scroll-snap-align:start">
+    <div style="max-width:1440px;margin:0 auto;padding:128px 64px;display:flex;flex-direction:column;gap:64px">
+      <h2 data-rv="eh" style="font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#181d26;{{ ehs }}">경험 한눈에 보기</h2>
+      <div style="display:flex;flex-direction:column;gap:64px">
+        <sc-for list="{{ planGroups }}" as="g" hint-placeholder-count="1">
+          <div data-rv="{{ g.rk }}" style="display:flex;flex-direction:column;gap:28px;{{ g.rs }}">
+            <h3 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em;color:#181d26">{{ g.name }}</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 8px">
+              <sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 4px 8px;border-radius:8px;text-align:center" style-hover="background:#eef4f1">
+                  <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:14px;background:#ffffff;box-shadow:0 1px 2px rgba(24,29,38,0.12),0 4px 12px rgba(24,29,38,0.08)">
+                    <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ true }}"><span style="display:block;width:32px;height:32px;background:{{ c.src }}"></span></sc-if>
+                    <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="display:block;width:40px;height:40px;background:{{ c.bgImg }}"></span></sc-if>
+                  </span>
+                  <span style="font-size:13px;font-weight:500;line-height:1.35;color:#181d26">{{ c.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <div data-rv="1" style="display:flex;flex-direction:column;gap:28px">
+          <h3 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em;color:#181d26">숙련 기술</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:40px 48px;align-items:start">
+            <sc-for list="{{ skillGroups }}" as="g" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <h4 style="margin:0;padding-bottom:10px;border-bottom:1px solid #c9cdd3;font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">{{ g.name }}</h4>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 8px">
+              <sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 4px 8px;border-radius:8px;text-align:center" style-hover="background:#eef4f1">
+                  <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:14px;background:#ffffff;box-shadow:0 1px 2px rgba(24,29,38,0.12),0 4px 12px rgba(24,29,38,0.08)">
+                    <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ true }}"><span style="display:block;width:32px;height:32px;background:{{ c.src }}"></span></sc-if>
+                    <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="display:block;width:40px;height:40px;background:{{ c.bgImg }}"></span></sc-if>
+                  </span>
+                  <span style="font-size:13px;font-weight:500;line-height:1.35;color:#181d26">{{ c.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" style="border-top:1px solid #dddddd;min-height:calc(100vh - 72px);scroll-snap-align:start">
+    <div style="max-width:1440px;margin:0 auto;padding:128px 64px;display:flex;flex-direction:column;gap:64px">
+      <h2 data-rv="ph" style="font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#181d26;{{ phs }}">인적사항</h2>
+      <div style="max-width:720px">
+        <sc-for list="{{ info }}" as="r" hint-placeholder-count="4">
+          <div data-rv="{{ r.rk }}" style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.55;padding:18px 0;border-bottom:1px solid #dddddd;{{ r.rs }}">
+            <span style="font-size:14px;color:#41454d;padding-top:2px">{{ r.k }}</span>
+            <div style="display:flex;flex-direction:column;gap:4px;color:#181d26">
+              <sc-for list="{{ r.lines }}" as="l" hint-placeholder-count="1"><div>{{ l.t }}</div></sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+<section id="play" style="border-top:1px solid #dddddd;min-height:calc(100vh - 72px);scroll-snap-align:start">
+    <div style="max-width:1440px;margin:0 auto;padding:128px 64px;display:flex;flex-direction:column;gap:64px">
+      <h2 data-rv="1" style="font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#181d26">게임 플레이 경험</h2>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <figure data-rv="1" role="img" aria-label="{{ pieAria }}" style="margin:0;display:flex;flex-direction:column;gap:18px;border:1px solid #dddddd;border-radius:8px;padding:24px 28px;background:#ffffff">
+          <figcaption style="font-size:16px;font-weight:600;color:#181d26">플레이한 게임</figcaption>
+          <div style="display:flex;align-items:baseline;gap:2px"><span style="font-size:40px;font-weight:600;letter-spacing:-0.03em;color:#181d26;line-height:1">{{ N }}</span><span style="font-size:14px;font-weight:500;color:#41454d">개</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+            <span aria-hidden="true" style="display:flex;flex-direction:row;gap:2px;width:100%;height:12px;border-radius:6px;overflow:hidden">
+              <sc-for list="{{ pieSegs }}" as="sg" hint-placeholder-count="3"><span title="{{ sg.title }}" style="display:block;min-width:6px;flex:{{ sg.grow }} 1 0;background:{{ sg.color }}"></span></sc-for>
+            </span>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:32px">
+              <sc-for list="{{ pieLegend }}" as="lg" hint-placeholder-count="3">
+                <li style="flex:{{ lg.flex }};display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid #eceef1;font-size:14px;color:#181d26">
+                  <span style="width:12px;height:12px;border-radius:3px;margin-top:4px;background:{{ lg.color }}"></span>
+                  <span style="display:flex;flex-direction:column;gap:2px;font-weight:500">{{ lg.name }}
+                    <sc-if value="{{ lg.isOther }}" hint-placeholder-val="{{ false }}"><span style="display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;font-weight:400;color:#41454d;line-height:1.4"><sc-for list="{{ lg.inc }}" as="x" hint-placeholder-count="5"><span style="white-space:nowrap;padding:2px 8px;border-radius:4px;background:#fbf3dc">{{ x.t }}</span></sc-for></span></sc-if>
+                  </span>
+                  <span style="font-weight:600;white-space:nowrap">{{ lg.value }}<small style="font-size:12px;font-weight:500;color:#5b616b"> · {{ lg.pct }}%</small></span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </figure>
+      <div style="display:flex;flex-direction:column;justify-content:space-around;min-height:434px;border:1px solid #dddddd;border-radius:8px;padding:8px 28px;background:#ffffff">
+        <sc-for list="{{ gauges }}" as="gg" hint-placeholder-count="4">
+          <figure data-rv="1" role="img" aria-label="{{ gg.aria }}" title="{{ gg.aria }}" style="margin:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 60px;align-items:center;gap:8px 24px;padding:12px 0;border-bottom:{{ gg.line }}">
+            <figcaption style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;font-weight:600;color:#181d26">{{ gg.label }}</span>
+              <span style="font-size:12px;color:#41454d">{{ gg.sub }}</span>
+            </figcaption>
+            <span aria-hidden="true" style="position:relative;display:block;height:12px;border-radius:6px;background:#e3ebe7;overflow:hidden">
+              <span style="position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed #b9c7c0"></span>
+              <span style="position:absolute;top:0;bottom:0;left:0;display:block;width:{{ gg.h }}%;background:{{ gg.color }};box-shadow:{{ gg.ring }};border-radius:0 4px 4px 0"></span>
+            </span>
+            <div style="display:flex;justify-content:flex-end;align-items:baseline;gap:2px">
+              <span style="font-size:24px;font-weight:600;letter-spacing:-0.03em;color:#181d26;line-height:1">{{ gg.value }}</span>
+              <span style="font-size:12px;font-weight:500;color:#41454d">{{ gg.unit }}</span>
+            </div>
+          </figure>
+        </sc-for>
+      </div>
+      </div>
+      <div data-rv="1" style="display:flex;flex-direction:column;gap:20px;margin-top:8px">
+        <div role="toolbar" aria-label="장르별로 보기" style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ gtabs }}" as="t" hint-placeholder-count="4">
+            <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;border:1px solid {{ t.onBorder }};background:{{ t.onBg }};color:{{ t.onColor }}"><sc-if value="{{ t.hasDot }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:{{ t.dot }}"></span></sc-if>{{ t.label }}<span style="color:{{ t.onCount }}">{{ t.count }}</span></button></sc-if>
+            <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #c9cdd3;background:#ffffff;color:#333840" style-hover="border-color:{{ t.hover }}"><sc-if value="{{ t.hasDot }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:{{ t.dot }}"></span></sc-if>{{ t.label }}<span style="color:#5b616b">{{ t.count }}</span></button></sc-if>
+          </sc-for>
+        </div>
+        <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:32px;border-top:1px solid #181d26">
+          <sc-for list="{{ glist }}" as="g" hint-placeholder-count="8">
+            <li style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid #dddddd">
+              <span style="font-size:17px;font-weight:500;letter-spacing:-0.01em;color:#181d26">{{ g.name }}</span>
+              <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#5b616b"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:{{ g.color }}"></span>{{ g.genre }}
+                <sc-if value="{{ g.ending }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11px;font-weight:600;background:#d6efe3;color:#1f4d3a">엔딩</span></sc-if>
+                <sc-if value="{{ g.h10 }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11px;font-weight:600;border:1px solid #c9cdd3;color:#41454d">10시간+</span></sc-if>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{ gmoreShow }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ showAllPlays }}" style="align-self:flex-start;height:40px;padding:0 20px;border-radius:8px;border:1px solid #c9cdd3;background:#ffffff;font:inherit;font-size:14px;font-weight:600;color:#181d26;cursor:pointer" style-hover="border-color:#181d26">{{ gmoreLabel }}</button></sc-if>
+      </div>
+    </div>
+  </section>
+<section id="projects-sec" style="border-top:1px solid #dddddd">
+    <div style="max-width:1440px;margin:0 auto;padding:0 64px">
+      <div data-rv="1" style="display:flex;flex-direction:column;gap:20px;min-height:calc(100vh - 72px);justify-content:center;scroll-snap-align:start">
+        <h2 style="font-size:clamp(56px,9vw,128px);font-weight:500;line-height:1;letter-spacing:-0.04em;color:#181d26">프로젝트 경험</h2>
+        <a href="#pr01" style="align-self:flex-start;display:inline-flex;align-items:center;height:56px;padding:0 32px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;color:#181d26;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase" style-hover="border-color:#1f6b4e;color:#1f6b4e">프로젝트 보기</a>
+      </div>
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+        <a data-rv="1" id="pr{{ p.no }}" href="#pd{{ p.no }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;align-content:center;min-height:calc(100vh - 72px);scroll-snap-align:start;color:#181d26">
+          <div style="display:flex;align-items:baseline;gap:32px;min-width:0">
+            <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:#41454d;min-width:32px">{{ p.no }}</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#41454d">{{ p.team }}</div>
+              <div style="font-size:40px;font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26">{{ p.game }}</div>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e">자세히 보기 →</div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+    <section id="pd{{ p.no }}" data-rv="1" style="border-top:1px solid #dddddd;min-height:calc(100vh - 72px);scroll-snap-align:start">
+      <div style="max-width:1440px;margin:0 auto;padding:0 64px;min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:48px">
+        <a href="#projects-sec" style="font-size:14px;font-weight:500;color:#41454d" style-hover="color:#181d26">← 프로젝트 목록</a>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">{{ p.team }}</div>
+          <h3 style="font-size:clamp(44px,7vw,80px);font-weight:500;line-height:1.1;letter-spacing:-0.035em;color:#181d26">{{ p.game }}</h3>
+        </div>
+        <div style="max-width:720px;display:flex;flex-direction:column;border-bottom:1px solid #dddddd">
+          <sc-for list="{{ p.rows }}" as="r" hint-placeholder-count="2">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:20px;line-height:1.6;padding:24px 0;border-top:1px solid #dddddd"><span style="font-size:14px;color:#41454d;padding-top:4px">{{ r.k }}</span><div style="display:flex;flex-direction:column;gap:12px;color:#181d26;text-wrap:pretty"><sc-for list="{{ r.lines }}" as="l" hint-placeholder-count="1"><div>{{ l.t }}</div></sc-for></div></div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-for>
+  <section id="about-sec" style="border-top:1px solid #dddddd">
+    <div style="max-width:1440px;margin:0 auto;padding:0 64px">
+      <div data-rv="1" style="display:flex;flex-direction:column;gap:20px;min-height:calc(100vh - 72px);justify-content:center;scroll-snap-align:start">
+        <h2 style="font-size:clamp(56px,9vw,128px);font-weight:500;line-height:1;letter-spacing:-0.04em;color:#181d26">자기소개</h2>
+      </div>
+      <sc-for list="{{ aboutSteps }}" as="s" hint-placeholder-count="2">
+        <div data-rv="1" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;min-height:calc(100vh - 72px);padding:48px 0;scroll-snap-align:start">
+          <div style="grid-column:span 8;display:flex;flex-direction:column;gap:16px;min-width:0">
+            <h3 style="font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#181d26;text-wrap:balance">{{ s.headline }}</h3>
+            <p style="font-size:24px;line-height:1.7;color:#333840;text-wrap:pretty">{{ s.para }}</p>
+          </div>
+          <div style="grid-column:span 4;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:8px">
+            <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#41454d">{{ s.no }}</div>
+            <div style="font-size:18px;font-weight:500;color:#181d26">{{ s.title }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePhone }}" style="position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0.5);animation:dlgFade .35s ease both"></div>
+  <div role="dialog" style="animation:dlgRise .45s cubic-bezier(.2,.7,.2,1) both;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:20px;padding:32px;background:#ffffff;border:1px solid #dddddd;border-radius:8px;box-shadow:0 16px 48px rgba(24,29,38,0.24)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">전화 번호</span>
+      <button onClick="{{ closePhone }}" style="height:36px;padding:0 16px;background:#f8fafc;border:1px solid #dddddd;border-radius:8px;font-size:13px;font-weight:600;color:#181d26;cursor:pointer" style-hover="border-color:#1f6b4e;color:#1f6b4e">닫기</button>
+    </div>
+    <div style="font-size:24px;font-weight:600;color:#181d26">{{ profile.name }}</div>
+    <a href="tel:010-5703-5406" style="font-size:32px;font-weight:500;letter-spacing:-0.02em;color:#181d26;text-decoration:none" style-hover="color:#1f6b4e">010-5703-5406</a>
+  </div>
+  </sc-if>
+  <footer style="position:fixed;left:0;right:0;bottom:0;z-index:10;background:#ffffff;border-top:1px solid #dddddd">
+    <div style="max-width:1440px;margin:0 auto;padding:14px 64px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#41454d">
+      <span>© 2026 {{ profile.name }} · {{ profile.role }}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 32px">
+        <button onClick="{{ openPhone }}" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#41454d" style-hover="color:#181d26">전화 번호</button>
+        <a href="https://drive.google.com/drive/folders/1CHsS_aN1KsW5pksvAhXzX_cLN66UHsDw?usp=drive_link" target="_blank" rel="noopener" style="color:#41454d" style-hover="color:#181d26">포트폴리오</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showPhoto&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { seen: {}, dlg: false, playGenre: '', playAll: false };
+  showAllPlays = () => this.setState({ playAll: true });
+  openPhone = () => this.setState({ dlg: true }, () => { document.documentElement.style.overflow = 'hidden'; });
+  closePhone = () => this.setState({ dlg: false }, () => { document.documentElement.style.overflow = ''; });
+  componentDidMount() {
+    document.documentElement.style.overflow = this.state.dlg ? 'hidden' : '';
+    if (!window.__ICONS) { const t = setInterval(() => { if (window.__ICONS) { clearInterval(t); this.forceUpdate(); } }, 50); }
+    const go = () => { const els = document.querySelectorAll('[data-rv]'); if (!els.length) return setTimeout(go, 100); let fired = false; const io = new IntersectionObserver(es => { fired = true; es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1) ' + (el.dataset.delay || 0) + 's, transform .9s cubic-bezier(.2,.7,.2,1) ' + (el.dataset.delay || 0) + 's'; el.style.opacity = '1'; el.style.transform = 'none'; io.unobserve(el); } }); }, { threshold: 0.1 }); els.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(32px)'; io.observe(el); });
+      const show = el => { if (el.dataset.shown) return; el.dataset.shown = '1'; const d = el.dataset.delay || 0; el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1) ' + d + 's, transform .9s cubic-bezier(.2,.7,.2,1) ' + d + 's'; el.style.opacity = '1'; el.style.transform = 'none'; };
+      els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) show(el); });
+      setTimeout(() => { if (!fired) els.forEach(show); }, 1500); };
+    go();
+    this.rvWatch();
+  }
+  rvWatch() {
+    const els = [...document.querySelectorAll('[data-rv]')];
+    if (!els.length) return setTimeout(() => this.rvWatch(), 100);
+    const E = 'cubic-bezier(.2,.7,.2,1)';
+    const set = (el, on, d) => { el.dataset.on = on ? '1' : ''; el.style.transition = `opacity .65s ${E} ${d}s, transform .65s ${E} ${d}s`; el.style.opacity = on ? '1' : '0'; el.style.transform = 'none'; };
+    const inv = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15; };
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const enter = els.filter(el => !el.dataset.on && inv(el));
+      enter.forEach((el, k) => set(el, true, k * 0.06 + Number(el.dataset.delay || 0)));
+      els.forEach(el => { if (!inv(el)) set(el, false, 0); });
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+    addEventListener('wheel', e => { if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
+    setTimeout(sync, 60);
+    setTimeout(sync, 700);
+  }
+  renderVals() {
+    const on = k => !!this.state.seen[k];
+    const t = 'transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)';
+    const fx = () => '';
+    const ACC = '#1f6b4e';
+    const HOME = '오세진%20홈페이지%20v3.dc.html';
+    const SV = (n, color) => { const raw = window.__ICONS && window.__ICONS[n]; const u = raw ? 'data:image/svg+xml,' + encodeURIComponent(decodeURIComponent(raw.slice(19)).replace(/currentColor/g, color)) : `https://unpkg.com/lucide-static@0.460.0/icons/${n}.svg`; return `url("${u}") center / contain no-repeat`; };
+    const profile = { name: '오세진', role: '전투 시스템 기획자', phone: '010-5703-5406', email: 'gccx1903@naver.com', portfolio: '포트폴리오' };
+    const nav = [
+      { k: 'exp', label: '경험', href: '#experience' },
+      { k: 'play', label: '플레이 경험', href: '#play' },
+      { k: 'proj', label: '프로젝트', href: '#projects-sec' },
+      { k: 'about', label: '자기소개', href: '#about-sec' },
+    ].map(n => ({ ...n, active: false, idle: true }));
+    const C = {
+      scenario: { label: '시나리오', icon: 'pen-line' },
+      combat: { label: '전투 시스템', icon: 'swords' },
+      milestone: { label: '마일스톤', icon: 'flag' },
+      produce: { label: '프로듀싱', icon: 'clapperboard' },
+      dev: { label: '기획 및 개발 총괄', icon: 'compass' },
+      sound: { label: '사운드 리소스', icon: 'music' },
+      ue: { label: 'Unreal Engine', img: 'assets/logo-unreal-v2.png', fit: 'contain' },
+      unity: { label: 'Unity', img: 'assets/logo-unity.jpg', fit: 'contain' },
+      word: { label: 'MS Word', img: 'assets/logo-word.png' },
+      ppt: { label: 'MS PowerPoint', img: 'assets/logo-ppt.png', fit: 'contain' },
+      excel: { label: 'MS Excel', img: 'assets/logo-excel.png', fit: 'contain' },
+      claude: { label: 'Claude', img: 'assets/logo-claude.png', fit: 'contain' },
+      claudecode: { label: 'Claude Code', img: 'assets/logo-claude.png', fit: 'contain' },
+      gpt: { label: 'ChatGPT', img: 'assets/logo-chatgpt.png', fit: 'contain' },
+      codex: { label: 'Codex', img: 'assets/logo-chatgpt.png', fit: 'contain' },
+      eleven: { label: 'ElevenLabs', icon: 'audio-waveform' },
+      github: { label: 'GitHub', icon: 'git-branch' },
+      jira: { label: 'Jira', img: 'assets/logo-jira.jpg', fit: 'contain' },
+      confluence: { label: 'Confluence', img: 'assets/logo-confluence.jpg', fit: 'contain' },
+    };
+    const chip = id => { const c = C[id]; return { label: c.label, icon: !!c.icon, img: c.img || '', src: c.icon ? SV(c.icon, ACC) : '', bgImg: c.img ? `url(${c.img}) center / contain no-repeat` : '' }; };
+    const mkGroups = (list, pre) => list.map((g, i) => ({ name: g.name, chips: g.ids.map(chip), rk: pre + i, rs: fx(pre + i) }));
+    const planGroups = mkGroups([
+      { name: '기획 업무', ids: ['scenario', 'combat', 'milestone', 'produce', 'dev', 'sound'] },
+    ], 'gp');
+    const skillGroups = mkGroups([
+      { name: '게임 엔진', ids: ['ue', 'unity'] },
+      { name: '문서 작성 도구', ids: ['word', 'ppt', 'excel'] },
+      { name: '협업 도구', ids: ['jira', 'confluence', 'github'] },
+      { name: 'AI 도구', ids: ['claude', 'claudecode', 'gpt', 'codex', 'eleven'] },
+    ], 'gs');
+    const projects = [
+      { no: '01', team: 'TEAM 5', game: 'Aftermath', period: '2026.09.22 – 2026.12.03', days: '73일', detail: '프로젝트 게임의 전체 스토리, 설정 구성',
+        intro: [
+          '3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3',
+          '멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임',
+        ],
+        work: [
+          '세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성',
+          '사운드 — 사운드 컨셉 기준을 세우고 ElevenLabs로 효과음·BGM을 생성·청음·채택해 사운드 큐 78개(효과음 60 · BGM 8 · UI 8 · 환경음 2)를 게임에 연결',
+        ] },
+      { no: '02', team: '언리얼 개인 프로젝트', game: 'CYBER KNIGHT', period: '2026.07 – 현재', days: '36일 · 갱신 중', detail: 'CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현' },
+      { no: '03', team: '흑막님 팀', game: '흑막님 돌맞을 시간입니다', period: '2026.05 – 2026.06', days: '14일', detail: '뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성' },
+      { no: '04', team: '화이트로그 팀', game: '화이트 로그', period: '2026.04 – 2026.04', days: '10일', detail: '시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성' },
+    ].map((p, i) => ({ ...p, href: `#pd${i + 1}`, rows: [
+      ...(p.intro ? [{ k: '게임 소개', lines: p.intro.map(t => ({ t })) }] : []),
+      { k: '작업 기간', lines: [{ t: `${p.period} · ${p.days}` }] },
+      { k: '작업 내용', lines: (p.work || [p.detail]).map(t => ({ t })) },
+    ] }));
+    const letter = [
+      { no: '01', title: '지원동기', headline: '퀄리티 높은 전투를 위해 끊임없이 고찰하는 전투 시스템 지망생', paras: [
+        '20대 시절부터 게임 기획자가 되고 싶었고 독학과 타 직종을 병행하면서 준비하고 있었습니다 하지만 정작 게임 기획자가 되고 싶어 했지만 어떤 업무와 적성에 맞는지 방향성을 찾지 못해 준비 과정에서 난항을 겪게 됩니다',
+        '그러다 이전부터 데빌 메이 크라이 시리즈(이후 데메크로 줄임) 의 팬이였고 10년만에 나오는 후속작을 준비 하기 위해 전작들인 데메크 3, 4를 즐기기 시작했습니다 그러다 큰 깨달음을 얻었는데 예전부터 게임 구성 중 전투 부분에 관심이 많았고 전투에 특화된 게임들을 주로 즐겨 왔다는거였습니다',
+        '제가 그동안 알지 못했던건 어떻게 보면 취향과 맞는 게임 위주로 즐겨왔기에 당연한 내용이라고 생각했었기에 난항을 겪었을 당시에도 알아차리지 못한 이유가 되기도 했습니다',
+        '그렇게 전투 시스템 업무를 목표 삼아 전투에 특화된 게임들을 즐기면서 플레이에서 전투라는 부분이 구현적으로 혹은 흐름적으로 어떻게 작동하는지 고찰을 하게 되면서 저만의 방향성을 찾게 되었고 전투 부분에서만큼은 그동안 다져진 고찰들로 저만의 대답을 낼수있다고 생각했기에 전투 시스템에 지원하게 되었습니다',
+      ] },
+      { no: '02', title: '직무 역량', headline: '(내가 생각하는 좋은 전투 시스템을 한 문장으로 적습니다)', paras: [
+        '(전투 시스템을 설계할 때 중요하게 보는 기준과, 이를 프로젝트에서 어떻게 적용했는지 적습니다.)',
+      ] },
+    ];
+    // 플레이한 게임 — 게임마다 장르, 엔딩을 봤는지, 10시간 이상 했는지 적으면 목록과 게이지가 함께 바뀝니다.
+    const games = [
+      { name: '귀무자 3', genre: '액션', ending: true, h10: false },
+      { name: '베요네타', genre: '액션', ending: true, h10: false },
+      { name: '데빌 메이 크라이 3', genre: '액션', ending: true, h10: false },
+      { name: '데빌 메이 크라이 4', genre: '액션', ending: true, h10: false },
+      { name: '데빌 메이 크라이 5', genre: '액션', ending: true, h10: false },
+      { name: '바이오하자드 4 리메이크', genre: '서바이벌', ending: true, h10: false },
+      { name: '로그 레거시 2', genre: '로그라이트', ending: false, h10: true },
+      { name: '리스크 오브 레인 2', genre: '로그라이트', ending: true, h10: false },
+    ];
+    // 따로 보여 줄(어필할) 장르와 색. 나머지 장르는 모두 '그 외 장르'로 묶입니다.
+    const FOCUS = [{ genre: '액션', color: '#c8553d' }, { genre: '로그라이트', color: '#3f72af' }];
+    const OTHER = { genre: '그 외 장르', color: '#e0a526' };
+    const OTHER_GENRES = ['서바이벌', '턴제', 'SRPG', '소울라이크', '스토리 내러티브']; // '그 외 장르'에 들어가는 장르 목록
+    const FOCUS_GENRES = FOCUS.map(f => f.genre);
+    const byGenre = [];
+    games.forEach(g => { let row = byGenre.find(r => r.genre === g.genre); if (!row) byGenre.push(row = { genre: g.genre, games: [] }); row.games.push(g.name); });
+    const plays = byGenre.map(r => ({ genre: r.genre, count: r.games.length, games: r.games.map(name => ({ name })) }));
+    const N = games.length;
+    const sel = this.state.playGenre, LIMIT = 12;
+    const matched = games.filter(g => !sel || g.genre === sel);
+    const gcol = genre => (FOCUS.find(f => f.genre === genre) || OTHER).color;
+    const TINT = { '#c8553d': '#f6e3dd', '#3f72af': '#e1e9f4', '#e0a526': '#fbf3dc' };
+    const glist = (this.state.playAll ? matched : matched.slice(0, LIMIT)).map(g => ({ name: g.name, genre: g.genre, ending: g.ending, h10: g.h10, color: gcol(g.genre) }));
+    const gtabs = [{ label: '전체', genre: '', count: N }, ...byGenre.map(r => ({ label: r.genre, genre: r.genre, count: r.games.length }))]
+      .map(t => { const c = t.genre ? gcol(t.genre) : '#181d26'; return { ...t, on: t.genre === sel, off: t.genre !== sel, hasDot: !!t.genre, dot: c, hover: c,
+        onBg: t.genre ? TINT[c] : '#181d26', onBorder: c, onColor: t.genre ? '#181d26' : '#ffffff', onCount: t.genre ? '#41454d' : '#d2d5da',
+        onClick: () => this.setState({ playGenre: t.genre, playAll: false }) }; });
+    const gmoreShow = !this.state.playAll && matched.length > LIMIT;
+    const gmoreLabel = `더 보기 (+${matched.length - LIMIT})`;
+    const cnt = genre => games.filter(g => g.genre === genre).length;
+    const otherList = [...OTHER_GENRES, ...[...new Set(games.map(g => g.genre))].filter(x => !FOCUS_GENRES.includes(x) && !OTHER_GENRES.includes(x)).sort()];
+    const otherN = games.filter(g => !FOCUS_GENRES.includes(g.genre)).length;
+    const otherInc = otherList.map(x => ({ t: cnt(x) ? `${x} ${cnt(x)}` : x }));
+    const pct = v => N ? Math.floor(v / N * 100 + 0.5) : 0;
+    const pieParts = [...FOCUS.map(f => ({ name: f.genre, color: f.color, value: cnt(f.genre) })), { name: OTHER.genre, color: OTHER.color, value: otherN }];
+    const live = pieParts.filter(x => x.value), gap = live.length > 1 ? 1.2 : 0;
+    let acc = 0;
+    const pieSegs = live.map(x => { const p = x.value / N * 100, len = Math.max(p - gap, 0.1); const seg = { grow: x.value, color: x.color, dash: `${len.toFixed(2)} ${(100 - len).toFixed(2)}`, offset: (-acc).toFixed(2), title: `${x.name} ${x.value}개 (${pct(x.value)}%)` }; acc += p; return seg; });
+    const pieLegend = pieParts.map(x => ({ ...x, pct: pct(x.value), isOther: x.name === OTHER.genre, inc: otherInc, flex: x.name === OTHER.genre ? '2 1 320px' : '1 1 220px' }));
+    const pieAria = `플레이한 게임 ${N}개: ` + pieParts.map(x => `${x.name} ${x.value}개`).join(', ');
+    const gauges = [
+      ...FOCUS.map(f => ({ label: `${f.genre} 게임`, value: cnt(f.genre), color: f.color })),
+      { label: '그 외 장르 게임', value: otherN, color: OTHER.color, other: true },
+      { label: '엔딩 본 게임', value: games.filter(g => g.ending).length, color: '#1f6b4e' },
+      { label: '10시간 이상 플레이', value: games.filter(g => g.h10).length, color: '#b2dfca' },
+    ].map((g, i, arr) => ({ ...g, ring: g.ring || 'none', other: !!g.other, inc: otherInc, unit: ` / ${N}`, sub: `전체 ${N}개 중 ${pct(g.value)}%`,
+      aria: `${g.label} ${g.value}개, 전체 ${N}개 중 ${pct(g.value)}%`, h: N ? (g.value / N * 100).toFixed(1) : 0,
+      line: i === arr.length - 1 ? '0' : '1px solid #eceef1' }));
+    const aboutSteps = letter.flatMap(s => s.paras.map((para, pi) => ({ no: s.no, title: s.title, headline: pi === 0 ? s.headline : '', para })));
+    const info = [
+      { k: '생년월일', lines: [{ t: '1992. 01. 28 (만 34세)' }] },
+      { k: '주소', lines: [{ t: '서울 관악구' }] },
+      { k: '학력', lines: [{ t: '2017 연성대학교 졸업 · 컴퓨터소프트웨어과' }, { t: '2010 영락고등학교 졸업 · 문과' }] },
+      { k: '병역', lines: [{ t: '군필' }] },
+    ];
+    return {
+      dlg: this.state.dlg, openPhone: this.openPhone, closePhone: this.closePhone, projects, aboutSteps, plays, gauges, pieSegs, pieLegend, pieAria, N, gtabs, glist, gmoreShow, gmoreLabel, showAllPlays: this.showAllPlays, profile, nav, planGroups, skillGroups, info: info.map((r, i) => ({ ...r, rk: 'i' + i, rs: fx('i' + i, 0.1 * i) })), ehs: fx('eh'), phs: fx('ph'), h1s: fx('h1'), h2s: fx('h2', 0.15), h3s: fx('h3', 0.3), h4s: fx('h4', 0.2),
+      homeHref: '#top',
+      mailto: `mailto:${profile.email}`,
+      icons: { mail: SV('mail', '#181d26'), phone: SV('phone', '#181d26') },
+      showPhoto: this.props.showPhoto ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>

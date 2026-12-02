@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "입사 지원서 템플릿 제작",
+  "entry": "프로젝트상세.dc.html",
+  "pages": [
+    {
+      "path": "프로젝트상세.dc.html",
+      "title": "프로젝트상세",
+      "kind": "page"
+    },
+    {
+      "path": "프로젝트.dc.html",
+      "title": "프로젝트",
+      "kind": "page"
+    },
+    {
+      "path": "자기소개.dc.html",
+      "title": "자기소개",
+      "kind": "page"
+    },
+    {
+      "path": "오세진 홈페이지 v3.dc.html",
+      "title": "오세진 홈페이지 v3",
+      "kind": "page"
+    },
+    {
+      "path": "입사지원서 - 오세진 v3.dc.html",
+      "title": "입사지원서 - 오세진 v3",
+      "kind": "page"
+    },
+    {
+      "path": "오세진 홈페이지 v2.dc.html",
+      "title": "오세진 홈페이지 v2",
+      "kind": "page"
+    },
+    {
+      "path": "입사지원서 - 오세진 v3-standalone.dc.html",
+      "title": "입사지원서 - 오세진 v3-standalone",
+      "kind": "page"
+    },
+    {
+      "path": "오세진 홈페이지.dc.html",
+      "title": "오세진 홈페이지",
+      "kind": "page"
+    },
+    {
+      "path": "입사지원서 - 오세진 v2.dc.html",
+      "title": "입사지원서 - 오세진 v2",
+      "kind": "page"
+    },
+    {
+      "path": "입사지원서 - 오세진.dc.html",
+      "title": "입사지원서 - 오세진",
+      "kind": "page"
+    },
+    {
+      "path": "입사지원서.dc.html",
+      "title": "입사지원서",
+      "kind": "page"
+    },
+    {
+      "path": "export/Resume_OhSejin_static.html",
+      "title": "입사지원서 - 오세진",
+      "kind": "plain"
+    },
+    {
+      "path": "export/Resume_OhSejin.html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend ed667f7ac9c1)",
+  "createdAt": "2026-11-11T12:55:04.506Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/6ffddaa5-2273-4a5c-b31d-bb9f9ae8d5a3",
+    "projectId": "6ffddaa5-2273-4a5c-b31d-bb9f9ae8d5a3",
+    "exportedAt": "2026-11-11T12:55:04.506Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 13,
+      "ok": 13,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}
