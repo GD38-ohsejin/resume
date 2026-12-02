@@ -301,7 +301,7 @@ w(f'''</div>
 <header id="top" class="hero">
   <div class="hero-l">
     <div data-rv style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">{esc(profile['role'])} 지원</div>
-    <h1 data-rv data-delay="0.15" class="htag">장르의 재미를 파악하여 새로운 플레이 경험 구성을 추구하는 기획자 <strong>{n}</strong>입니다</h1>
+    <h1 data-rv data-delay="0.15" class="htag">장르의 재미를 파악하고 새로운 플레이 경험 구성을 추구하려는 기획자 <strong>{n}</strong>입니다</h1>
     <div data-rv data-delay="0.3" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
       <a href="{mailto}" class="pill pill-mint"><span class="ico" style="background:{SV('mail', '#181d26')}"></span>{esc(profile['email'])}</a>
       <div class="pill pill-line"><span class="ico" style="background:{SV('phone', '#181d26')}"></span>{esc(profile['phone'])}</div>
