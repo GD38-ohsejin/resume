@@ -76,6 +76,9 @@ projects = [
 ]
 letter = [
   dict(no='01', title='지원동기', headline='퀄리티 높은 전투를 위해 끊임없이 고찰하는 전투 시스템 지망생',
+       flow=[('꿈', '20살에 게임 기획자를 꿈꾸고, 물류업을 하면서도 독학을 이어 옴'),
+             ('고민', '어떤 업무에 열정이 있는 기획자인지에 대한 답을 찾지 못함'),
+             ('답', '데빌 메이 크라이를 다시 하며 전투에 열정이 있음을 깨닫고 전투 시스템 기획에 지원')],
        secs=[('게임 기획자를 꿈꾸다', [0, 1]), ('방향성에 대한 고민', [2]), ('한 게임에서 찾은 답', [3, 4, 5]), ('전투 시스템 기획에 지원', [6])], paras=[
     '20살 때 우연히 전문대 학생들의 게임 개발에 대한 이야기를 듣게 된 이후로 게임 기획자가 되고 싶었습니다. 기획 업무를 알아 가고 다른 게임의 재미를 분석하는 습관을 들이면서, 게임 기획자에 어울리는 사람이 되기 위해 스스로 독학하며 준비했습니다.',
     '그러다 26살부터 집안 상황이 안 좋아졌고, 게임 기획자로 취업하기에는 집안 상황이 급했기에 다른 직종인 물류업을 시작하게 되었습니다. 물류업을 하면서도 독학은 꾸준히 이어 왔고, 집안 상황이 괜찮아질 시기를 기다리며 스스로 준비하고 있었습니다.',
@@ -428,7 +431,7 @@ w('''</div>
 w('''<section id="about-sec" style="border-top:1px solid #dddddd">
   <div class="wrap">
     <div data-rv class="big-intro"><h2 class="big">자기소개</h2>
-      <ol class="pidx">''' + ''.join(f'''<li><a href="#ab{L['no']}" class="pidx-a pidx-ab" data-click="자기소개 전체 목록 · {esc(L['title'])}"><span class="pidx-no">{L['no']}</span><span class="pidx-g">{esc(L['title'])}</span><span class="pidx-h">{esc(L['headline'])}</span><span class="pidx-go" aria-hidden="true">→</span></a></li>''' for L in letter) + '''</ol>
+      <ol class="pidx pidx-cover">''' + ''.join(f'''<li><a href="#ab{L['no']}" class="pidx-a pidx-ab" data-click="자기소개 전체 목록 · {esc(L['title'])}"><span class="pidx-no">{L['no']}</span><span class="pidx-g">{esc(L['title'])}</span><span class="pidx-h">{esc(L['headline'])}</span><span class="pidx-go" aria-hidden="true">→</span></a>''' + (('<ol class="aflow aflow-cover" aria-label="' + esc(L['title']) + ' 3줄 요약">' + ''.join(f'<li><div class="af-head"><span class="af-no">{i+1:02d}</span>{esc(k)}</div><p class="af-text">{esc(v)}</p></li>' for i, (k, v) in enumerate(L['flow'])) + '</ol>') if L.get('flow') else '') + '</li>' for L in letter) + '''</ol>
     </div>''')
 for L in letter:
     w(f'''<article data-rv id="ab{L['no']}" class="proj{' ab-long' if sum(len(x) for x in L['paras'])>1500 else ''}">
@@ -439,7 +442,7 @@ for L in letter:
           <h3 class="ptitle atitle">{esc(L['headline'])}</h3>
         </div>
       </div>
-      <div class="pdet adet">''' + (('<ol class="aflow" aria-label="3줄 요약">' + ''.join(f'<li><div class="af-head"><span class="af-no">{i+1:02d}</span>{esc(k)}</div><p class="af-text">{esc(v)}</p></li>' for i, (k, v) in enumerate(L['flow'])) + '</ol>') if L.get('flow') else '') + (('<div class="asecs">' + ''.join(f'<section class="asec"><h4><span>{i+1:02d}</span>{esc(t)}</h4>' + ''.join(f'<p>{esc(L["paras"][k])}</p>' for k in ks) + '</section>' for i, (t, ks) in enumerate(L['secs'])) + '</div>') if L.get('secs') else ('<div class="abody">' + ''.join(f'<p>{esc(t)}</p>' for t in L['paras']) + '</div>')) + '''</div>
+      <div class="pdet adet">''' + (('<div class="asecs">' + ''.join(f'<section class="asec"><h4><span>{i+1:02d}</span>{esc(t)}</h4>' + ''.join(f'<p>{esc(L["paras"][k])}</p>' for k in ks) + '</section>' for i, (t, ks) in enumerate(L['secs'])) + '</div>') if L.get('secs') else ('<div class="abody">' + ''.join(f'<p>{esc(t)}</p>' for t in L['paras']) + '</div>')) + '''</div>
     </article>''')
 w(f'''</div>
 </section>
@@ -575,9 +578,10 @@ a:hover,a:active{color:#1a3866}
 .asec h4 span{font-size:12px;font-weight:600;letter-spacing:0.08em;color:#1f6b4e;font-variant-numeric:tabular-nums}
 .asec p{margin:0}
 .ab-long .pdet{max-width:none}
-.proj.ab-long{gap:clamp(10px,1.8vh,22px);padding-top:clamp(6px,1.4vh,20px)}.ab-long .atitle{font-size:clamp(20px,3vh,32px)}.ab-long .aflow{margin-bottom:clamp(8px,1.4vh,16px)}.ab-long .aflow li{padding:clamp(6px,1.1vh,12px) clamp(12px,1.2vw,18px)}
+.proj.ab-long{gap:clamp(10px,1.8vh,22px);padding-top:clamp(6px,1.4vh,20px)}.ab-long .aflow{margin-bottom:clamp(8px,1.4vh,16px)}.ab-long .aflow li{padding:clamp(6px,1.1vh,12px) clamp(12px,1.2vw,18px)}
 .aflow{list-style:none;margin:0 0 clamp(10px,1.8vh,20px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.aflow li{position:relative;display:flex;flex-direction:column;gap:clamp(3px,0.6vh,6px);padding:clamp(8px,1.4vh,14px) clamp(12px,1.2vw,18px);border-radius:12px;background:#f4f8f6;border:1px solid #d7e7de}.aflow li:last-child{background:#e1f1e8;border-color:#b9dcc8}.aflow li:not(:last-child)::after{content:'→';position:absolute;right:-31px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:700;color:#1f6b4e;line-height:1}.af-head{display:flex;align-items:center;gap:8px;font-size:clamp(12px,1.4vh,14px);font-weight:700;color:#1f6b4e;letter-spacing:-0.01em}.af-no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1f6b4e;color:#ffffff;font-size:10.5px;font-weight:700}.af-text{margin:0;font-size:clamp(12.5px,1.5vh,15px);line-height:1.45;font-weight:500;color:#181d26;word-break:keep-all;text-wrap:pretty}
-@media (max-width:720px){.aflow{grid-template-columns:1fr;gap:24px}.aflow li:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-21px;transform:translateX(-50%);font-size:16px}}
+.pidx-cover{max-width:none}.pidx-cover>li{border-bottom:1px solid #dddddd;padding-bottom:clamp(12px,2.2vh,22px)}.pidx-cover .pidx-a{border-bottom:0}.aflow-cover{margin:0 0 0 56px}.aflow-cover .af-text{font-size:clamp(13px,1.6vh,15px)}
+@media (max-width:720px){.aflow-cover{margin-left:0}.aflow{grid-template-columns:1fr;gap:24px}.aflow li:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-21px;transform:translateX(-50%);font-size:16px}}
 @media (min-width:1200px){.ab-long .asecs{column-count:3;column-gap:40px;font-size:clamp(12.5px,1.5vh,15px);line-height:1.56}.ab-long .asec{display:block;break-inside:avoid}.ab-long .asec h4{break-after:avoid;margin-bottom:clamp(4px,0.8vh,8px)}.ab-long .asec p{orphans:3;widows:3}.ab-long .asec p+p{margin-top:clamp(4px,0.8vh,8px)}}
 @media (min-width:1200px) and (max-height:820px){.ab-long .asecs{font-size:12px;line-height:1.5;padding:8px 0}.proj.ab-long{padding-bottom:50px}.ab-long .af-text{font-size:12.5px}}
 @media (min-width:1200px) and (max-height:760px){.ab-long .aflow li{flex-direction:row;align-items:baseline;gap:10px}.ab-long .af-head{flex-shrink:0}.ab-long .asec h4{margin-bottom:2px}.proj.ab-long{padding-bottom:42px}}
