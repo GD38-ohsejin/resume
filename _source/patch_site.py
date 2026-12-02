@@ -10,7 +10,7 @@ R = [
       <h2 class="big">프로젝트 경험</h2>'''),
  ('''<article data-rv id="pr{p['no']}" class="proj{' has-bg' if p.get('bg') else ''}">''', '''<article data-rv id="pr{p['no']}" class="proj{' has-bg' if p.get('bg') else ''}" data-track="프로젝트 {p['no']} · {esc(p['game'])}">'''),
  ('<div data-rv class="big-intro"><h2 class="big">자기소개</h2>', '<div data-rv class="big-intro" data-track="자기소개 (표지)"><h2 class="big">자기소개</h2>'),
- ('''<article data-rv id="ab{L['no']}" class="proj">''', '''<article data-rv id="ab{L['no']}" class="proj" data-track="자기소개 {L['no']} · {esc(L['title'])}">'''),
+ ('''<article data-rv id="ab{L['no']}" class="proj{' ab-long' if sum(len(x) for x in L['paras'])>1500 else ''}">''', '''<article data-rv id="ab{L['no']}" class="proj{' ab-long' if sum(len(x) for x in L['paras'])>1500 else ''}" data-track="자기소개 {L['no']} · {esc(L['title'])}">'''),
  ('<a href="tel:{profile[\'phone\']}" class="tel">', '<a href="tel:{profile[\'phone\']}" class="tel" data-click="전화 걸기">'),
  ('<button type="button" id="open-phone" class="foot-btn">', '<button type="button" id="open-phone" class="foot-btn" data-click="전화 번호 보기">'),
  ('class="foot-a">포트폴리오</a>', 'class="foot-a" data-click="포트폴리오 폴더 (하단)">포트폴리오</a>'),
