@@ -301,7 +301,7 @@ w(f'''</div>
 <header id="top" class="hero">
   <div class="hero-l">
     <div data-rv style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">{esc(profile['role'])} 지원</div>
-    <h1 data-rv data-delay="0.15" style="font-size:clamp(64px,10vw,128px);font-weight:500;line-height:1;letter-spacing:-0.035em;color:#181d26">{n}</h1>
+    <h1 data-rv data-delay="0.15" class="htag">장르의 재미를 파악하여 새로운 플레이 경험 구성을 추구하는 기획자 <strong>{n}</strong>입니다</h1>
     <div data-rv data-delay="0.3" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
       <a href="{mailto}" class="pill pill-mint"><span class="ico" style="background:{SV('mail', '#181d26')}"></span>{esc(profile['email'])}</a>
       <div class="pill pill-line"><span class="ico" style="background:{SV('phone', '#181d26')}"></span>{esc(profile['phone'])}</div>
@@ -513,6 +513,7 @@ a:hover,a:active{color:#1a3866}
 .btn-mint{display:flex;align-items:center;height:40px;padding:0 20px;background:#d6efe3;color:#181d26;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:0.04em}
 .btn-mint:hover{background:#c4e6d6;color:#181d26}
 .hero{min-height:calc(100vh - 72px);max-width:1440px;margin:0 auto;padding:clamp(24px,7vh,96px) 64px calc(46px + clamp(16px,5vh,72px));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;scroll-snap-align:start}
+.htag{margin:0;font-size:clamp(32px,3.6vw,56px);font-weight:500;line-height:1.22;letter-spacing:-0.03em;color:#181d26;word-break:keep-all;text-wrap:balance}.htag strong{font-weight:700;color:#1f6b4e}
 .hero-l{grid-column:span 8;display:flex;flex-direction:column;gap:24px;min-width:0;margin-bottom:clamp(20px,6vh,72px)}
 .pill{display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;color:#181d26;border-radius:8px;font-size:14px;font-weight:500}
 .pill-mint{background:#d6efe3}
@@ -526,7 +527,7 @@ a:hover,a:active{color:#1a3866}
 .hrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #dddddd;font-size:15px;line-height:1.5}
 .hrow dt{font-size:13px;color:#41454d;padding-top:1px}
 .hrow dd{margin:0;display:flex;flex-direction:column;gap:2px;color:#181d26}
-@media (max-width:720px){.hinfo{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);align-items:start}.hero-l{grid-column:1 / -1;margin-bottom:0}.photo{grid-column:1 / -1;width:min(100%,260px);max-height:none}}
+@media (max-width:720px){.htag{font-size:28px}.hinfo{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);align-items:start}.hero-l{grid-column:1 / -1;margin-bottom:0}.photo{grid-column:1 / -1;width:min(100%,260px);max-height:none}}
 .sec{border-top:1px solid #dddddd;min-height:calc(100vh - 72px);scroll-snap-align:start}
 .sec-in{padding-top:128px;padding-bottom:128px;display:flex;flex-direction:column;gap:64px}
 #experience .sec-in{min-height:calc(100vh - 73px);justify-content:center;padding-top:clamp(28px,6vh,88px);padding-bottom:calc(48px + clamp(20px,5vh,72px));gap:clamp(24px,4.5vh,56px)}
