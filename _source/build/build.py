@@ -523,6 +523,7 @@ a:hover,a:active{color:#1a3866}
 .ico{display:block;width:15px;height:15px}
 .photo{grid-column:span 4;aspect-ratio:4/5;max-height:calc(100vh - 72px - clamp(24px,7vh,96px) - 46px - clamp(16px,5vh,72px));background:#f8fafc;border-radius:8px;overflow:hidden}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+@media (min-width:721px){.hero{align-content:end}.photo{position:relative;aspect-ratio:auto;max-height:none;align-self:stretch;margin-bottom:clamp(20px,6vh,72px)}.photo img{position:absolute;inset:0}}
 .hinfo{margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;max-width:680px}
 .hrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #dddddd;font-size:15px;line-height:1.5}
 .hrow dt{font-size:13px;color:#41454d;padding-top:1px}
