@@ -1,5 +1,6 @@
 s = open('build/build.py', encoding='utf-8').read()
 R = [
+ ('<a href="resume.pdf" download="오세진_입사지원서.pdf" class="btn-mint">', '<a href="resume.pdf" download="오세진_입사지원서.pdf" class="btn-mint" data-click="PDF 다운로드 (상단 메뉴)">'),
  ('<a href="{mailto}" class="btn-mint">', '<a href="{mailto}" class="btn-mint" data-click="이메일 보내기 (상단 메뉴)">'),
  ('<header id="top" class="hero">', '<header id="top" class="hero" data-track="첫 화면">'),
  ('<a href="{mailto}" class="pill pill-mint">', '<a href="{mailto}" class="pill pill-mint" data-click="이메일 주소 (첫 화면)">'),

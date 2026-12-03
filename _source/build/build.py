@@ -295,7 +295,10 @@ for label, href in nav:
     w(f'<a href="{href}" class="nl" data-t="{esc(label)}">{esc(label)}</a>')
 w(f'''</div>
     </div>
-    <a href="{mailto}" class="btn-mint">이메일 보내기</a>
+    <div class="nav-actions">
+      <a href="resume.pdf" download="오세진_입사지원서.pdf" class="btn-mint">PDF 다운</a>
+      <a href="{mailto}" class="btn-mint">이메일 보내기</a>
+    </div>
   </div>
 </nav>
 <header id="top" class="hero">
@@ -502,6 +505,7 @@ a:hover,a:active{color:#1a3866}
 .wrap{max-width:1440px;margin:0 auto;padding:0 64px}
 .nav{position:sticky;top:0;z-index:10;background:#ffffff}
 .nav-in{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
 .nav-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 56px}
 .brand{font-size:17px;font-weight:600;color:#181d26;letter-spacing:-0.02em}
 .nav-links{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:8px 32px;font-size:13px;font-weight:500;letter-spacing:0.08em}
