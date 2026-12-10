@@ -21,7 +21,7 @@ with sync_playwright() as p:
     # '프로젝트 영상' 버튼은 PDF에서 눌러도 동작하지 않으므로 영상 주소 링크로 감싼다
     pg.evaluate("""(site)=>document.querySelectorAll('.pvbtn[data-video]').forEach(b=>{const a=document.createElement('a');a.href=site+b.dataset.video;a.target='_blank';b.parentNode.insertBefore(a,b);a.appendChild(b)})""", SITE)
     # PDF 첫 화면: '포트폴리오' 오른쪽에 홈페이지 이동 버튼 추가
-    pg.evaluate("""(site)=>{const t=[...document.querySelectorAll('.hero .pill')].find(e=>e.textContent.includes('포트폴리오'));if(!t)return;const a=t.cloneNode(true);a.href=site;a.removeAttribute('data-click');a.querySelectorAll('img,.ico').forEach(e=>e.remove());const sp=[...a.childNodes].find(n=>n.nodeType==3&&n.textContent.trim())||a.lastChild;a.textContent='홈페이지';t.after(a)}""", SITE)
+    pg.evaluate("""(site)=>{const t=[...document.querySelectorAll('.hero .pill')].find(e=>e.textContent.includes('포트폴리오'));if(!t)return;const a=t.cloneNode(true);a.href=site;a.removeAttribute('data-click');a.className='pill pill-mint';a.querySelectorAll('img,.ico').forEach(e=>e.remove());const sp=[...a.childNodes].find(n=>n.nodeType==3&&n.textContent.trim())||a.lastChild;a.textContent='홈페이지';t.parentNode.insertBefore(a,t.parentNode.firstElementChild)}""", SITE)
     pg.emulate_media(media='print')
     pg.pdf(path=str(out), format='A4', landscape=True, scale=0.71, print_background=True, display_header_footer=True,
            header_template='<span></span>', footer_template=FOOT,
