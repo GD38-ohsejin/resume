@@ -13,15 +13,17 @@ FOOT = ('<div style="width:100%;padding:0 12mm;font-size:8px;color:#6b7078;font-
         '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
 with sync_playwright() as p:
     b = p.chromium.launch()
-    pg = b.new_page(viewport={'width': 1123, 'height': 794})
+    pg = b.new_page(viewport={'width': 1440, 'height': 900})
     pg.goto(src.as_uri(), wait_until='networkidle')
     pg.wait_for_timeout(2500)
     pg.evaluate("document.querySelectorAll('[data-rv]').forEach(e=>{e.style.opacity=1;e.style.transform='none'})")
     pg.add_style_tag(content='.nav,.foot{display:none!important}html,body{scroll-snap-type:none!important}.hero,.sec,.big-intro,.proj{min-height:0!important;height:auto!important;scroll-snap-align:none!important;break-inside:avoid;page-break-inside:avoid}.sec,.big-intro,.proj{break-before:page;page-break-before:always}.hero{padding-bottom:24px!important}.sec-in{padding-top:0!important;padding-bottom:0!important}.proj-bg{display:none!important}.ab-long{break-inside:auto;page-break-inside:auto}.hero,.sec,.proj{margin:0!important}')
     # '프로젝트 영상' 버튼은 PDF에서 눌러도 동작하지 않으므로 영상 주소 링크로 감싼다
     pg.evaluate("""(site)=>document.querySelectorAll('.pvbtn[data-video]').forEach(b=>{const a=document.createElement('a');a.href=site+b.dataset.video;a.target='_blank';b.parentNode.insertBefore(a,b);a.appendChild(b)})""", SITE)
+    # PDF 첫 화면: '포트폴리오' 오른쪽에 홈페이지 이동 버튼 추가
+    pg.evaluate("""(site)=>{const t=[...document.querySelectorAll('.hero .pill')].find(e=>e.textContent.includes('포트폴리오'));if(!t)return;const a=t.cloneNode(true);a.href=site;a.removeAttribute('data-click');a.querySelectorAll('img,.ico').forEach(e=>e.remove());const sp=[...a.childNodes].find(n=>n.nodeType==3&&n.textContent.trim())||a.lastChild;a.textContent='홈페이지';t.after(a)}""", SITE)
     pg.emulate_media(media='print')
-    pg.pdf(path=str(out), format='A4', landscape=True, print_background=True, display_header_footer=True,
+    pg.pdf(path=str(out), format='A4', landscape=True, scale=0.71, print_background=True, display_header_footer=True,
            header_template='<span></span>', footer_template=FOOT,
            margin={'top': '10mm', 'bottom': '14mm', 'left': '12mm', 'right': '12mm'})
     b.close()
