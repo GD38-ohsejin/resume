@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.goto(src.as_uri(), wait_until='networkidle')
     pg.wait_for_timeout(2500)
     pg.evaluate("document.querySelectorAll('[data-rv]').forEach(e=>{e.style.opacity=1;e.style.transform='none'})")
-    pg.add_style_tag(content='.nav,.foot{display:none!important}.hero{min-height:auto!important;scroll-snap-align:none}html,body{scroll-snap-type:none!important}')
+    pg.add_style_tag(content='.nav,.foot{display:none!important}html,body{scroll-snap-type:none!important}.hero,.sec,.big-intro,.proj{min-height:0!important;height:auto!important;scroll-snap-align:none!important;break-inside:avoid;page-break-inside:avoid}.sec,.big-intro,.proj{break-before:page;page-break-before:always}.hero{padding-bottom:24px!important}.sec-in{padding-top:0!important;padding-bottom:0!important}.proj-bg{display:none!important}.ab-long{break-inside:auto;page-break-inside:auto}.hero,.sec,.proj{margin:0!important}')
     pg.emulate_media(media='print')
     pg.pdf(path=str(out), format='A4', landscape=True, print_background=True, display_header_footer=True,
            header_template='<span></span>', footer_template=FOOT,
