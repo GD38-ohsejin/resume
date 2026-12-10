@@ -280,7 +280,8 @@ def stack_bar(parts, total):
 aboutSteps = [dict(no=s['no'], title=s['title'], headline=s['headline'] if i == 0 else '', para=p)
               for s in letter for i, p in enumerate(s['paras'])]
 info = [('생년월일', ['1992. 01. 28 (만 34세)']), ('주소', ['서울 관악구']),
-        ('학력', ['2017 연성대학교 졸업 · 컴퓨터소프트웨어과', '2010 영락고등학교 졸업 · 문과']), ('병역', ['군필'])]
+        ('학력', ['2017 연성대학교 졸업 · 컴퓨터소프트웨어과', '2010 영락고등학교 졸업 · 문과']), ('병역', ['군필']),
+        ('경력', ['물류현장직 (2017 ~ 2022, 2024 ~ 2026)'])]
 
 P = []
 w = P.append
@@ -310,7 +311,7 @@ w(f'''</div>
       <div class="pill pill-line"><span class="ico" style="background:{SV('phone', '#181d26')}"></span>{esc(profile['phone'])}</div>
       <a href="{DRIVE}" target="_blank" rel="noopener" class="pill pill-line pill-hover"><img src="{img_uri('assets/logo-gdrive.png', 64)}" alt="" style="display:block;width:16px;height:16px;object-fit:contain">{esc(profile['portfolio'])}</a>
     </div>
-    <dl data-rv data-delay="0.4" class="hinfo">{''.join(f'<div class="hrow"><dt>{esc(k)}</dt><dd>' + ''.join(f'<span>{esc(t)}</span>' for t in lines) + '</dd></div>' for k, lines in info)}</dl>
+    <dl data-rv data-delay="0.4" class="hinfo">{''.join(f'<div class="hrow"{" style=\"grid-column:1/-1\"" if k == "경력" else ""}><dt>{esc(k)}</dt><dd>' + ''.join(f'<span>{esc(t)}</span>' for t in lines) + '</dd></div>' for k, lines in info)}</dl>
   </div>
   <div data-rv data-delay="0.2" class="photo"><img src="{img_uri('assets/photo.jpg', 1000, 'JPEG')}" alt="{n} 증명사진"></div>
 </header>
