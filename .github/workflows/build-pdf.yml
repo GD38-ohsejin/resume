@@ -1,0 +1,36 @@
+name: Build resume PDF
+
+# index.html 이 바뀌어 main 에 올라올 때마다 resume.pdf(PDF 다운 버튼이 내려받는 파일)를 다시 만들어 커밋합니다.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, _source/make_pdf.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Build resume.pdf
+        run: python3 _source/make_pdf.py index.html resume.pdf
+      - name: Commit PDF if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resume.pdf
+          git diff --cached --quiet || (git commit -m "resume.pdf 자동 갱신 [skip ci]" && git push)
