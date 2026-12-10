@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - name: Install Playwright
         run: |
-          pip install playwright
+          pip install playwright pypdf
           playwright install --with-deps chromium
       - name: Build resume.pdf
         run: python3 _source/make_pdf.py index.html resume.pdf
