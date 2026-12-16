@@ -740,7 +740,7 @@ a:hover,a:active{color:#1a3866}
 .gtab:disabled:hover{border-color:#c9cdd3}
 .gplat{margin-left:2px;font-size:11px;color:#5b616b}
 .gbadge{align-self:flex-start;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
-.gbadge.ref{background:#b4f0db;color:#06604a}
+.gbadge.ref{border:1px solid #3fbf92;color:#0b7a58}
 .gbadge.dir{border:1px solid #c8553d;color:#a8432e}
 .refs{grid-column:1/-1;gap:10px}
 .refs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
