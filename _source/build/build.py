@@ -234,9 +234,16 @@ REFS = {
   '데빌 메이 크라이 3': '클래스 스킬 구성 · 크레이지 콤보 등 전반적인 전투 구성',
   '리스크 오브 레인 2': '맵 구조와 진행 흐름 · 로그라이트 규칙',
 }
-# 전투 방향성에 도움이 된 게임(자기소개 '고찰 끝에 내린 답') — 레퍼런스 바로 다음에 보여 줍니다.
-DIRECTION = ['데빌 메이 크라이 4', '데빌 메이 크라이 5', '베요네타', '닌자 가이덴 2']
-_PRIO = list(REFS) + DIRECTION
+# 전투 방향성에 도움이 된 게임(자기소개 '고찰 끝에 내린 답') — 레퍼런스 카드의 '전투 방향성' 묶음과 목록 앞쪽에 보여 줍니다.
+# 값은 게임별 참고 내용(없으면 묶음 설명만). DIRECTION_DESC 는 묶음 전체 설명.
+DIRECTION = {
+  '데빌 메이 크라이 4': '',
+  '데빌 메이 크라이 5': '',
+  '베요네타': '',
+  '닌자 가이덴 2': '특정 지점 진입 후 경로가 닫히며 교전이 시작되는 구성',
+}
+DIRECTION_DESC = '공략이 다음 행동으로 이어지고 지상·공중 어디서든 공격을 이어 가는, 유기적인 공격 흐름을 가진 전투의 기준'
+_PRIO = list(REFS) + list(DIRECTION)
 for g in games:
     if g['name'] in REFS: g['ref'] = REFS[g['name']]
     if g['name'] in DIRECTION: g['dir'] = True
@@ -378,12 +385,19 @@ for gg in gauges:
       <div class="gval"><span class="gnum">{gg['value']}</span><span class="gunit"> / {gg['total']}</span></div>
     </figure>''')
 w('</div></figure>')
-_refs = [g for n in REFS for g in games if g['name'] == n]
-w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_refs)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_refs)}개</span></div><ol class="refs-list">')
+_byname = {g['name']: g for g in games}
+_refs = [_byname[n] for n in REFS]
+_dirs = [_byname[n] for n in DIRECTION]
+_rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
+w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_refs) + len(_dirs)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_refs) + len(_dirs)}개</span></div>')
+w(f'<div class="refs-g"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개</h4><ol class="refs-list">')
 for i, g in enumerate(_refs, 1):
-    _meta = f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
-    w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_meta}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
-w('</ol></section>')
+    w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
+w(f'</ol></div><div class="refs-g"><h4 class="refs-gt"><span class="gbadge dir">전투 방향성</span>{esc(DIRECTION_DESC)} · {len(_dirs)}개</h4><ul class="refs-list refs-dir">')
+for g in _dirs:
+    _p = f'<p class="refs-p">{esc(DIRECTION[g["name"]])}</p>' if DIRECTION[g['name']] else ''
+    w(f'<li><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span>{_p}</div></li>')
+w('</ul></div></section>')
 w('''</div>
     </div>
     <div class="play-b">
@@ -738,7 +752,11 @@ a:hover,a:active{color:#1a3866}
 .refs-b{display:flex;flex-direction:column;gap:5px;min-width:0}
 .refs-n{font-size:16px;font-weight:600;color:#181d26}
 .refs-p{margin:0;font-size:13px;line-height:1.5;color:#333840}
-@media (min-width:721px){.refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.refs-g{display:flex;flex-direction:column;gap:6px}
+.refs-g+.refs-g{margin-top:6px}
+.refs-gt{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;font-weight:500;color:#41454d}
+.refs-dir li{grid-template-columns:minmax(0,1fr)}
+@media (min-width:721px){.refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}.refs-dir{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #play .refs{padding:12px 20px}
 #play .refs-list li{padding:8px 0}
 #play .refs-n{font-size:15px}
