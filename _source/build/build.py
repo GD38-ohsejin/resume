@@ -242,7 +242,7 @@ DIRECTION = {
   '베요네타': '',
   '닌자 가이덴 2': '특정 지점 진입 후 경로가 닫히며 교전이 시작되는 구성',
 }
-DIRECTION_DESC = '공략이 다음 행동으로 이어지고 지상·공중 어디서든 공격을 이어 가는, 유기적인 공격 흐름을 가진 전투의 기준'
+DIRECTION_DESC = '전투 시스템에 관한 나만의 방향성을 구축하게 해 준 게임'
 _PRIO = list(REFS) + list(DIRECTION)
 for g in games:
     if g['name'] in REFS: g['ref'] = REFS[g['name']]
