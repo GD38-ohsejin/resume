@@ -154,7 +154,6 @@ a:hover,a:active{color:#1a3866}
 #play .sw{width:10px;height:10px;margin-top:4px}
 #play .leg-incv{gap:4px;margin-top:4px;font-size:11.5px;line-height:1.35}
 #play .leg-incv span{padding:1px 6px}
-#play .gauges{min-height:0;padding:2px 20px;justify-content:space-evenly}
 #play .gauge{padding:6px 0;gap:2px 16px;grid-template-columns:minmax(0,170px) minmax(0,1fr) 64px}
 #play .glab{font-size:13px}
 #play .gsub{font-size:11px}
@@ -194,7 +193,7 @@ a:hover,a:active{color:#1a3866}
 .nw{white-space:nowrap}
 .leg-v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .leg-v small{font-size:12px;font-weight:500;color:#5b616b}
-.gauges{display:flex;flex-direction:column;justify-content:space-around;min-height:434px;border:1px solid #dddddd;border-radius:8px;padding:8px 28px;background:#ffffff}
+.gauges{display:flex;flex-direction:column;border-top:1px solid #eceef1}
 .gauge{margin:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 60px;align-items:center;gap:8px 24px;padding:12px 0;border-bottom:1px solid #eceef1}
 .gauge:last-child{border-bottom:0}
 .gauge figcaption{display:flex;flex-direction:column;gap:1px}
@@ -207,7 +206,7 @@ a:hover,a:active{color:#1a3866}
 .gunit{font-size:14px;font-weight:500;color:#41454d}
 .gauge .gnum{font-size:24px}
 .gauge .gunit{font-size:12px}
-@media (max-width:720px){.gauges{padding:4px 16px;min-height:480px}.gauge{grid-template-columns:minmax(0,1fr) auto}.gauge .gtrack{grid-column:1 / -1;grid-row:2}}
+@media (max-width:720px){.gauge{grid-template-columns:minmax(0,1fr) auto}.gauge .gtrack{grid-column:1 / -1;grid-row:2}}
 .glib{display:flex;flex-direction:column;gap:20px;margin-top:8px}
 .gfilters{display:flex;flex-direction:column;gap:12px}
 .gfrow{display:flex;align-items:flex-start;gap:12px}
@@ -220,6 +219,7 @@ a:hover,a:active{color:#1a3866}
 .gbadge.ref{background:#181d26;color:#ffffff}
 .gbadge.dir{border:1px solid #c8553d;color:#a8432e}
 .refs{grid-column:1/-1;gap:10px}
+@media (min-width:1100px){#play .refs{grid-column:auto}#play .refs-list{grid-template-columns:1fr}}
 .refs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .refs-h .pie-t{margin:0}
 .refs-sub{font-size:13px;color:#5b616b}
@@ -332,31 +332,21 @@ a:hover,a:active{color:#1a3866}
     <div class="play-a">
     <h2 data-rv class="h2">게임 플레이 내역</h2>
     <div class="gstats">
-<figure data-rv class="pie-card" role="img" aria-label="플레이한 게임 116개: 액션 35개, 그 외 장르 81개"><figcaption class="pie-t">플레이한 게임</figcaption><div class="pie-num"><span class="gnum">116</span><span class="gunit">개</span></div><div class="pie-body"><span class="stack" aria-hidden="true"><span class="sseg" style="flex:35 1 0;background:#c8553d" title="액션 35개 (30%)"></span><span class="sseg" style="flex:81 1 0;background:#e0a526" title="그 외 장르 81개 (70%)"></span></span><ul class="pie-leg">
+<figure data-rv class="pie-card"><figcaption class="pie-t">플레이한 게임</figcaption><div class="pie-num"><span class="gnum">116</span><span class="gunit">개</span></div><div class="pie-body"><div role="img" aria-label="플레이한 게임 116개: 액션 35개, 그 외 장르 81개"><span class="stack" aria-hidden="true"><span class="sseg" style="flex:35 1 0;background:#c8553d" title="액션 35개 (30%)"></span><span class="sseg" style="flex:81 1 0;background:#e0a526" title="그 외 장르 81개 (70%)"></span></span></div><ul class="pie-leg">
 <li><span class="sw" style="background:#c8553d"></span><span class="leg-n">액션<span class="leg-incv"><span style="background:#f6e3dd">액션 29</span><span style="background:#f6e3dd">액션 RPG 6</span></span></span><span class="leg-v">35<small> · 30%</small></span></li>
 <li class="other"><span class="sw" style="background:#e0a526"></span><span class="leg-n">그 외 장르<span class="leg-incv"><span>슈팅 22</span><span>서바이벌 11</span><span>대전 격투 9</span><span>소울라이크 6</span><span>RPG 6</span><span>오픈월드 4</span><span>턴제 3</span><span>로그라이트 3</span><span>헌팅 액션 3</span><span>잠입 3</span><span>전략·시뮬레이션 3</span><span>리듬 2</span><span>레이싱·스포츠 2</span><span>어드벤처 1</span><span>메트로배니아 1</span><span>멀티플레이 1</span><span>퍼즐 1</span><span>SRPG</span><span>스토리 내러티브</span></span></span><span class="leg-v">81<small> · 70%</small></span></li>
-</ul></div></figure><div class="gauges">
-<figure data-rv class="gauge" role="img" aria-label="액션 게임 35개, 전체 116개 중 30%" title="액션 게임 35개, 전체 116개 중 30%">
-      <figcaption><span class="glab">액션 게임</span><span class="gsub">전체 116개 중 30%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:30.2%;background:#c8553d"></span></span>
-      <div class="gval"><span class="gnum">35</span><span class="gunit"> / 116</span></div>
-    </figure>
-<figure data-rv class="gauge" role="img" aria-label="그 외 장르 게임 81개, 전체 116개 중 70%" title="그 외 장르 게임 81개, 전체 116개 중 70%">
-      <figcaption><span class="glab">그 외 장르 게임</span><span class="gsub">전체 116개 중 70%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:69.8%;background:#e0a526"></span></span>
-      <div class="gval"><span class="gnum">81</span><span class="gunit"> / 116</span></div>
-    </figure>
-<figure data-rv class="gauge" data-base="엔딩이 있는 게임" role="img" aria-label="엔딩 본 게임 56개, 엔딩이 있는 게임 107개 중 52%" title="엔딩 본 게임 56개, 엔딩이 있는 게임 107개 중 52%">
+</ul></div><div class="gauges">
+<figure class="gauge" data-base="엔딩이 있는 게임" role="img" aria-label="엔딩 본 게임 56개, 엔딩이 있는 게임 107개 중 52%" title="엔딩 본 게임 56개, 엔딩이 있는 게임 107개 중 52%">
       <figcaption><span class="glab">엔딩 본 게임</span><span class="gsub">엔딩이 있는 게임 107개 중 52%</span></figcaption>
       <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:52.3%;background:#1f6b4e"></span></span>
       <div class="gval"><span class="gnum">56</span><span class="gunit"> / 107</span></div>
     </figure>
-<figure data-rv class="gauge" data-gauge="h10" data-base="엔딩을 안 본 게임" role="img" aria-label="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%" title="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%">
+<figure class="gauge" data-gauge="h10" data-base="엔딩을 안 본 게임" role="img" aria-label="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%" title="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%">
       <figcaption><span class="glab">10시간 이상 플레이</span><span class="gsub">엔딩을 안 본 게임 60개 중 75%</span></figcaption>
       <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:75.0%;background:#b2dfca"></span></span>
       <div class="gval"><span class="gnum">45</span><span class="gunit"> / 60</span></div>
     </figure>
-</div>
+</div></figure>
 <section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 3개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 3개</span></div><ol class="refs-list">
 <li><span class="refs-no">01</span><div class="refs-b"><span class="refs-n">갓 핸드</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PS2</span></span><p class="refs-p">스킬 시스템 · 스킬 장착 슬롯 · 커스텀 요소</p></div></li>
 <li><span class="refs-no">02</span><div class="refs-b"><span class="refs-n">데빌 메이 크라이 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PC</span></span><p class="refs-p">클래스 스킬 구성 · 크레이지 콤보 등 전반적인 전투 구성</p></div></li>
