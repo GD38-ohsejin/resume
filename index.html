@@ -219,10 +219,20 @@ a:hover,a:active{color:#1a3866}
 .gbadge{align-self:flex-start;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
 .gbadge.ref{background:#181d26;color:#ffffff}
 .gbadge.dir{border:1px solid #c8553d;color:#a8432e}
-.gref{grid-column:1/-1;background:#f6f7f9;padding-left:14px!important;padding-right:14px!important;border-left:3px solid #181d26}
-.grefp{display:flex;gap:8px;font-size:13px;line-height:1.45;color:#333840}
-.grefp b{flex:none;font-weight:700;color:#181d26}
-@media (min-width:721px){.gref{grid-column:span 2}}
+.refs{grid-column:1/-1;gap:10px}
+.refs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.refs-h .pie-t{margin:0}
+.refs-sub{font-size:13px;color:#5b616b}
+.refs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;column-gap:32px}
+.refs-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #eceef1}
+.refs-no{font-size:12px;font-weight:700;color:#5b616b;font-variant-numeric:tabular-nums;padding-top:3px}
+.refs-b{display:flex;flex-direction:column;gap:5px;min-width:0}
+.refs-n{font-size:16px;font-weight:600;color:#181d26}
+.refs-p{margin:0;font-size:13px;line-height:1.5;color:#333840}
+@media (min-width:721px){.refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#play .refs{padding:12px 20px}
+#play .refs-list li{padding:8px 0}
+#play .refs-n{font-size:15px}
 .gempty{margin:0;padding:24px 0;font-size:14px;color:#5b616b}
 .gempty[hidden]{display:none}
 @media (max-width:720px){.gfrow{flex-direction:column;gap:6px}.gflab{padding-top:0}}
@@ -336,17 +346,22 @@ a:hover,a:active{color:#1a3866}
       <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:69.8%;background:#e0a526"></span></span>
       <div class="gval"><span class="gnum">81</span><span class="gunit"> / 116</span></div>
     </figure>
-<figure data-rv class="gauge" data-base="엔딩이 있는 게임" role="img" aria-label="엔딩 본 게임 55개, 엔딩이 있는 게임 107개 중 51%" title="엔딩 본 게임 55개, 엔딩이 있는 게임 107개 중 51%">
-      <figcaption><span class="glab">엔딩 본 게임</span><span class="gsub">엔딩이 있는 게임 107개 중 51%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:51.4%;background:#1f6b4e"></span></span>
-      <div class="gval"><span class="gnum">55</span><span class="gunit"> / 107</span></div>
+<figure data-rv class="gauge" data-base="엔딩이 있는 게임" role="img" aria-label="엔딩 본 게임 56개, 엔딩이 있는 게임 107개 중 52%" title="엔딩 본 게임 56개, 엔딩이 있는 게임 107개 중 52%">
+      <figcaption><span class="glab">엔딩 본 게임</span><span class="gsub">엔딩이 있는 게임 107개 중 52%</span></figcaption>
+      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:52.3%;background:#1f6b4e"></span></span>
+      <div class="gval"><span class="gnum">56</span><span class="gunit"> / 107</span></div>
     </figure>
-<figure data-rv class="gauge" data-gauge="h10" data-base="엔딩을 안 본 게임" role="img" aria-label="10시간 이상 플레이 45개, 엔딩을 안 본 게임 61개 중 74%" title="10시간 이상 플레이 45개, 엔딩을 안 본 게임 61개 중 74%">
-      <figcaption><span class="glab">10시간 이상 플레이</span><span class="gsub">엔딩을 안 본 게임 61개 중 74%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:73.8%;background:#b2dfca"></span></span>
-      <div class="gval"><span class="gnum">45</span><span class="gunit"> / 61</span></div>
+<figure data-rv class="gauge" data-gauge="h10" data-base="엔딩을 안 본 게임" role="img" aria-label="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%" title="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%">
+      <figcaption><span class="glab">10시간 이상 플레이</span><span class="gsub">엔딩을 안 본 게임 60개 중 75%</span></figcaption>
+      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:75.0%;background:#b2dfca"></span></span>
+      <div class="gval"><span class="gnum">45</span><span class="gunit"> / 60</span></div>
     </figure>
 </div>
+<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 3개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 3개</span></div><ol class="refs-list">
+<li><span class="refs-no">01</span><div class="refs-b"><span class="refs-n">갓 핸드</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PS2</span></span><p class="refs-p">스킬 시스템 · 스킬 장착 슬롯 · 커스텀 요소</p></div></li>
+<li><span class="refs-no">02</span><div class="refs-b"><span class="refs-n">데빌 메이 크라이 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PC</span></span><p class="refs-p">클래스 스킬 구성 · 크레이지 콤보 등 전반적인 전투 구성</p></div></li>
+<li><span class="refs-no">03</span><div class="refs-b"><span class="refs-n">리스크 오브 레인 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>로그라이트<span class="gtag end">엔딩</span><span class="gplat">PC</span></span><p class="refs-p">맵 구조와 진행 흐름 · 로그라이트 규칙</p></div></li>
+</ol></section>
 </div>
     </div>
     <div class="play-b">
@@ -362,9 +377,9 @@ a:hover,a:active{color:#1a3866}
 <button type="button" class="gtab" aria-pressed="false" data-plat="Xbox" data-click="플레이 내역 · 플랫폼: Xbox">Xbox<span>4</span></button>
 <button type="button" class="gtab" aria-pressed="false" data-plat="PS" data-click="플레이 내역 · 플랫폼: PS">PS<span>15</span></button>
 </div></div></div><ul class="glist" id="glist">
-<li class="gitem gref" data-grp="액션" data-genre="액션" data-plat="PS" data-h10="0"><span class="gbadge ref">CYBER KNIGHT 레퍼런스</span><span class="gname">갓 핸드</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gplat">PS2</span></span><span class="grefp"><b>참고</b>스킬 시스템 · 스킬 장착 슬롯 · 커스텀 요소</span></li>
-<li class="gitem gref" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="631510"><span class="gbadge ref">CYBER KNIGHT 레퍼런스</span><span class="gname">데빌 메이 크라이 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 33시간</span><span class="gplat">PC</span></span><span class="grefp"><b>참고</b>클래스 스킬 구성 · 크레이지 콤보 등 전반적인 전투 구성</span></li>
-<li class="gitem gref" data-grp="__other__" data-genre="로그라이트" data-plat="PC" data-h10="0" data-end="1" data-steam="632360"><span class="gbadge ref">CYBER KNIGHT 레퍼런스</span><span class="gname">리스크 오브 레인 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>로그라이트<span class="gtag end">엔딩</span><span class="gtag st">스팀 29시간</span><span class="gplat">PC</span></span><span class="grefp"><b>참고</b>맵 구조와 진행 흐름 · 로그라이트 규칙</span></li>
+<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PS" data-h10="0" data-end="1"><span class="gbadge ref">CK 레퍼런스</span><span class="gname">갓 핸드</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PS2</span></span></li>
+<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="631510"><span class="gbadge ref">CK 레퍼런스</span><span class="gname">데빌 메이 크라이 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 33시간</span><span class="gplat">PC</span></span></li>
+<li class="gitem" data-grp="__other__" data-genre="로그라이트" data-plat="PC" data-h10="0" data-end="1" data-steam="632360"><span class="gbadge ref">CK 레퍼런스</span><span class="gname">리스크 오브 레인 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>로그라이트<span class="gtag end">엔딩</span><span class="gtag st">스팀 29시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="329050,45700"><span class="gbadge dir">전투 방향성</span><span class="gname">데빌 메이 크라이 4</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 38시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="601150"><span class="gbadge dir">전투 방향성</span><span class="gname">데빌 메이 크라이 5</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 215시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="460790"><span class="gbadge dir">전투 방향성</span><span class="gname">베요네타</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 61시간</span><span class="gplat">PC</span></span></li>
@@ -600,7 +615,7 @@ a:hover,a:active{color:#1a3866}
   var tabs = [].slice.call(document.querySelectorAll('.gtab[data-genre]'));
   var ptabs = [].slice.call(document.querySelectorAll('.gtab[data-plat]'));
   var empty = document.getElementById('gempty');
-  var LIMIT = 15, genre = '', plat = '', all = false;
+  var LIMIT = 12, genre = '', plat = '', all = false;
   function render(){
     var match = 0;
     items.forEach(function(li){
