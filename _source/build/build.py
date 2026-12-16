@@ -433,8 +433,8 @@ for g in games:
         tags += '<span class="gtag on" title="온라인 게임이라 엔딩이 없어요">온라인</span>'
     _pl = '<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else ''
     _cls = 'gitem'
-    # 목록에서는 짧게: 레퍼런스 / 영감 (전체 이름은 위 레퍼런스 카드에)
-    _badge = ('<span class="gbadge ref" title="CYBER KNIGHT 레퍼런스">레퍼런스</span>' if g.get('ref') else '') + ('<span class="gbadge dir" title="전투 기획에 영감을 준 게임">영감</span>' if g.get('dir') else '')
+    # 목록에서는 짧게: 레퍼런스 / 기획 영감 (전체 이름은 위 레퍼런스 카드에)
+    _badge = ('<span class="gbadge ref" title="CYBER KNIGHT 레퍼런스">레퍼런스</span>' if g.get('ref') else '') + ('<span class="gbadge dir" title="전투 기획에 영감을 준 게임">기획 영감</span>' if g.get('dir') else '')
     if _badge: _badge = f'<span class="gbadges">{_badge}</span>'   # 레퍼런스이면서 영감을 준 게임이면 두 표시를 나란히
     w(f'<li class="{_cls}" data-grp="{esc("|".join(_grps(g)))}" data-genre="{esc("|".join([g["genre"]] + g.get("genres2", [])))}" data-plat="{esc("|".join(_pgrps(g)))}" data-h10="{1 if g["h10"] else 0}"{' data-end="1"' if g['ending'] else ''}{_sa}>{_badge}<span class="gname">{esc(g["name"])}</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(" · ".join([g["genre"]] + g.get("genres2", [])))}{tags}{_pl}</span></li>')
 w('''</ul>
