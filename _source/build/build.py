@@ -105,6 +105,7 @@ letter = [
 # 플레이한 게임 목록 — 장르별로 묶어 보여줍니다. 게임을 더할 때는 해당 장르 줄에 이름만 추가하세요.
 # 플레이한 게임 — 게임마다 장르, 엔딩을 봤는지, 10시간 이상 했는지 적으면 목록과 게이지가 함께 바뀝니다.
 games = [
+  dict(name='갓 핸드', genre='액션', ending=False, h10=False, plat=['PS2']),
   dict(name='귀무자 3', genre='액션', ending=True, h10=False, plat=['PS2']),
   dict(name='베요네타', genre='액션', ending=True, h10=False, steam=[460790], m=3688),
   dict(name='데빌 메이 크라이 3', genre='액션', ending=True, h10=False, steam=[631510], m=1972),
@@ -226,6 +227,20 @@ for g in games:
     if g.get('m', 0) >= 600: g['h10'] = True   # 스팀 기준 10시간 이상이면 자동 표시
     if g['ending']: g['h10'] = False            # '10시간 이상'은 엔딩을 안 본 게임만 셉니다
     g.setdefault('plat', ['PC'] if g.get('steam') else [])   # plat=[...] 이 없으면 스팀 게임은 PC
+# CYBER KNIGHT 레퍼런스 게임 — 목록 맨 앞에 넓은 칸으로, 무엇을 참고했는지와 함께 보여 줍니다(적은 순서대로).
+REFS = {
+  '갓 핸드': '스킬 시스템 · 스킬 장착 슬롯 · 커스텀 요소',
+  '데빌 메이 크라이 3': '클래스 스킬 구성 · 크레이지 콤보 등 전반적인 전투 구성',
+  '리스크 오브 레인 2': '맵 구조와 진행 흐름 · 로그라이트 규칙',
+}
+# 전투 방향성에 도움이 된 게임(자기소개 '고찰 끝에 내린 답') — 레퍼런스 바로 다음에 보여 줍니다.
+DIRECTION = ['데빌 메이 크라이 4', '데빌 메이 크라이 5', '베요네타', '닌자 가이덴 2']
+_PRIO = list(REFS) + DIRECTION
+for g in games:
+    if g['name'] in REFS: g['ref'] = REFS[g['name']]
+    if g['name'] in DIRECTION: g['dir'] = True
+assert all(n in [g['name'] for g in games] for n in _PRIO), '레퍼런스·방향성 게임 이름이 목록에 없어요'
+games.sort(key=lambda g: _PRIO.index(g['name']) if g['name'] in _PRIO else len(_PRIO))   # 나머지는 원래 순서 그대로
 # 플랫폼 필터에 보여 줄 기기 (게임이 없는 기기는 흐리게 표시)
 PLATFORMS = ['PC', 'Xbox 360', 'Xbox Series X', 'PS1', 'PS2', 'PS3', 'PS4', 'PS5']
 # 플랫폼 필터 버튼은 기기 계열로 묶습니다(게임마다 적힌 기기 이름은 그대로)
@@ -393,7 +408,10 @@ for g in games:
     if g.get('noend'):
         tags += '<span class="gtag on" title="온라인 게임이라 엔딩이 없어요">온라인</span>'
     _pl = '<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else ''
-    w(f'<li class="gitem" data-grp="{esc("|".join(_grps(g)))}" data-genre="{esc("|".join([g["genre"]] + g.get("genres2", [])))}" data-plat="{esc("|".join(_pgrps(g)))}" data-h10="{1 if g["h10"] else 0}"{' data-end="1"' if g['ending'] else ''}{_sa}><span class="gname">{esc(g["name"])}</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(" · ".join([g["genre"]] + g.get("genres2", [])))}{tags}{_pl}</span></li>')
+    _cls = 'gitem gref' if g.get('ref') else 'gitem'
+    _badge = '<span class="gbadge ref">CYBER KNIGHT 레퍼런스</span>' if g.get('ref') else ('<span class="gbadge dir">전투 방향성</span>' if g.get('dir') else '')
+    _refp = f'<span class="grefp"><b>참고</b>{esc(g["ref"])}</span>' if g.get('ref') else ''
+    w(f'<li class="{_cls}" data-grp="{esc("|".join(_grps(g)))}" data-genre="{esc("|".join([g["genre"]] + g.get("genres2", [])))}" data-plat="{esc("|".join(_pgrps(g)))}" data-h10="{1 if g["h10"] else 0}"{' data-end="1"' if g['ending'] else ''}{_sa}>{_badge}<span class="gname">{esc(g["name"])}</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(" · ".join([g["genre"]] + g.get("genres2", [])))}{tags}{_pl}</span>{_refp}</li>')
 w('''</ul>
       <p class="gempty" id="gempty" hidden>이 조건에 맞는 게임이 없어요.</p>
       <button type="button" class="gmore" id="gmore" hidden data-click="플레이 내역 · 더 보기">더 보기</button>
@@ -703,6 +721,13 @@ a:hover,a:active{color:#1a3866}
 .gtab:disabled{opacity:.4;cursor:default}
 .gtab:disabled:hover{border-color:#c9cdd3}
 .gplat{margin-left:2px;font-size:11px;color:#5b616b}
+.gbadge{align-self:flex-start;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.gbadge.ref{background:#181d26;color:#ffffff}
+.gbadge.dir{border:1px solid #c8553d;color:#a8432e}
+.gref{grid-column:1/-1;background:#f6f7f9;padding-left:14px!important;padding-right:14px!important;border-left:3px solid #181d26}
+.grefp{display:flex;gap:8px;font-size:13px;line-height:1.45;color:#333840}
+.grefp b{flex:none;font-weight:700;color:#181d26}
+@media (min-width:721px){.gref{grid-column:span 2}}
 .gempty{margin:0;padding:24px 0;font-size:14px;color:#5b616b}
 .gempty[hidden]{display:none}
 @media (max-width:720px){.gfrow{flex-direction:column;gap:6px}.gflab{padding-top:0}}
@@ -757,7 +782,7 @@ JS = r'''
   var tabs = [].slice.call(document.querySelectorAll('.gtab[data-genre]'));
   var ptabs = [].slice.call(document.querySelectorAll('.gtab[data-plat]'));
   var empty = document.getElementById('gempty');
-  var LIMIT = 12, genre = '', plat = '', all = false;
+  var LIMIT = 15, genre = '', plat = '', all = false;
   function render(){
     var match = 0;
     items.forEach(function(li){

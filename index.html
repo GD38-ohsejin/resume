@@ -216,6 +216,13 @@ a:hover,a:active{color:#1a3866}
 .gtab:disabled{opacity:.4;cursor:default}
 .gtab:disabled:hover{border-color:#c9cdd3}
 .gplat{margin-left:2px;font-size:11px;color:#5b616b}
+.gbadge{align-self:flex-start;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.gbadge.ref{background:#181d26;color:#ffffff}
+.gbadge.dir{border:1px solid #c8553d;color:#a8432e}
+.gref{grid-column:1/-1;background:#f6f7f9;padding-left:14px!important;padding-right:14px!important;border-left:3px solid #181d26}
+.grefp{display:flex;gap:8px;font-size:13px;line-height:1.45;color:#333840}
+.grefp b{flex:none;font-weight:700;color:#181d26}
+@media (min-width:721px){.gref{grid-column:span 2}}
 .gempty{margin:0;padding:24px 0;font-size:14px;color:#5b616b}
 .gempty[hidden]{display:none}
 @media (max-width:720px){.gfrow{flex-direction:column;gap:6px}.gflab{padding-top:0}}
@@ -315,29 +322,29 @@ a:hover,a:active{color:#1a3866}
     <div class="play-a">
     <h2 data-rv class="h2">게임 플레이 내역</h2>
     <div class="gstats">
-<figure data-rv class="pie-card" role="img" aria-label="플레이한 게임 115개: 액션 34개, 그 외 장르 81개"><figcaption class="pie-t">플레이한 게임</figcaption><div class="pie-num"><span class="gnum">115</span><span class="gunit">개</span></div><div class="pie-body"><span class="stack" aria-hidden="true"><span class="sseg" style="flex:34 1 0;background:#c8553d" title="액션 34개 (30%)"></span><span class="sseg" style="flex:81 1 0;background:#e0a526" title="그 외 장르 81개 (70%)"></span></span><ul class="pie-leg">
-<li><span class="sw" style="background:#c8553d"></span><span class="leg-n">액션<span class="leg-incv"><span style="background:#f6e3dd">액션 28</span><span style="background:#f6e3dd">액션 RPG 6</span></span></span><span class="leg-v">34<small> · 30%</small></span></li>
+<figure data-rv class="pie-card" role="img" aria-label="플레이한 게임 116개: 액션 35개, 그 외 장르 81개"><figcaption class="pie-t">플레이한 게임</figcaption><div class="pie-num"><span class="gnum">116</span><span class="gunit">개</span></div><div class="pie-body"><span class="stack" aria-hidden="true"><span class="sseg" style="flex:35 1 0;background:#c8553d" title="액션 35개 (30%)"></span><span class="sseg" style="flex:81 1 0;background:#e0a526" title="그 외 장르 81개 (70%)"></span></span><ul class="pie-leg">
+<li><span class="sw" style="background:#c8553d"></span><span class="leg-n">액션<span class="leg-incv"><span style="background:#f6e3dd">액션 29</span><span style="background:#f6e3dd">액션 RPG 6</span></span></span><span class="leg-v">35<small> · 30%</small></span></li>
 <li class="other"><span class="sw" style="background:#e0a526"></span><span class="leg-n">그 외 장르<span class="leg-incv"><span>슈팅 22</span><span>서바이벌 11</span><span>대전 격투 9</span><span>소울라이크 6</span><span>RPG 6</span><span>오픈월드 4</span><span>턴제 3</span><span>로그라이트 3</span><span>헌팅 액션 3</span><span>잠입 3</span><span>전략·시뮬레이션 3</span><span>리듬 2</span><span>레이싱·스포츠 2</span><span>어드벤처 1</span><span>메트로배니아 1</span><span>멀티플레이 1</span><span>퍼즐 1</span><span>SRPG</span><span>스토리 내러티브</span></span></span><span class="leg-v">81<small> · 70%</small></span></li>
 </ul></div></figure><div class="gauges">
-<figure data-rv class="gauge" role="img" aria-label="액션 게임 34개, 전체 115개 중 30%" title="액션 게임 34개, 전체 115개 중 30%">
-      <figcaption><span class="glab">액션 게임</span><span class="gsub">전체 115개 중 30%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:29.6%;background:#c8553d"></span></span>
-      <div class="gval"><span class="gnum">34</span><span class="gunit"> / 115</span></div>
+<figure data-rv class="gauge" role="img" aria-label="액션 게임 35개, 전체 116개 중 30%" title="액션 게임 35개, 전체 116개 중 30%">
+      <figcaption><span class="glab">액션 게임</span><span class="gsub">전체 116개 중 30%</span></figcaption>
+      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:30.2%;background:#c8553d"></span></span>
+      <div class="gval"><span class="gnum">35</span><span class="gunit"> / 116</span></div>
     </figure>
-<figure data-rv class="gauge" role="img" aria-label="그 외 장르 게임 81개, 전체 115개 중 70%" title="그 외 장르 게임 81개, 전체 115개 중 70%">
-      <figcaption><span class="glab">그 외 장르 게임</span><span class="gsub">전체 115개 중 70%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:70.4%;background:#e0a526"></span></span>
-      <div class="gval"><span class="gnum">81</span><span class="gunit"> / 115</span></div>
+<figure data-rv class="gauge" role="img" aria-label="그 외 장르 게임 81개, 전체 116개 중 70%" title="그 외 장르 게임 81개, 전체 116개 중 70%">
+      <figcaption><span class="glab">그 외 장르 게임</span><span class="gsub">전체 116개 중 70%</span></figcaption>
+      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:69.8%;background:#e0a526"></span></span>
+      <div class="gval"><span class="gnum">81</span><span class="gunit"> / 116</span></div>
     </figure>
-<figure data-rv class="gauge" data-base="엔딩이 있는 게임" role="img" aria-label="엔딩 본 게임 55개, 엔딩이 있는 게임 106개 중 52%" title="엔딩 본 게임 55개, 엔딩이 있는 게임 106개 중 52%">
-      <figcaption><span class="glab">엔딩 본 게임</span><span class="gsub">엔딩이 있는 게임 106개 중 52%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:51.9%;background:#1f6b4e"></span></span>
-      <div class="gval"><span class="gnum">55</span><span class="gunit"> / 106</span></div>
+<figure data-rv class="gauge" data-base="엔딩이 있는 게임" role="img" aria-label="엔딩 본 게임 55개, 엔딩이 있는 게임 107개 중 51%" title="엔딩 본 게임 55개, 엔딩이 있는 게임 107개 중 51%">
+      <figcaption><span class="glab">엔딩 본 게임</span><span class="gsub">엔딩이 있는 게임 107개 중 51%</span></figcaption>
+      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:51.4%;background:#1f6b4e"></span></span>
+      <div class="gval"><span class="gnum">55</span><span class="gunit"> / 107</span></div>
     </figure>
-<figure data-rv class="gauge" data-gauge="h10" data-base="엔딩을 안 본 게임" role="img" aria-label="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%" title="10시간 이상 플레이 45개, 엔딩을 안 본 게임 60개 중 75%">
-      <figcaption><span class="glab">10시간 이상 플레이</span><span class="gsub">엔딩을 안 본 게임 60개 중 75%</span></figcaption>
-      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:75.0%;background:#b2dfca"></span></span>
-      <div class="gval"><span class="gnum">45</span><span class="gunit"> / 60</span></div>
+<figure data-rv class="gauge" data-gauge="h10" data-base="엔딩을 안 본 게임" role="img" aria-label="10시간 이상 플레이 45개, 엔딩을 안 본 게임 61개 중 74%" title="10시간 이상 플레이 45개, 엔딩을 안 본 게임 61개 중 74%">
+      <figcaption><span class="glab">10시간 이상 플레이</span><span class="gsub">엔딩을 안 본 게임 61개 중 74%</span></figcaption>
+      <span class="gtrack" aria-hidden="true"><span class="gfill" style="width:73.8%;background:#b2dfca"></span></span>
+      <div class="gval"><span class="gnum">45</span><span class="gunit"> / 61</span></div>
     </figure>
 </div>
 </div>
@@ -346,25 +353,26 @@ a:hover,a:active{color:#1a3866}
     <div data-rv class="glib">
       <div class="gfilters">
       <div class="gfrow"><span class="gflab">장르</span><div class="gtabs" role="toolbar" aria-label="장르별로 보기">
-<button type="button" class="gtab" aria-pressed="true" data-genre="" data-click="플레이 내역 · 장르: 전체">전체<span>115</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-genre="액션" data-click="플레이 내역 · 장르: 액션" style="--gc:#c8553d;--gt:#f6e3dd"><i class="gdot" aria-hidden="true"></i>액션<span>34</span></button>
+<button type="button" class="gtab" aria-pressed="true" data-genre="" data-click="플레이 내역 · 장르: 전체">전체<span>116</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-genre="액션" data-click="플레이 내역 · 장르: 액션" style="--gc:#c8553d;--gt:#f6e3dd"><i class="gdot" aria-hidden="true"></i>액션<span>35</span></button>
 <button type="button" class="gtab" aria-pressed="false" data-genre="__other__" data-click="플레이 내역 · 장르: 그 외 장르" style="--gc:#e0a526;--gt:#fbf3dc"><i class="gdot" aria-hidden="true"></i>그 외 장르<span>83</span></button>
 </div></div><div class="gfrow"><span class="gflab">플랫폼</span><div class="gtabs" role="toolbar" aria-label="플랫폼별로 보기">
-<button type="button" class="gtab" aria-pressed="true" data-plat="" data-click="플레이 내역 · 플랫폼: 전체">전체<span>115</span></button>
+<button type="button" class="gtab" aria-pressed="true" data-plat="" data-click="플레이 내역 · 플랫폼: 전체">전체<span>116</span></button>
 <button type="button" class="gtab" aria-pressed="false" data-plat="PC" data-click="플레이 내역 · 플랫폼: PC">PC<span>98</span></button>
 <button type="button" class="gtab" aria-pressed="false" data-plat="Xbox" data-click="플레이 내역 · 플랫폼: Xbox">Xbox<span>4</span></button>
-<button type="button" class="gtab" aria-pressed="false" data-plat="PS" data-click="플레이 내역 · 플랫폼: PS">PS<span>14</span></button>
+<button type="button" class="gtab" aria-pressed="false" data-plat="PS" data-click="플레이 내역 · 플랫폼: PS">PS<span>15</span></button>
 </div></div></div><ul class="glist" id="glist">
+<li class="gitem gref" data-grp="액션" data-genre="액션" data-plat="PS" data-h10="0"><span class="gbadge ref">CYBER KNIGHT 레퍼런스</span><span class="gname">갓 핸드</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gplat">PS2</span></span><span class="grefp"><b>참고</b>스킬 시스템 · 스킬 장착 슬롯 · 커스텀 요소</span></li>
+<li class="gitem gref" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="631510"><span class="gbadge ref">CYBER KNIGHT 레퍼런스</span><span class="gname">데빌 메이 크라이 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 33시간</span><span class="gplat">PC</span></span><span class="grefp"><b>참고</b>클래스 스킬 구성 · 크레이지 콤보 등 전반적인 전투 구성</span></li>
+<li class="gitem gref" data-grp="__other__" data-genre="로그라이트" data-plat="PC" data-h10="0" data-end="1" data-steam="632360"><span class="gbadge ref">CYBER KNIGHT 레퍼런스</span><span class="gname">리스크 오브 레인 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>로그라이트<span class="gtag end">엔딩</span><span class="gtag st">스팀 29시간</span><span class="gplat">PC</span></span><span class="grefp"><b>참고</b>맵 구조와 진행 흐름 · 로그라이트 규칙</span></li>
+<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="329050,45700"><span class="gbadge dir">전투 방향성</span><span class="gname">데빌 메이 크라이 4</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 38시간</span><span class="gplat">PC</span></span></li>
+<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="601150"><span class="gbadge dir">전투 방향성</span><span class="gname">데빌 메이 크라이 5</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 215시간</span><span class="gplat">PC</span></span></li>
+<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="460790"><span class="gbadge dir">전투 방향성</span><span class="gname">베요네타</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 61시간</span><span class="gplat">PC</span></span></li>
+<li class="gitem" data-grp="액션" data-genre="액션" data-plat="Xbox" data-h10="0" data-end="1"><span class="gbadge dir">전투 방향성</span><span class="gname">닌자 가이덴 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end" title="무사 · 현자 · 마스터 닌자 난이도로 엔딩 (Xbox 360)">엔딩</span><span class="gtag ext">Xbox 360 최소 100시간</span><span class="gplat">Xbox 360</span></span></li>
 <li class="gitem" data-grp="액션" data-genre="액션" data-plat="PS" data-h10="0" data-end="1"><span class="gname">귀무자 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gplat">PS2</span></span></li>
-<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="460790"><span class="gname">베요네타</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 61시간</span><span class="gplat">PC</span></span></li>
-<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="631510"><span class="gname">데빌 메이 크라이 3</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 33시간</span><span class="gplat">PC</span></span></li>
-<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="329050,45700"><span class="gname">데빌 메이 크라이 4</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 38시간</span><span class="gplat">PC</span></span></li>
-<li class="gitem" data-grp="액션" data-genre="액션" data-plat="PC" data-h10="0" data-end="1" data-steam="601150"><span class="gname">데빌 메이 크라이 5</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end">엔딩</span><span class="gtag st">스팀 215시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="__other__" data-genre="서바이벌" data-plat="PC" data-h10="0" data-end="1" data-steam="2050650"><span class="gname">바이오하자드 4 리메이크</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>서바이벌<span class="gtag end">엔딩</span><span class="gtag st">스팀 367시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="__other__" data-genre="로그라이트" data-plat="PC" data-h10="1" data-steam="1253920"><span class="gname">로그 레거시 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>로그라이트<span class="gtag h10">10시간+</span><span class="gtag st">스팀 5.2시간</span><span class="gplat">PC</span></span></li>
-<li class="gitem" data-grp="__other__" data-genre="로그라이트" data-plat="PC" data-h10="0" data-end="1" data-steam="632360"><span class="gname">리스크 오브 레인 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>로그라이트<span class="gtag end">엔딩</span><span class="gtag st">스팀 29시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="__other__" data-genre="오픈월드" data-plat="Xbox" data-h10="1"><span class="gname">GTA VI</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>오픈월드<span class="gtag h10">10시간+</span><span class="gtag ext">Xbox Series X 88시간</span><span class="gplat">Xbox Series X</span></span></li>
-<li class="gitem" data-grp="액션" data-genre="액션" data-plat="Xbox" data-h10="0" data-end="1"><span class="gname">닌자 가이덴 2</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션<span class="gtag end" title="무사 · 현자 · 마스터 닌자 난이도로 엔딩 (Xbox 360)">엔딩</span><span class="gtag ext">Xbox 360 최소 100시간</span><span class="gplat">Xbox 360</span></span></li>
 <li class="gitem" data-grp="액션|__other__" data-genre="액션|오픈월드" data-plat="PS" data-h10="0"><span class="gname">갓 오브 워</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#c8553d"></i>액션 · 오픈월드<span class="gplat">PS4</span></span></li>
 <li class="gitem" data-grp="__other__" data-genre="RPG" data-plat="PC" data-h10="0" data-end="1" data-steam="377160"><span class="gname">폴아웃 4</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>RPG<span class="gtag end">엔딩</span><span class="gtag st">스팀 744시간</span><span class="gplat">PC</span></span></li>
 <li class="gitem" data-grp="__other__" data-genre="RPG" data-plat="PC" data-h10="0" data-end="1" data-steam="1091500"><span class="gname">사이버펑크 2077</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:#e0a526"></i>RPG<span class="gtag end">엔딩</span><span class="gtag st">스팀 553시간</span><span class="gplat">PC</span></span></li>
@@ -592,7 +600,7 @@ a:hover,a:active{color:#1a3866}
   var tabs = [].slice.call(document.querySelectorAll('.gtab[data-genre]'));
   var ptabs = [].slice.call(document.querySelectorAll('.gtab[data-plat]'));
   var empty = document.getElementById('gempty');
-  var LIMIT = 12, genre = '', plat = '', all = false;
+  var LIMIT = 15, genre = '', plat = '', all = false;
   function render(){
     var match = 0;
     items.forEach(function(li){
