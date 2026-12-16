@@ -240,10 +240,14 @@ DIRECTION = {
   '데빌 메이 크라이 4': '',
   '데빌 메이 크라이 5': '',
   '베요네타': '',
-  '닌자 가이덴 2': '특정 지점 진입 후 경로가 닫히며 교전이 시작되는 구성',
+  '닌자 가이덴 2': '',
+  '바이오하자드 4 리메이크': '',
+  '스텔라 블레이드': '',
+  '갓 핸드': '',            # 레퍼런스에도 있음
+  '데빌 메이 크라이 3': '',  # 레퍼런스에도 있음
 }
 DIRECTION_DESC = '전투 시스템에 관한 나만의 방향성을 구축하게 해 준 게임'
-_PRIO = list(REFS) + list(DIRECTION)
+_PRIO = list(dict.fromkeys(list(REFS) + list(DIRECTION)))
 for g in games:
     if g['name'] in REFS: g['ref'] = REFS[g['name']]
     if g['name'] in DIRECTION: g['dir'] = True
@@ -389,7 +393,7 @@ _byname = {g['name']: g for g in games}
 _refs = [_byname[n] for n in REFS]
 _dirs = [_byname[n] for n in DIRECTION]
 _rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
-w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_refs) + len(_dirs)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_refs) + len(_dirs)}개</span></div>')
+w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span></div>')
 w(f'<div class="refs-g"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개</h4><ol class="refs-list">')
 for i, g in enumerate(_refs, 1):
     w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
@@ -429,7 +433,8 @@ for g in games:
         tags += '<span class="gtag on" title="온라인 게임이라 엔딩이 없어요">온라인</span>'
     _pl = '<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else ''
     _cls = 'gitem'
-    _badge = '<span class="gbadge ref">CK 레퍼런스</span>' if g.get('ref') else ('<span class="gbadge dir">전투 기획에 영감을 준 게임</span>' if g.get('dir') else '')
+    _badge = ('<span class="gbadge ref">CK 레퍼런스</span>' if g.get('ref') else '') + ('<span class="gbadge dir">전투 기획에 영감을 준 게임</span>' if g.get('dir') else '')
+    if _badge: _badge = f'<span class="gbadges">{_badge}</span>'   # 레퍼런스이면서 영감을 준 게임이면 두 표시를 나란히
     w(f'<li class="{_cls}" data-grp="{esc("|".join(_grps(g)))}" data-genre="{esc("|".join([g["genre"]] + g.get("genres2", [])))}" data-plat="{esc("|".join(_pgrps(g)))}" data-h10="{1 if g["h10"] else 0}"{' data-end="1"' if g['ending'] else ''}{_sa}>{_badge}<span class="gname">{esc(g["name"])}</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(" · ".join([g["genre"]] + g.get("genres2", [])))}{tags}{_pl}</span></li>')
 w('''</ul>
       <p class="gempty" id="gempty" hidden>이 조건에 맞는 게임이 없어요.</p>
@@ -739,6 +744,7 @@ a:hover,a:active{color:#1a3866}
 .gtab:disabled{opacity:.4;cursor:default}
 .gtab:disabled:hover{border-color:#c9cdd3}
 .gplat{margin-left:2px;font-size:11px;color:#5b616b}
+.gbadges{display:flex;flex-wrap:wrap;gap:4px}
 .gbadge{align-self:flex-start;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
 .gbadge.ref{border:1px solid #3fbf92;color:#0b7a58}
 .gbadge.dir{border:1px solid #c8553d;color:#a8432e}
