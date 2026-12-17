@@ -407,11 +407,11 @@ _byname = {g['name']: g for g in games}
 _refs = [_byname[n] for n in REFS]
 _dirs = [_byname[n] for n in DIRECTION]
 _rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
-w(f'<section data-rv class="pie-card refs" id="refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span><button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs" data-click="플레이 내역 · 레퍼런스 내용 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>')
-w(f'<div class="refs-g"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개</h4><ol class="refs-list">')
+w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span></div>')
+w(f'<div class="refs-g" id="refs-ref"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개<button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs-ref" data-click="플레이 내역 · 레퍼런스 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><ol class="refs-list">')
 for i, g in enumerate(_refs, 1):
     w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
-w(f'</ol></div><div class="refs-g"><h4 class="refs-gt"><span class="gbadge dir">전투 기획에 영감을 준 게임</span>{esc(DIRECTION_DESC)} · {len(_dirs)}개</h4><ul class="refs-list refs-dir">')
+w(f'</ol></div><div class="refs-g" id="refs-dir"><h4 class="refs-gt"><span class="gbadge dir">전투 기획에 영감을 준 게임</span>{esc(DIRECTION_DESC)} · {len(_dirs)}개<button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs-dir" data-click="플레이 내역 · 기획 영감 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><ul class="refs-list refs-dir">')
 for g in _dirs:
     _p = f'<p class="refs-p">{esc(DIRECTION[g["name"]])}</p>' if DIRECTION[g['name']] else ''
     w(f'<li><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span>{_p}</div></li>')
@@ -780,16 +780,16 @@ a:hover,a:active{color:#1a3866}
 .refs-dir li{grid-template-columns:minmax(0,1fr)}
 @media (min-width:721px){.refs-list{grid-template-columns:1fr}.refs-b{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);grid-template-areas:'n p' 'm p';column-gap:28px;row-gap:5px;align-items:start}.refs-n{grid-area:n}.refs-b .gmeta{grid-area:m}.refs-p{grid-area:p;padding-top:2px}.refs-list:not(.refs-dir) .refs-b{grid-template-columns:minmax(132px,192px) minmax(0,1fr)}}
 #play .refs{padding:12px 20px}
-.refs-tg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;border:1px solid #c9cdd3;background:#ffffff;font:inherit;font-size:12.5px;font-weight:600;color:#181d26;cursor:pointer}
+.refs-tg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:6px;border:1px solid #c9cdd3;background:#ffffff;font:inherit;font-size:12.5px;font-weight:600;color:#181d26;cursor:pointer}
 .refs-tg:hover{border-color:#181d26}
 .refs-tg svg{width:12px;height:12px;transition:transform .2s}
-.refs.open .refs-tg svg{transform:rotate(180deg)}
-.refs-tg-c,.refs.open .refs-tg-o{display:none}
-.refs.open .refs-tg-c{display:inline}
-#play .refs:not(.open) .refs-p{display:none}
-#play .refs:not(.open) .refs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-#play .refs:not(.open) .refs-b{display:flex;flex-direction:column;gap:3px}
-@media (min-width:721px){#play .refs:not(.open) .refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.refs-g.open .refs-tg svg{transform:rotate(180deg)}
+.refs-tg-c,.refs-g.open .refs-tg-o{display:none}
+.refs-g.open .refs-tg-c{display:inline}
+#play .refs-g:not(.open) .refs-p{display:none}
+#play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#play .refs-g:not(.open) .refs-b{display:flex;flex-direction:column;gap:3px}
+@media (min-width:721px){#play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #play .refs-list li{padding:8px 0}
 #play .refs-n{font-size:15px}
 .gempty{margin:0;padding:24px 0;font-size:14px;color:#5b616b}
@@ -841,9 +841,10 @@ a:hover,a:active{color:#1a3866}
 
 JS = r'''
 (function(){
-  var c = document.getElementById('refs'); if (!c) return;
-  var b = c.querySelector('.refs-tg');
-  b.addEventListener('click', function(){ var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  [].forEach.call(document.querySelectorAll('.refs-tg'), function(b){
+    var c = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', function(){ var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
 })();
 (function(){
   var list = document.getElementById('glist'); if (!list) return;
