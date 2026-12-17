@@ -786,8 +786,11 @@ a:hover,a:active{color:#1a3866}
 .refs-g.open .refs-tg svg{transform:rotate(180deg)}
 .refs-tg-c,.refs-g.open .refs-tg-o{display:none}
 .refs-g.open .refs-tg-c{display:inline}
-#play .refs-g:not(.open) .refs-p{display:none}
-#play .refs-g:not(.open) .refs-list li:nth-child(n+4){display:none}
+/* 접힌 상태: 이유는 두 줄만 희미하게, 4~6번째 게임은 이름만 흐리게 살짝 보여 더 있다는 걸 알림 */
+#play .refs-g:not(.open) .refs-p{max-height:3em;overflow:hidden;color:#5b616b;-webkit-mask-image:linear-gradient(#000 0%,transparent 100%);mask-image:linear-gradient(#000 0%,transparent 100%)}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+7){display:none}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+4){max-height:30px;overflow:hidden;-webkit-mask-image:linear-gradient(rgba(0,0,0,.5) 0%,transparent 100%);mask-image:linear-gradient(rgba(0,0,0,.5) 0%,transparent 100%)}
+#play .refs-g:not(.open) .refs-list{cursor:pointer}
 #play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 #play .refs-g:not(.open) .refs-b{display:flex;flex-direction:column;gap:3px}
 @media (min-width:721px){#play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -845,6 +848,7 @@ JS = r'''
   [].forEach.call(document.querySelectorAll('.refs-tg'), function(b){
     var c = document.getElementById(b.getAttribute('aria-controls'));
     b.addEventListener('click', function(){ var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    c.querySelector('.refs-list').addEventListener('click', function(){ if (!c.classList.contains('open')) b.click(); });   // 흐린 미리보기를 눌러도 펼침
   });
 })();
 (function(){
