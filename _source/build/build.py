@@ -100,16 +100,16 @@ letter = [
   ]),
   dict(no='02', title='직무 역량', headline='같은 장르, 다른 방식의 전투를 추구하여 새로운 플레이 경험을 설계하는 기획자',
        flow=[('답', '장르의 재미는 지키되, 그 재미를 다른 방식으로 경험하게 하는 전투'),
-             ('문제', '실력으로 깨는 장르라 스탯 전리품은 없어도 그만이었고, 모을 이유가 없으니 두 장르가 따로 놂'),
+             ('문제', '전리품이 스킬 강화에 그쳐 전투에 로그라이트가 담기지 않았고, 실력만으로도 깰 수 있어 두 장르가 따로 놂'),
              ('해결', '갓 핸드에서 착안해 전리품을 스킬 아이템으로 바꿔, 판마다 다른 콤보를 짜는 전투로')],
        secs=[('고찰 끝에 내린 답', [0, 1]), ('따로 노는 두 장르', [2, 3, 4]), ('다른 방식의 전투를 찾다', [5, 6])], paras=[
     '제가 생각하는 이상적인 전투의 시작점은 데빌 메이 크라이 시리즈, 베요네타 시리즈, 닌자 가이덴 2처럼 유기적인 공격 흐름을 가진 전투입니다. 몬스터를 공략하면 다음 행동으로 이어지고, 지상과 공중 어디서든 공격을 이어 갈 수 있고, 몬스터와 싸우며 생기는 상호작용이 또 다른 흐름을 만드는 전투로, 이 게임들을 고찰하며 정리한 이 생각은 지금도 제가 전투를 바라보는 기준이 되고 있습니다. 이렇게 장르의 재미는 이해하게 되었지만, 정작 그 고찰이 제가 구상하는 전투의 방향성이나 결과물로는 이어지지 못하고 있었습니다.',
     '그래서 이 고찰을 어떻게 제 전투로 만들어 낼 수 있을지 고민한 끝에, 장르가 추구하는 전투 방향성은 따라가되 새로운 접근 방법으로 기존과 다른 전투 흐름을 만드는 것이 가장 이상적인 전투라는 답을 내리게 되었습니다. 장르가 주는 재미를 그대로 지키는 부분과 그 재미를 다른 방식으로 경험하게 하는 부분이 함께 있어야, 장르의 방향성을 지키면서도 새로운 플레이 경험을 줄 수 있다고 생각했기 때문입니다.',
-    '이 답을 바탕으로 2022년 10월부터 스타일리시 액션에 로그라이트를 더한 CYBER KNIGHT를 구상하기 시작했습니다. 처음에는 스킬을 포인트로 얻고, 전리품은 스탯 수치나 추가 공격처럼 로그라이트에서 흔히 보던 방식을 그대로 따랐습니다. 그런데 구상이 어느 정도 구체화되었을 무렵, 전투 구성과 전리품의 방향성이 따로 노는 듯한 느낌을 받게 되어 전투 상황을 상상하며 구상한 전투와 전리품 효과의 시너지를 따져 보니, 지금의 전투와 전리품 사이에 문제가 있다는 것을 알게 되었습니다. 스타일리시 액션은 실력으로 풀어 가는 장르라 전리품이 없어도 진행은 가능했고, 스탯 차이 때문에 조금 어려워질 뿐 다른 효과를 가진 전리품은 굳이 있어야 할 이유가 없었던 것입니다. 이 문제에 부딪히면서, 고찰을 통해 답은 얻었어도 정작 그 답을 구체화하고 결과물에 적용하는 데 어려움을 겪었고 결국 전투 구상이 막히게 되었습니다.',
+    '이 답을 바탕으로 2022년 10월부터 스타일리시 액션에 로그라이트를 더한 CYBER KNIGHT를 구상하기 시작했습니다. 처음에는 스킬을 포인트로 얻고, 전리품은 주로 스킬을 강화하거나 패시브 효과를 붙여 주는 방식에 집중했습니다. 그런데 구상이 어느 정도 구체화되었을 무렵, 전투 구성과 전리품의 방향성이 따로 노는 듯한 느낌을 받게 되어 전투 상황을 상상하며 구상한 전투와 전리품 효과의 시너지를 따져 보니, 지금의 전투와 전리품 사이에 문제가 있다는 것을 알게 되었습니다. 전리품은 결국 이미 가진 스킬을 조금 더 강하게 만들어 주는 요소일 뿐이어서, 전투나 플레이 자체에 로그라이트의 재미를 담기에는 부족했습니다. 실제로 전리품 없이 순수하게 실력만으로 게임을 깬다고 가정해 보니 충분히 가능할 정도였고, 스타일리시 액션과 로그라이트라는 두 컨셉이 나란히 붙어 있을 뿐 서로 분리되어 있었던 것입니다. 이 문제에 부딪히면서, 고찰을 통해 답은 얻었어도 정작 그 답을 구체화하고 결과물에 적용하는 데 어려움을 겪었고 결국 전투 구상이 막히게 되었습니다.',
     '그러다 우연히 지인들에게 제 아이디어를 이야기하게 되었는데, 지인들 역시 두 장르가 따로 노는 것 같다며 제가 느낀 것과 같은 대답을 해 주었습니다. 그중 한 명은 로그라이트라는 방향성을 조금 더 염두에 두고 게임과 전투를 구상해 보면 어떻겠냐는 조언도 해 주었습니다.',
-    '지인들의 이야기를 듣고 다시 곰곰이 생각해 보니, 문제의 원인은 전리품이 전투에서 하는 행동에 아무런 영향을 주지 못한다는 데 있었습니다. 새로운 접근이 전투 밖에만 머물러 있었으니, 장르의 재미를 다른 방식으로 경험하게 한다는 제 답과도 거리가 멀었던 것입니다.',
+    '지인들의 이야기를 듣고 다시 곰곰이 생각해 보니, 문제의 원인은 전리품이 스킬의 수치만 바꿀 뿐 전투에서 하는 행동 자체에는 영향을 주지 못한다는 데 있었습니다. 새로운 접근이 전투 밖에만 머물러 있었으니, 장르의 재미를 다른 방식으로 경험하게 한다는 제 답과도 거리가 멀었던 것입니다. 그래서 로그라이트 요소를 전투 안에 직접 담아, 스타일리시 액션과 로그라이트라는 두 컨셉이 함께 드러나는 전투를 만들기로 했습니다.',
     '지인들과 헤어지고 집으로 가는 길에 스타일리시 액션의 전투에서 로그라이트를 느낄 수 있는 부분이 무엇일지 계속 고민했습니다. 그러다 떠오른 게 PS2 시절의 갓 핸드였습니다. 갓 핸드는 모든 전투 행동을 직접 커스텀할 수 있었고, 기술을 아이템처럼 얻거나 사서 쓰는 방식이었습니다. 그때 갓 핸드의 전투 행동에 로그라이트 요소를 합쳐 보면 어떨까 하는 생각이 들었고, 머릿속으로 시뮬레이션을 돌려 보니 예상했던 것보다 훨씬 잘 어울리는 전투가 그려졌습니다. 지하철 안에서 크게 흥분했던 그때, 반드시 이 구상을 전투 방향성으로 잡아야겠다고 결심했습니다.',
-    '그래서 캐릭터 스킬을 계속 유지되는 클래스 스킬과, 한 판이 끝나면 사라지는 스킬 아이템으로 나눴습니다. 모든 스킬을 랜덤으로 얻는다면 원하는 콤보를 짜는 의미가 흐려지기 때문에, 콤보를 구상할 기반이 되면서 클래스의 개성도 살려 줄 고정 스킬이 필요하다고 판단했습니다. 기존의 수치와 추가 공격 전리품은 특정 스킬을 쓸 때 효과가 붙는 패시브 스킬 아이템으로 바꿨습니다. 처음에는 클래스 스킬로만 싸우다가 스킬 아이템을 하나씩 모으고, 상점에서 사고 바꾸며 자기만의 빌드를 완성해 가는 과정이 지금 CYBER KNIGHT의 핵심 흐름이 되었습니다. 따로 놀던 전리품을 전투 안으로 끌어들여, 두 장르의 재미를 함께 느낄 수 있도록 설계했습니다. 클래스 스킬로는 스타일리시 액션이 주는 콤보의 재미를 지키고, 스킬 아이템으로는 그 재미를 판마다 다른 방식으로 경험하게 하면서 처음에 내린 답을 전투에 담으려 했습니다.',
+    '그래서 캐릭터 스킬을 계속 유지되는 클래스 스킬과, 한 판이 끝나면 사라지는 스킬 아이템으로 나눴습니다. 모든 스킬을 랜덤으로 얻는다면 원하는 콤보를 짜는 의미가 흐려지기 때문에, 콤보를 구상할 기반이 되면서 클래스의 개성도 살려 줄 고정 스킬이 필요하다고 판단했습니다. 기존에 스킬을 강화하던 전리품도 특정 스킬을 쓸 때 효과가 붙는 패시브 스킬 아이템으로 바꿨습니다. 처음에는 클래스 스킬로만 싸우다가 스킬 아이템을 하나씩 모으고, 상점에서 사고 바꾸며 자기만의 빌드를 완성해 가는 과정이 지금 CYBER KNIGHT의 핵심 흐름이 되었습니다. 따로 놀던 전리품을 전투 안으로 끌어들여, 두 장르의 재미를 함께 느낄 수 있도록 설계했습니다. 클래스 스킬로는 스타일리시 액션이 주는 콤보의 재미를 지키고, 스킬 아이템으로는 그 재미를 판마다 다른 방식으로 경험하게 하면서 처음에 내린 답을 전투에 담으려 했습니다.',
   ]),
 ]
 # 플레이한 게임 목록 — 장르별로 묶어 보여줍니다. 게임을 더할 때는 해당 장르 줄에 이름만 추가하세요.
@@ -275,7 +275,9 @@ STEAM_SKIP = [431960, 363890, 837510, 993090, 1812620, 2674810, 3065170, 3081410
 # 짝이 없는 스팀 게임은 '보류' 칸에 임시로 모입니다. 분류하려면 이 목록에 옮겨 적으세요.
 # 따로 보여 줄(어필할) 장르와 색. 나머지 장르는 모두 '그 외 장르'로 묶입니다.
 FOCUS = [('액션', '#c8553d')]   # 로그라이트는 게임 수가 적어 '그 외 장르'로 합침
-OTHER = ('그 외 장르', '#e0a526')
+OTHER = ('그 외 장르', '#6b7079')   # 짙은 회색
+# '그 외 장르' 안에서 비중이 큰 장르는 따로 색을 줍니다 (막대·범례·게임 점에 표시)
+OTHER_SUB = {'슈팅': '#3f72af', '서바이벌': '#8a63b0', '대전 격투': '#d4912a'}
 OTHER_GENRES = ['서바이벌', '턴제', 'SRPG', '소울라이크', '스토리 내러티브']  # '그 외 장르'에 꼭 보여 줄 장르(게임이 없어도 표시)
 FOCUS_GENRES = [f for f, _ in FOCUS]
 # 강조 장르 안에 묶어서 보여 줄 세부 장르 (같은 색으로 표시되고, 강조 장르 수에 함께 셉니다)
@@ -298,8 +300,10 @@ _other_n = sum(g['genre'] not in FOCUS_ORDER for g in games)
 _other_desc = ' · '.join(f'{x} {_cnt(x)}' if _cnt(x) else x for x in _other_list)
 _other_html = ' · '.join('<span class="nw">' + esc(f'{x} {_cnt(x)}' if _cnt(x) else x) + '</span>' for x in _other_list)
 pie = [(f, c, _fcnt(f)) for f, c in FOCUS] + [(OTHER[0], OTHER[1], _other_n)]
-gcol = lambda genre: dict(FOCUS).get(_top(genre), OTHER[1])
-TINT = {'#c8553d': '#f6e3dd', '#3f72af': '#e1e9f4', '#e0a526': '#fbf3dc'}
+gcol = lambda genre: dict(FOCUS).get(_top(genre)) or OTHER_SUB.get(genre, OTHER[1])
+TINT = {'#c8553d': '#f6e3dd', '#3f72af': '#e1e9f4', '#e0a526': '#fbf3dc', '#8a63b0': '#ece5f4', '#d4912a': '#f8ecd6', '#6b7079': '#eceef1'}
+# 막대는 '그 외 장르'를 색이 있는 장르와 나머지(회색)로 나눠 그립니다
+_bar = [(f, c, _fcnt(f)) for f, c in FOCUS] + [(x, c, _cnt(x)) for x, c in OTHER_SUB.items()] + [(OTHER[0] + ' · 기타', OTHER[1], _other_n - sum(_cnt(x) for x in OTHER_SUB))]
 # 장르별 수치는 '플레이한 게임' 카드의 막대·범례에 이미 있으므로, 게이지는 엔딩·플레이 시간 두 개만 그 카드 안에 둡니다.
 gauges = [
   dict(label='엔딩 본 게임', value=sum(g['ending'] for g in games), total=sum(not g.get('noend') for g in games), base='엔딩이 있는 게임', color='#1f6b4e'),   # 온라인 게임(noend)은 빼고 셉니다
@@ -380,10 +384,10 @@ w(f'''<section id="play" class="sec" data-track="플레이 내역">
     <div class="gstats">''')
 _aria = f'플레이한 게임 {_n}개: ' + ', '.join(f'{nm} {v}개' for nm, _, v in pie)
 w(f'<figure data-rv class="pie-card"><figcaption class="pie-t">플레이한 게임</figcaption>'
-  f'<div class="pie-num"><span class="gnum">{_n}</span><span class="gunit">개</span></div><div class="pie-body"><div role="img" aria-label="{esc(_aria)}">{stack_bar(pie, _n)}</div><ul class="pie-leg">')
+  f'<div class="pie-num"><span class="gnum">{_n}</span><span class="gunit">개</span></div><div class="pie-body"><div role="img" aria-label="{esc(_aria)}">{stack_bar(_bar, _n)}</div><ul class="pie-leg">')
 for nm, color, v in pie:
     pct = int(v / _n * 100 + 0.5) if _n else 0
-    inc = ('<span class="leg-incv">' + ''.join('<span>' + esc(f'{x} {_cnt(x)}' if _cnt(x) else x) + '</span>' for x in _other_list) + '</span>') if nm == OTHER[0] else ''
+    inc = ('<span class="leg-incv">' + ''.join(f'<span style="background:{TINT[OTHER_SUB.get(x, OTHER[1])]}">' + (f'<i class="gdot" aria-hidden="true" style="--gc:{OTHER_SUB[x]}"></i>' if x in OTHER_SUB else '') + esc(f'{x} {_cnt(x)}' if _cnt(x) else x) + '</span>' for x in _other_list) + '</span>') if nm == OTHER[0] else ''
     if nm in FOCUS_SUB:   # 강조 장르의 세부 장르
         inc = '<span class="leg-incv">' + ''.join(f'<span style="background:{TINT[color]}">' + esc(f'{x} {_cnt(x)}') + '</span>' for x in FOCUS_SUB[nm] if _cnt(x)) + '</span>'
     w(f'<li{" class=\"other\"" if nm == OTHER[0] else ""}><span class="sw" style="background:{color}"></span><span class="leg-n">{esc(nm)}{inc}</span><span class="leg-v">{v}<small> · {pct}%</small></span></li>')
@@ -404,10 +408,10 @@ _refs = [_byname[n] for n in REFS]
 _dirs = [_byname[n] for n in DIRECTION]
 _rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
 w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span></div>')
-w(f'<div class="refs-g"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개</h4><ol class="refs-list">')
+w(f'<div class="refs-g" id="refs-ref"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개<button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs-ref" data-click="플레이 내역 · 레퍼런스 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><ol class="refs-list">')
 for i, g in enumerate(_refs, 1):
     w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
-w(f'</ol></div><div class="refs-g"><h4 class="refs-gt"><span class="gbadge dir">전투 기획에 영감을 준 게임</span>{esc(DIRECTION_DESC)} · {len(_dirs)}개</h4><ul class="refs-list refs-dir">')
+w(f'</ol></div><div class="refs-g" id="refs-dir"><h4 class="refs-gt"><span class="gbadge dir">전투 기획에 영감을 준 게임</span>{esc(DIRECTION_DESC)} · {len(_dirs)}개<button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs-dir" data-click="플레이 내역 · 기획 영감 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><ul class="refs-list refs-dir">')
 for g in _dirs:
     _p = f'<p class="refs-p">{esc(DIRECTION[g["name"]])}</p>' if DIRECTION[g['name']] else ''
     w(f'<li><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span>{_p}</div></li>')
@@ -671,7 +675,7 @@ a:hover,a:active{color:#1a3866}
 .pteam{text-transform:uppercase;color:#41454d}
 .ptitle{margin:0;font-size:clamp(30px,4.6vh,48px);font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26}
 .pdet{max-width:900px;margin-left:64px;display:flex;flex-direction:column}
-.pdet .drow{font-size:clamp(14px,1.9vh,17px);line-height:1.55;padding:clamp(8px,1.5vh,16px) 0;grid-template-columns:88px minmax(0,1fr)}
+.pdet .drow{font-size:clamp(13px,1.65vh,15px);line-height:1.55;padding:clamp(7px,1.3vh,14px) 0;grid-template-columns:88px minmax(0,1fr)}
 .pdet .drow-k{font-size:13px;padding-top:2px}
 .drow-v{display:flex;flex-direction:column;gap:6px;color:#181d26;text-wrap:pretty}
 @media (max-width:720px){.pdet{margin-left:0}.phead{gap:16px}.pdet .drow{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 0;font-size:14px}.proj{gap:12px}.pvbtn{margin-top:10px;height:40px}}
@@ -729,6 +733,7 @@ a:hover,a:active{color:#1a3866}
 .leg-n{display:flex;flex-direction:column;gap:2px;font-weight:500}
 .leg-incv{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;font-weight:400;color:#41454d;line-height:1.4}
 .leg-incv span{white-space:nowrap;padding:2px 8px;border-radius:4px;background:#fbf3dc}
+.leg-incv .gdot{width:7px;height:7px;margin-right:5px;vertical-align:1px}
 .leg-inc{font-size:12px;font-weight:400;color:#5b616b;line-height:1.5}
 .nw{white-space:nowrap}
 .leg-v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -760,7 +765,7 @@ a:hover,a:active{color:#1a3866}
 .gbadge.ref{border:1px solid #3fbf92;color:#0b7a58}
 .gbadge.dir{border:1px solid #c8553d;color:#a8432e}
 .refs{grid-column:1/-1;gap:10px}
-.refs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.refs-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .refs-h .pie-t{margin:0}
 .refs-sub{font-size:13px;color:#5b616b}
 .refs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;column-gap:32px}
@@ -775,6 +780,21 @@ a:hover,a:active{color:#1a3866}
 .refs-dir li{grid-template-columns:minmax(0,1fr)}
 @media (min-width:721px){.refs-list{grid-template-columns:1fr}.refs-b{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);grid-template-areas:'n p' 'm p';column-gap:28px;row-gap:5px;align-items:start}.refs-n{grid-area:n}.refs-b .gmeta{grid-area:m}.refs-p{grid-area:p;padding-top:2px}.refs-list:not(.refs-dir) .refs-b{grid-template-columns:minmax(132px,192px) minmax(0,1fr)}}
 #play .refs{padding:12px 20px}
+.refs-tg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:6px;border:1px solid #c9cdd3;background:#ffffff;font:inherit;font-size:12.5px;font-weight:600;color:#181d26;cursor:pointer}
+.refs-tg:hover{border-color:#181d26}
+.refs-tg svg{width:12px;height:12px;transition:transform .2s}
+.refs-g.open .refs-tg svg{transform:rotate(180deg)}
+.refs-tg-c,.refs-g.open .refs-tg-o{display:none}
+.refs-g.open .refs-tg-c{display:inline}
+/* 접힌 상태: 게임 이름 3개만 보이고, 4~6번째 게임 이름은 아래에 흐리게 살짝 보여 더 있다는 걸 알림 (게임이 3개 이하면 미리보기 없음) */
+#play .refs-g:not(.open) .refs-p{display:none}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+7){display:none}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+4){max-height:26px;padding-bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(rgba(0,0,0,.4) 30%,transparent 95%);mask-image:linear-gradient(rgba(0,0,0,.4) 30%,transparent 95%)}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+4) .gmeta{display:none}
+#play .refs-g:not(.open) .refs-list{cursor:pointer}
+#play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#play .refs-g:not(.open) .refs-b{display:flex;flex-direction:column;gap:3px}
+@media (min-width:721px){#play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #play .refs-list li{padding:8px 0}
 #play .refs-n{font-size:15px}
 .gempty{margin:0;padding:24px 0;font-size:14px;color:#5b616b}
@@ -825,6 +845,13 @@ a:hover,a:active{color:#1a3866}
 '''
 
 JS = r'''
+(function(){
+  [].forEach.call(document.querySelectorAll('.refs-tg'), function(b){
+    var c = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', function(){ var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    c.querySelector('.refs-list').addEventListener('click', function(){ if (!c.classList.contains('open')) b.click(); });   // 흐린 미리보기를 눌러도 펼침
+  });
+})();
 (function(){
   var list = document.getElementById('glist'); if (!list) return;
   var items = [].slice.call(list.children), more = document.getElementById('gmore');

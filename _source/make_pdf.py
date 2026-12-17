@@ -38,7 +38,8 @@ html,body{scroll-snap-type:none!important}
 #play .gitem{break-inside:avoid;page-break-inside:avoid;padding:6px 0!important}
 .hero .pill{white-space:nowrap;padding:0 14px!important;height:40px!important;font-size:13px!important;gap:6px!important}
 .hero [data-delay="0.3"]{gap:8px!important;flex-wrap:wrap!important}
-#play .refs .gmeta{display:none!important}
+#play .refs .gmeta,.refs-tg{display:none!important}
+#play .refs-g .refs-p,#play .refs-g .refs-list li:nth-child(n+4){display:none!important}
 #play .refs-list li{padding:6px 0!important}
 #play .refs-b{grid-template-areas:'n p'!important;align-items:baseline!important}
 #play .refs-p{padding-top:0!important}
