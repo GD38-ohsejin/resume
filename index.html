@@ -242,10 +242,11 @@ a:hover,a:active{color:#1a3866}
 .refs-g.open .refs-tg svg{transform:rotate(180deg)}
 .refs-tg-c,.refs-g.open .refs-tg-o{display:none}
 .refs-g.open .refs-tg-c{display:inline}
-/* 접힌 상태: 이유는 두 줄만 희미하게, 4~6번째 게임은 이름만 흐리게 살짝 보여 더 있다는 걸 알림 */
-#play .refs-g:not(.open) .refs-p{max-height:3em;overflow:hidden;color:#5b616b;-webkit-mask-image:linear-gradient(#000 0%,transparent 100%);mask-image:linear-gradient(#000 0%,transparent 100%)}
+/* 접힌 상태: 게임 이름 3개만 보이고, 4~6번째 게임 이름은 아래에 흐리게 살짝 보여 더 있다는 걸 알림 (게임이 3개 이하면 미리보기 없음) */
+#play .refs-g:not(.open) .refs-p{display:none}
 #play .refs-g:not(.open) .refs-list li:nth-child(n+7){display:none}
-#play .refs-g:not(.open) .refs-list li:nth-child(n+4){max-height:30px;overflow:hidden;-webkit-mask-image:linear-gradient(rgba(0,0,0,.5) 0%,transparent 100%);mask-image:linear-gradient(rgba(0,0,0,.5) 0%,transparent 100%)}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+4){max-height:26px;padding-bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(rgba(0,0,0,.4) 30%,transparent 95%);mask-image:linear-gradient(rgba(0,0,0,.4) 30%,transparent 95%)}
+#play .refs-g:not(.open) .refs-list li:nth-child(n+4) .gmeta{display:none}
 #play .refs-g:not(.open) .refs-list{cursor:pointer}
 #play .refs-g:not(.open) .refs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 #play .refs-g:not(.open) .refs-b{display:flex;flex-direction:column;gap:3px}
