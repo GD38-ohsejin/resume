@@ -275,7 +275,9 @@ STEAM_SKIP = [431960, 363890, 837510, 993090, 1812620, 2674810, 3065170, 3081410
 # 짝이 없는 스팀 게임은 '보류' 칸에 임시로 모입니다. 분류하려면 이 목록에 옮겨 적으세요.
 # 따로 보여 줄(어필할) 장르와 색. 나머지 장르는 모두 '그 외 장르'로 묶입니다.
 FOCUS = [('액션', '#c8553d')]   # 로그라이트는 게임 수가 적어 '그 외 장르'로 합침
-OTHER = ('그 외 장르', '#e0a526')
+OTHER = ('그 외 장르', '#6b7079')   # 짙은 회색
+# '그 외 장르' 안에서 비중이 큰 장르는 따로 색을 줍니다 (막대·범례·게임 점에 표시)
+OTHER_SUB = {'슈팅': '#3f72af', '서바이벌': '#8a63b0', '대전 격투': '#d4912a'}
 OTHER_GENRES = ['서바이벌', '턴제', 'SRPG', '소울라이크', '스토리 내러티브']  # '그 외 장르'에 꼭 보여 줄 장르(게임이 없어도 표시)
 FOCUS_GENRES = [f for f, _ in FOCUS]
 # 강조 장르 안에 묶어서 보여 줄 세부 장르 (같은 색으로 표시되고, 강조 장르 수에 함께 셉니다)
@@ -298,8 +300,10 @@ _other_n = sum(g['genre'] not in FOCUS_ORDER for g in games)
 _other_desc = ' · '.join(f'{x} {_cnt(x)}' if _cnt(x) else x for x in _other_list)
 _other_html = ' · '.join('<span class="nw">' + esc(f'{x} {_cnt(x)}' if _cnt(x) else x) + '</span>' for x in _other_list)
 pie = [(f, c, _fcnt(f)) for f, c in FOCUS] + [(OTHER[0], OTHER[1], _other_n)]
-gcol = lambda genre: dict(FOCUS).get(_top(genre), OTHER[1])
-TINT = {'#c8553d': '#f6e3dd', '#3f72af': '#e1e9f4', '#e0a526': '#fbf3dc'}
+gcol = lambda genre: dict(FOCUS).get(_top(genre)) or OTHER_SUB.get(genre, OTHER[1])
+TINT = {'#c8553d': '#f6e3dd', '#3f72af': '#e1e9f4', '#e0a526': '#fbf3dc', '#8a63b0': '#ece5f4', '#d4912a': '#f8ecd6', '#6b7079': '#eceef1'}
+# 막대는 '그 외 장르'를 색이 있는 장르와 나머지(회색)로 나눠 그립니다
+_bar = [(f, c, _fcnt(f)) for f, c in FOCUS] + [(x, c, _cnt(x)) for x, c in OTHER_SUB.items()] + [(OTHER[0] + ' · 기타', OTHER[1], _other_n - sum(_cnt(x) for x in OTHER_SUB))]
 # 장르별 수치는 '플레이한 게임' 카드의 막대·범례에 이미 있으므로, 게이지는 엔딩·플레이 시간 두 개만 그 카드 안에 둡니다.
 gauges = [
   dict(label='엔딩 본 게임', value=sum(g['ending'] for g in games), total=sum(not g.get('noend') for g in games), base='엔딩이 있는 게임', color='#1f6b4e'),   # 온라인 게임(noend)은 빼고 셉니다
@@ -380,10 +384,10 @@ w(f'''<section id="play" class="sec" data-track="플레이 내역">
     <div class="gstats">''')
 _aria = f'플레이한 게임 {_n}개: ' + ', '.join(f'{nm} {v}개' for nm, _, v in pie)
 w(f'<figure data-rv class="pie-card"><figcaption class="pie-t">플레이한 게임</figcaption>'
-  f'<div class="pie-num"><span class="gnum">{_n}</span><span class="gunit">개</span></div><div class="pie-body"><div role="img" aria-label="{esc(_aria)}">{stack_bar(pie, _n)}</div><ul class="pie-leg">')
+  f'<div class="pie-num"><span class="gnum">{_n}</span><span class="gunit">개</span></div><div class="pie-body"><div role="img" aria-label="{esc(_aria)}">{stack_bar(_bar, _n)}</div><ul class="pie-leg">')
 for nm, color, v in pie:
     pct = int(v / _n * 100 + 0.5) if _n else 0
-    inc = ('<span class="leg-incv">' + ''.join('<span>' + esc(f'{x} {_cnt(x)}' if _cnt(x) else x) + '</span>' for x in _other_list) + '</span>') if nm == OTHER[0] else ''
+    inc = ('<span class="leg-incv">' + ''.join(f'<span style="background:{TINT[OTHER_SUB.get(x, OTHER[1])]}">' + (f'<i class="gdot" aria-hidden="true" style="--gc:{OTHER_SUB[x]}"></i>' if x in OTHER_SUB else '') + esc(f'{x} {_cnt(x)}' if _cnt(x) else x) + '</span>' for x in _other_list) + '</span>') if nm == OTHER[0] else ''
     if nm in FOCUS_SUB:   # 강조 장르의 세부 장르
         inc = '<span class="leg-incv">' + ''.join(f'<span style="background:{TINT[color]}">' + esc(f'{x} {_cnt(x)}') + '</span>' for x in FOCUS_SUB[nm] if _cnt(x)) + '</span>'
     w(f'<li{" class=\"other\"" if nm == OTHER[0] else ""}><span class="sw" style="background:{color}"></span><span class="leg-n">{esc(nm)}{inc}</span><span class="leg-v">{v}<small> · {pct}%</small></span></li>')
@@ -403,7 +407,7 @@ _byname = {g['name']: g for g in games}
 _refs = [_byname[n] for n in REFS]
 _dirs = [_byname[n] for n in DIRECTION]
 _rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
-w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span></div>')
+w(f'<section data-rv class="pie-card refs" id="refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span><button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs" data-click="플레이 내역 · 레퍼런스 내용 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>')
 w(f'<div class="refs-g"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개</h4><ol class="refs-list">')
 for i, g in enumerate(_refs, 1):
     w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
@@ -671,7 +675,7 @@ a:hover,a:active{color:#1a3866}
 .pteam{text-transform:uppercase;color:#41454d}
 .ptitle{margin:0;font-size:clamp(30px,4.6vh,48px);font-weight:500;line-height:1.15;letter-spacing:-0.03em;color:#181d26}
 .pdet{max-width:900px;margin-left:64px;display:flex;flex-direction:column}
-.pdet .drow{font-size:clamp(14px,1.9vh,17px);line-height:1.55;padding:clamp(8px,1.5vh,16px) 0;grid-template-columns:88px minmax(0,1fr)}
+.pdet .drow{font-size:clamp(13px,1.65vh,15px);line-height:1.55;padding:clamp(7px,1.3vh,14px) 0;grid-template-columns:88px minmax(0,1fr)}
 .pdet .drow-k{font-size:13px;padding-top:2px}
 .drow-v{display:flex;flex-direction:column;gap:6px;color:#181d26;text-wrap:pretty}
 @media (max-width:720px){.pdet{margin-left:0}.phead{gap:16px}.pdet .drow{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 0;font-size:14px}.proj{gap:12px}.pvbtn{margin-top:10px;height:40px}}
@@ -729,6 +733,7 @@ a:hover,a:active{color:#1a3866}
 .leg-n{display:flex;flex-direction:column;gap:2px;font-weight:500}
 .leg-incv{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;font-weight:400;color:#41454d;line-height:1.4}
 .leg-incv span{white-space:nowrap;padding:2px 8px;border-radius:4px;background:#fbf3dc}
+.leg-incv .gdot{width:7px;height:7px;margin-right:5px;vertical-align:1px}
 .leg-inc{font-size:12px;font-weight:400;color:#5b616b;line-height:1.5}
 .nw{white-space:nowrap}
 .leg-v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -760,7 +765,7 @@ a:hover,a:active{color:#1a3866}
 .gbadge.ref{border:1px solid #3fbf92;color:#0b7a58}
 .gbadge.dir{border:1px solid #c8553d;color:#a8432e}
 .refs{grid-column:1/-1;gap:10px}
-.refs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.refs-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .refs-h .pie-t{margin:0}
 .refs-sub{font-size:13px;color:#5b616b}
 .refs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;column-gap:32px}
@@ -775,6 +780,16 @@ a:hover,a:active{color:#1a3866}
 .refs-dir li{grid-template-columns:minmax(0,1fr)}
 @media (min-width:721px){.refs-list{grid-template-columns:1fr}.refs-b{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);grid-template-areas:'n p' 'm p';column-gap:28px;row-gap:5px;align-items:start}.refs-n{grid-area:n}.refs-b .gmeta{grid-area:m}.refs-p{grid-area:p;padding-top:2px}.refs-list:not(.refs-dir) .refs-b{grid-template-columns:minmax(132px,192px) minmax(0,1fr)}}
 #play .refs{padding:12px 20px}
+.refs-tg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;border:1px solid #c9cdd3;background:#ffffff;font:inherit;font-size:12.5px;font-weight:600;color:#181d26;cursor:pointer}
+.refs-tg:hover{border-color:#181d26}
+.refs-tg svg{width:12px;height:12px;transition:transform .2s}
+.refs.open .refs-tg svg{transform:rotate(180deg)}
+.refs-tg-c,.refs.open .refs-tg-o{display:none}
+.refs.open .refs-tg-c{display:inline}
+#play .refs:not(.open) .refs-p{display:none}
+#play .refs:not(.open) .refs-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#play .refs:not(.open) .refs-b{display:flex;flex-direction:column;gap:3px}
+@media (min-width:721px){#play .refs:not(.open) .refs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #play .refs-list li{padding:8px 0}
 #play .refs-n{font-size:15px}
 .gempty{margin:0;padding:24px 0;font-size:14px;color:#5b616b}
@@ -825,6 +840,11 @@ a:hover,a:active{color:#1a3866}
 '''
 
 JS = r'''
+(function(){
+  var c = document.getElementById('refs'); if (!c) return;
+  var b = c.querySelector('.refs-tg');
+  b.addEventListener('click', function(){ var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+})();
 (function(){
   var list = document.getElementById('glist'); if (!list) return;
   var items = [].slice.call(list.children), more = document.getElementById('gmore');
