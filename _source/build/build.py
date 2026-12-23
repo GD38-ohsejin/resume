@@ -66,6 +66,7 @@ skill_groups = [('게임 엔진', ['ue', 'unity']),
 projects = [
   dict(no='01', team='TEAM 5', game='Aftermath', period='2026.09.22 – 2026.12.03', days='73일', detail='프로젝트 게임의 전체 스토리, 설정 구성',
        bg='aftermath-bg.mp4', demo='aftermath-demo-web.mp4',
+       shots=[('aftermath-shot-title.jpg', '타이틀 화면'), ('aftermath-shot-roles.jpg', '국왕 · 귀족 · 기사 역할 선택'), ('aftermath-shot-battle.jpg', '밤 웨이브 방어')],
        intro=['3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3',
               '멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임'],
        work=['세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성',
@@ -73,6 +74,7 @@ projects = [
        intent=["시나리오 — '지킨다'는 방어 플레이가 곧 이야기의 주제가 되도록, 현실 앞에서 악을 택한 엘프 왕국과 끝까지 선함을 지키는 인간 국가의 대립을 세움. 12웨이브에 걸쳐 진실을 나눠 공개해, 다음 웨이브를 버틸 이유를 이야기 안에서도 만듦",
                '사운드 — 수백 유닛이 동시에 싸우는 화면에서도 중요한 소리가 묻히지 않도록, 자주 듣는 소리는 짧고 가볍게 두고 우두머리 등장 · 본성 피격 · 웨이브 시작만 길고 넓게 해 대비로 무게를 만듦']),
   dict(no='02', team='언리얼 개인 프로젝트', game='CYBER KNIGHT', period='2026.07 – 현재', days='36일 · 갱신 중', detail='CYBER KNIGHT 컨셉에 맞는 전투 시스템 구현', bg='cyberknight-bg.mp4', demo='cyberknight-demo.mp4',
+       shots=[('cyberknight-shot-ground.jpg', '지상 공격'), ('cyberknight-shot-air.jpg', '공중 공격'), ('cyberknight-shot-dive.jpg', '공중 강하 공격')],
        intent=['전투 — 입력이 부담스러운 플레이어도 기술 연계에 입문하도록, 커맨드 입력을 요구하는 부분과 짧은 시간 안에 커맨드를 입력해야 하는 부분을 원버튼으로 완화하고, 스킬에 긴 후딜을 두어 다음 기술로 캔슬하며 이어 갈 이유를 구조로 만듦',
                '전리품·진행 — 전리품이 전투 행동을 바꾸도록 수치형 대신 스킬 아이템을 주고, 추가 교전과 우회 중 어디까지 싸울지가 빌드와 보스 강화를 함께 바꾸게 함']),
   dict(no='03', team='흑막님 팀', game='흑막님 돌맞을 시간입니다', period='2026.05 – 2026.06', days='14일', detail='뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성',
@@ -474,6 +476,10 @@ def drows(p):
 def pvbtn(p):
     if not p.get('demo'): return ''
     return f'<button type="button" class="pvbtn" data-video="{p["demo"]}" data-title="{esc(p["game"])}" data-click="프로젝트 영상 · {esc(p["game"])}"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button>'
+def pshots(p):
+    # 프로젝트 영상에서 캡처한 장면 (shots=[(파일, 설명)]). 누르면 원본 크기로 새 탭에서 열립니다.
+    if not p.get('shots'): return ''
+    return '<ul class="pshots">' + ''.join(f'<li><a href="{f}" target="_blank" rel="noopener" data-click="프로젝트 스크린샷 · {esc(p["game"])} · {esc(t)}"><img src="{f}" width="960" height="480" alt="{esc(p["game"])} {esc(t)}"><span>{esc(t)}</span></a></li>' for f, t in p['shots']) + '</ul>'
 for p in projects:
     bg = (f'''<div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="{p['bg']}" type="video/mp4"></video><div class="proj-fade"></div></div>
       ''' if p.get('bg') else '')
@@ -485,7 +491,7 @@ for p in projects:
           <h3 class="ptitle">{esc(p['game'])}</h3>
         </div>
       </div>
-      <div class="pdet">{drows(p)}{pvbtn(p)}</div></div>
+      <div class="pdet{" with-shots" if p.get("shots") else ""}">{pshots(p)}{drows(p)}{pvbtn(p)}</div></div>
     </article>''')
 w('''</div>
 </section>''')
@@ -832,6 +838,22 @@ a:hover,a:active{color:#1a3866}
 #vdlg-v{display:block;width:100%;max-height:calc(100vh - 140px);background:#000000;border-radius:6px}
 .pvbtn{align-self:flex-start;margin-top:clamp(12px,2.2vh,24px);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:8px;border:1px solid #c9cdd3;background:#ffffff;color:#181d26;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
 .pvbtn:hover{border-color:#1f6b4e;color:#1f6b4e}
+.pshots{list-style:none;margin:0 0 clamp(6px,1.2vh,14px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pshots a{display:block;color:#5b616b;text-decoration:none}
+.pshots img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:8px}
+.pshots span{display:block;margin-top:5px;font-size:12.5px;line-height:1.4}
+.proj.has-bg.is-on .pshots a{color:rgba(255,255,255,.72)}
+@media screen and (min-width:1200px){
+.proj.has-bg .pcard:has(.with-shots){max-width:none;align-self:stretch}
+.pdet.with-shots{--sw:min(calc(170px + 6.5vh),230px);max-width:none;padding-right:calc(var(--sw) + 36px)}
+.pdet.with-shots .drow{font-size:clamp(12px,1.45vh,13.5px);padding:clamp(5px,1vh,10px) 0;grid-template-columns:76px minmax(0,1fr)}
+.pdet.with-shots .drow-k{font-size:12px}
+.with-shots .pvbtn{height:38px;padding:0 16px;font-size:13px}
+.with-shots .pshots li,.with-shots .pshots a{display:flex;flex-direction:column;min-height:0;flex:1}
+.with-shots .pshots img{flex:1;min-height:0;height:0;aspect-ratio:auto}
+.with-shots .pshots{position:absolute;top:clamp(18px,3vh,32px);bottom:clamp(18px,3vh,32px);right:32px;grid-template-rows:repeat(3,minmax(0,1fr));width:var(--sw);margin:0;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.2vh,12px)}
+}
+@media (max-width:720px){.pshots{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pshots li:first-child{grid-column:1/-1}.pshots img{border-radius:6px}.pshots span{font-size:11px}}
 .pvico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
 .proj.has-bg.is-on .pvbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#ffffff}
 .proj.has-bg.is-on .pvbtn:hover{background:#ffffff;border-color:#ffffff;color:#181d26}
