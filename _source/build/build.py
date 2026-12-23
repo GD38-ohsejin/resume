@@ -328,7 +328,7 @@ P = []
 w = P.append
 n = esc(profile['name'])
 
-# 배경 장식과 시작 화면: 화면에서만 보이고 PDF에는 나오지 않습니다 (theme_dark.css)
+# 배경 장식과 시작 화면: 화면에서만 보이고 PDF에는 나오지 않습니다 (theme.css)
 w('<div class="bgfx fx-only" aria-hidden="true"><i></i><i></i><i></i></div><div class="ring fx-only" aria-hidden="true"><div class="ring-a"><div class="ring-b"></div></div></div>')
 w(f'''<nav class="nav">
   <div class="wrap nav-in">
@@ -955,7 +955,7 @@ JS = r'''
 
   var els = [].slice.call(document.querySelectorAll('[data-rv]'));
   var E = 'cubic-bezier(.2,.7,.2,1)';
-  els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = el.matches('.big-intro,.ab-long') ? 'none' : 'translateY(32px)'; });   // 이 둘은 안쪽 요소가 따로 움직임 (theme_dark.css)
+  els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = el.matches('.big-intro,.ab-long') ? 'none' : 'translateY(32px)'; });   // 이 둘은 안쪽 요소가 따로 움직임 (theme.css)
   function set(el, on, d){ el.dataset.on = on ? '1' : ''; el.style.transition = 'opacity .65s ' + E + ' ' + d + 's, transform .65s ' + E + ' ' + d + 's'; el.style.opacity = on ? '1' : '0'; if (on) el.style.transform = 'none'; }
   function inv(el){ var r = el.getBoundingClientRect(); return r.top < innerHeight - 8 && r.bottom > 8; }
   var raf = 0;
@@ -1040,8 +1040,8 @@ JS = r'''
 '''
 
 _here = os.path.dirname(os.path.abspath(__file__))
-CSS += open(os.path.join(_here, 'theme_dark.css'), encoding='utf-8').read()   # 화면 전용 어두운 테마
-JS += open(os.path.join(_here, 'theme_dark.js'), encoding='utf-8').read()
+CSS += open(os.path.join(_here, 'theme.css'), encoding='utf-8').read()   # 화면 전용 테마
+JS += open(os.path.join(_here, 'theme.js'), encoding='utf-8').read()
 doc = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>

@@ -4,14 +4,14 @@ PC 화면에서는 위아래가 잘려 보일 수 있어, 핵심은 세로 가�
 import sys, math, pathlib
 from playwright.sync_api import sync_playwright
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-ME, HIT, FOE, OFF, TX = '#7fd6b0', '#ffd166', '#ef6f6c', '#6d7a74', '#f3f6f4'
+ME, HIT, FOE, OFF, TX = '#f5f5f6', '#ff6242', '#f5f5f6', '#5c5f66', '#f5f5f6'   # 화면 테마(theme.css)와 같은 색
 
 def text(x, y, s, size=34, fill=TX, w=700):
     return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{size}" font-weight="{w}" fill="{fill}">{s}</text>'
 def me(x, y, deg=0, r=24):   # 위에서 본 캐릭터, 삼각형이 바라보는 방향
     return f'<g transform="translate({x} {y}) rotate({deg})"><circle r="{r}" fill="{ME}"/><path d="M{r+5} -11 L{r+20} 0 L{r+5} 11Z" fill="{ME}"/></g>'
 def foe(x, y, on=True, r=20):
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{FOE if on else OFF}"/>'
+    return f'<circle cx="{x}" cy="{y}" r="{r-2}" fill="#141417" stroke="{FOE if on else OFF}" stroke-width="5"/>'
 def wedge(x, y, r, a=50):
     dx, dy = r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
     return f'<path d="M{x} {y} L{x+dx:.0f} {y-dy:.0f} A{r} {r} 0 0 1 {x+dx:.0f} {y+dy:.0f}Z" fill="{HIT}" fill-opacity=".34" stroke="{HIT}" stroke-width="4"/>'
@@ -34,13 +34,13 @@ shapes = (split(320, 640)
 def dash(x0, n):
     s, x = '', x0 + 68
     for i in range(3):
-        s += f'<path d="M{x+58+i*52} 212 l28 30 l-28 30" fill="none" stroke="{HIT if i < n else OFF}" stroke-opacity="{1 if i < n else .55}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
+        s += f'<path d="M{x+58+i*52} 212 l28 30 l-28 30" fill="none" stroke="{HIT if i < n else OFF}" stroke-opacity="{1 if i < n else .7}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
     return s + me(x, 242)
 speed = split(320, 640) + ''.join(
-    text(160 + 320*i, 148, t, 32) + dash(320*i, i + 1) + text(160 + 320*i, 356, f'대시 {i+1}회', 42, HIT)
+    text(160 + 320*i, 148, t, 32) + dash(320*i, i + 1) + text(160 + 320*i, 356, f'대시 {i+1}회', 42)
     for i, t in enumerate(['이동속도 기본', '8.0 이상', '10.0 이상']))
 
-GRID = '<defs><pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/></pattern></defs><rect width="960" height="480" fill="#1c2722"/><rect width="960" height="480" fill="url(#g)"/>'
+GRID = '<defs><pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="2"/></pattern></defs><rect width="960" height="480" fill="#141417"/><rect width="960" height="480" fill="url(#g)"/>'
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 960, 'height': 480}, device_scale_factor=1.5)
     for name, body in (('target', target), ('shapes', shapes), ('dash', speed)):
