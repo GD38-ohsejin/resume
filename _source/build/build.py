@@ -1,4 +1,4 @@
-import base64, io, html, json, re, sys, urllib.parse
+import base64, io, html, json, os, re, sys, urllib.parse
 from PIL import Image
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -78,6 +78,7 @@ projects = [
        intent=['전투 — 입력이 부담스러운 플레이어도 기술 연계에 입문하도록, 커맨드 입력을 요구하는 부분과 짧은 시간 안에 커맨드를 입력해야 하는 부분을 원버튼으로 완화하고, 스킬에 긴 후딜을 두어 다음 기술로 캔슬하며 이어 갈 이유를 구조로 만듦',
                '전리품·진행 — 전리품이 전투 행동을 바꾸도록 수치형 대신 스킬 아이템을 주고, 추가 교전과 우회 중 어디까지 싸울지가 빌드와 보스 강화를 함께 바꾸게 함']),
   dict(no='03', team='흑막님 팀', game='흑막님 돌맞을 시간입니다', period='2026.05 – 2026.06', days='14일', detail='뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성',
+       shots=[('heukmak-fig-target.png', '기획 그림 · 타겟팅 방식'), ('heukmak-fig-shapes.png', '기획 그림 · 무기별 공격 모양'), ('heukmak-fig-dash.png', '기획 그림 · 이동속도별 대시')], figs=True,   # _source/make_heukmak_figs.py 로 그린 설명 그림
        intent=['전투 — 공격은 자동으로 나가게 하고 조작은 이동·대시·궁극기로 줄임. 근거리는 바라보는 방향, 원거리는 가까운 적을 노리게 해, 어디에 서서 어디를 볼지가 플레이어의 판단이 되도록 함',
                '성장 — 무기마다 근거리 · 일직선 · 양방향 · 범위형으로 공격 모양을 달리하고, 이동속도를 올리면 대시가 최대 3회까지 늘게 해, 성장이 화면과 조작에서 바로 느껴지도록 함']),
   dict(no='04', team='화이트로그 팀', game='화이트 로그', period='2026.04 – 2026.04', days='10일', detail='시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성',
@@ -327,10 +328,12 @@ P = []
 w = P.append
 n = esc(profile['name'])
 
+# 배경 장식과 시작 화면: 화면에서만 보이고 PDF에는 나오지 않습니다 (theme_dark.css)
+w('<div class="bgfx fx-only" aria-hidden="true"><i></i><i></i><i></i></div><div class="ring fx-only" aria-hidden="true"><div class="ring-a"><div class="ring-b"></div></div></div>')
 w(f'''<nav class="nav">
   <div class="wrap nav-in">
     <div class="nav-l">
-      <a href="#top" class="brand">{n}</a>
+      <a href="#cover" class="brand">{n}</a>
       <div class="nav-links">''')
 for label, href in nav:
     w(f'<a href="{href}" class="nl" data-t="{esc(label)}">{esc(label)}</a>')
@@ -342,6 +345,11 @@ w(f'''</div>
     </div>
   </div>
 </nav>
+<section id="cover" class="cover fx-only" data-track="시작 화면">
+  <p class="cover-n">{n}</p>
+  <p class="cover-r">{esc(profile['role'])}</p>
+  <a href="#top" class="cue">Scroll</a>
+</section>
 <header id="top" class="hero">
   <div class="hero-l">
     <div data-rv style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">{esc(profile['role'])} 지원</div>
@@ -489,7 +497,7 @@ for p in projects:
           <h3 class="ptitle">{esc(p['game'])}</h3>
         </div>
       </div>
-      <div class="pdet{" with-shots" if p.get("shots") else ""}">{pshots(p)}{drows(p)}{pvbtn(p)}</div></div>
+      <div class="pdet{" with-shots" if p.get("shots") else ""}{" with-figs" if p.get("figs") else ""}">{pshots(p)}{drows(p)}{pvbtn(p)}</div></div>
     </article>''')
 w('''</div>
 </section>''')
@@ -498,16 +506,21 @@ w('''<section id="about-sec" style="border-top:1px solid #dddddd">
     <div data-rv class="big-intro"><h2 class="big">자기소개</h2>
       <ol class="pidx pidx-cover">''' + ''.join(f'''<li><a href="#ab{L['no']}" class="pidx-a pidx-ab" data-click="자기소개 전체 목록 · {esc(L['title'])}"><span class="pidx-no">{L['no']}</span><span class="pidx-g">{esc(L['title'])}</span><span class="pidx-h">{esc(L['headline'])}</span><span class="pidx-go" aria-hidden="true">→</span>''' + (('<ol class="aflow aflow-cover" aria-label="' + esc(L['title']) + ' 3줄 요약">' + ''.join(f'<li><div class="af-head"><span class="af-no">{i+1:02d}</span>{esc(k)}</div><p class="af-text">{esc(v)}</p></li>' for i, (k, v) in enumerate(L['flow'])) + '</ol>') if L.get('flow') else '') + '</a></li>' for L in letter) + '''</ol>
     </div>''')
+def guide(L):
+    # 제목 아래 3줄 요약 (화면 전용. PDF에는 자기소개 표지에 같은 내용이 있음)
+    if not L.get('flow'): return ''
+    ico = '<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><defs><linearGradient id="gi%s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6c63ff"/><stop offset=".55" stop-color="#2db6e6"/><stop offset="1" stop-color="#b9e33a"/></linearGradient></defs><g stroke="url(#gi%s)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8l25 25M8 8h7M8 8v7M46 8L21 33M48 8h-7M48 8v7M29 39l10-10M17 29l10 10M37 35l9 9M19 35l-9 9"/><circle cx="47" cy="47" r="3"/><circle cx="9" cy="47" r="3"/></g></svg>' % (L['no'], L['no'])
+    return '<ul class="guide fx-only">' + ''.join(f'<li><b>{esc(k)}</b>{esc(v)}</li>' for k, v in L['flow']).replace('<li>', '<li>' + ico, 1) + '</ul>'
 for L in letter:
     w(f'''<article data-rv id="ab{L['no']}" class="proj{' ab-long' if L.get('secs') else ''}">
-      <div class="phead">
+      {f'<div class="side fx-only"><span>자기소개</span><b>{esc(L["title"])}</b></div>' if L.get('secs') else ''}<div class="phead">
         <div class="eyebrow pno">{L['no']}</div>
         <div class="pht">
           <div class="eyebrow pteam">{esc(L['title'])}</div>
           <h3 class="ptitle atitle">{esc(L['headline'])}</h3>
         </div>
       </div>
-      <div class="pdet adet">''' + (('<div class="asecs">' + ''.join(f'<section class="asec"><h4><span>{i+1:02d}</span>{esc(t)}</h4>' + ''.join(f'<p>{esc(L["paras"][k])}</p>' for k in ks) + '</section>' for i, (t, ks) in enumerate(L['secs'])) + '</div>') if L.get('secs') else ('<div class="abody">' + ''.join(f'<p>{esc(t)}</p>' for t in L['paras']) + '</div>')) + '''</div>
+      {guide(L)}<div class="pdet adet">''' + (('<div class="asecs" tabindex="0" role="region" aria-label="' + esc(L['title']) + ' 본문">' + ''.join(f'<section class="asec"><h4><span>{i+1:02d}</span>{esc(t)}</h4>' + ''.join(f'<p>{esc(L["paras"][k])}</p>' for k in ks) + '</section>' for i, (t, ks) in enumerate(L['secs'])) + '</div>') if L.get('secs') else ('<div class="abody">' + ''.join(f'<p>{esc(t)}</p>' for t in L['paras']) + '</div>')) + '''</div>
     </article>''')
 w(f'''</div>
 </section>
@@ -843,6 +856,7 @@ a:hover,a:active{color:#1a3866}
 .proj.has-bg.is-on .pshots a{color:rgba(255,255,255,.72)}
 @media screen and (min-width:1200px){
 .proj.has-bg .pcard:has(.with-shots){max-width:none;align-self:stretch}
+.proj:not(.has-bg) .pcard:has(.with-shots){position:relative}
 .pdet.with-shots{--sw:min(calc(170px + 6.5vh),230px);max-width:none;padding-right:calc(var(--sw) + 36px)}
 .pdet.with-shots .drow{font-size:clamp(12px,1.45vh,13.5px);padding:clamp(5px,1vh,10px) 0;grid-template-columns:76px minmax(0,1fr)}
 .pdet.with-shots .drow-k{font-size:12px}
@@ -850,6 +864,9 @@ a:hover,a:active{color:#1a3866}
 .with-shots .pshots li,.with-shots .pshots a{display:flex;flex-direction:column;min-height:0;flex:1}
 .with-shots .pshots img{flex:1;min-height:0;height:0;aspect-ratio:auto}
 .with-shots .pshots{position:absolute;top:clamp(18px,3vh,32px);bottom:clamp(18px,3vh,32px);right:32px;grid-template-rows:repeat(3,minmax(0,1fr));width:var(--sw);margin:0;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.2vh,12px)}
+.proj:not(.has-bg) .with-shots .pshots{top:0;bottom:0;right:0}
+.pdet.with-figs{--sw:min(calc(180px + 12vh),300px)}
+.with-figs .pshots span{display:none}
 }
 @media (max-width:720px){.pshots{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pshots li:first-child{grid-column:1/-1}.pshots img{border-radius:6px}.pshots span{font-size:11px}}
 .pvico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -938,7 +955,7 @@ JS = r'''
 
   var els = [].slice.call(document.querySelectorAll('[data-rv]'));
   var E = 'cubic-bezier(.2,.7,.2,1)';
-  els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = 'translateY(32px)'; });
+  els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = el.matches('.big-intro,.ab-long') ? 'none' : 'translateY(32px)'; });   // 이 둘은 안쪽 요소가 따로 움직임 (theme_dark.css)
   function set(el, on, d){ el.dataset.on = on ? '1' : ''; el.style.transition = 'opacity .65s ' + E + ' ' + d + 's, transform .65s ' + E + ' ' + d + 's'; el.style.opacity = on ? '1' : '0'; if (on) el.style.transform = 'none'; }
   function inv(el){ var r = el.getBoundingClientRect(); return r.top < innerHeight - 8 && r.bottom > 8; }
   var raf = 0;
@@ -950,7 +967,13 @@ JS = r'''
   }
   addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
   addEventListener('resize', function(){ if (!raf) raf = requestAnimationFrame(sync); });
-  addEventListener('wheel', function(e){ if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
+  var inner = 0;   // 자기소개 본문 안을 스크롤하는 동안에는 맨 위로 돌아가지 않음
+  [].forEach.call(document.querySelectorAll('.asecs'), function(b){ b.addEventListener('scroll', function(){ inner = Date.now(); }, { passive: true }); });
+  addEventListener('wheel', function(e){
+    var b = e.target.closest && e.target.closest('.asecs');
+    if (b && b.scrollTop + b.clientHeight < b.scrollHeight - 2) return;
+    if (Date.now() - inner < 700) { inner = Date.now(); return; }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
   setTimeout(sync, 60);
   setTimeout(sync, 700);
 })();
@@ -1016,6 +1039,9 @@ JS = r'''
 })();
 '''
 
+_here = os.path.dirname(os.path.abspath(__file__))
+CSS += open(os.path.join(_here, 'theme_dark.css'), encoding='utf-8').read()   # 화면 전용 어두운 테마
+JS += open(os.path.join(_here, 'theme_dark.js'), encoding='utf-8').read()
 doc = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
