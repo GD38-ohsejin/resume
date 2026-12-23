@@ -329,7 +329,7 @@ w = P.append
 n = esc(profile['name'])
 
 # 배경 장식과 시작 화면: 화면에서만 보이고 PDF에는 나오지 않습니다 (theme.css)
-w('<div class="bgfx fx-only" aria-hidden="true"><i></i><i></i><i></i></div><div class="ring fx-only" aria-hidden="true"><div class="ring-a"><div class="ring-b"></div></div></div>')
+w('<div class="bgfx fx-only" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="glyphs fx-only" aria-hidden="true"></canvas>')
 w(f'''<nav class="nav">
   <div class="wrap nav-in">
     <div class="nav-l">
