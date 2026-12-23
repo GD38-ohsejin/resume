@@ -348,12 +348,7 @@ w(f'''</div>
 <section id="cover" class="cover fx-only" data-track="시작 화면">
   <p class="cover-n">{n}</p>
   <p class="cover-r">{esc(profile['role'])}</p>
-  <div class="tmenu" role="navigation" aria-label="시작 메뉴">
-    <a href="#top" class="on" data-click="시작 메뉴 · 시작하기">시작하기</a>
-    <a href="#projects-sec" data-click="시작 메뉴 · 프로젝트">프로젝트</a>
-    <a href="#about-sec" data-click="시작 메뉴 · 자기소개">자기소개</a>
-  </div>
-  <a href="#top" class="cue" tabindex="-1" aria-hidden="true"><span class="cue-k">PRESS ENTER</span><span class="cue-t">TAP TO START</span></a>
+  <a href="#top" class="pstart" data-click="시작 화면 · PRESS START">PRESS START</a>
 </section>
 <header id="top" class="hero">
   <div class="hero-l">
