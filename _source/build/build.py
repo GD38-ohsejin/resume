@@ -1,4 +1,4 @@
-import base64, io, html, json, re, sys, urllib.parse
+import base64, io, html, json, os, re, sys, urllib.parse
 from PIL import Image
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -328,10 +328,12 @@ P = []
 w = P.append
 n = esc(profile['name'])
 
+# 배경 장식과 시작 화면: 화면에서만 보이고 PDF에는 나오지 않습니다 (theme_dark.css)
+w('<div class="bgfx fx-only" aria-hidden="true"><i></i><i></i><i></i></div><div class="ring fx-only" aria-hidden="true"><div class="ring-a"><div class="ring-b"></div></div></div>')
 w(f'''<nav class="nav">
   <div class="wrap nav-in">
     <div class="nav-l">
-      <a href="#top" class="brand">{n}</a>
+      <a href="#cover" class="brand">{n}</a>
       <div class="nav-links">''')
 for label, href in nav:
     w(f'<a href="{href}" class="nl" data-t="{esc(label)}">{esc(label)}</a>')
@@ -343,6 +345,11 @@ w(f'''</div>
     </div>
   </div>
 </nav>
+<section id="cover" class="cover fx-only" data-track="시작 화면">
+  <p class="cover-n">{n}</p>
+  <p class="cover-r">{esc(profile['role'])}</p>
+  <a href="#top" class="cue">Scroll</a>
+</section>
 <header id="top" class="hero">
   <div class="hero-l">
     <div data-rv style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#1f6b4e">{esc(profile['role'])} 지원</div>
@@ -499,16 +506,21 @@ w('''<section id="about-sec" style="border-top:1px solid #dddddd">
     <div data-rv class="big-intro"><h2 class="big">자기소개</h2>
       <ol class="pidx pidx-cover">''' + ''.join(f'''<li><a href="#ab{L['no']}" class="pidx-a pidx-ab" data-click="자기소개 전체 목록 · {esc(L['title'])}"><span class="pidx-no">{L['no']}</span><span class="pidx-g">{esc(L['title'])}</span><span class="pidx-h">{esc(L['headline'])}</span><span class="pidx-go" aria-hidden="true">→</span>''' + (('<ol class="aflow aflow-cover" aria-label="' + esc(L['title']) + ' 3줄 요약">' + ''.join(f'<li><div class="af-head"><span class="af-no">{i+1:02d}</span>{esc(k)}</div><p class="af-text">{esc(v)}</p></li>' for i, (k, v) in enumerate(L['flow'])) + '</ol>') if L.get('flow') else '') + '</a></li>' for L in letter) + '''</ol>
     </div>''')
+def guide(L):
+    # 제목 아래 3줄 요약 (화면 전용. PDF에는 자기소개 표지에 같은 내용이 있음)
+    if not L.get('flow'): return ''
+    ico = '<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><defs><linearGradient id="gi%s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6c63ff"/><stop offset=".55" stop-color="#2db6e6"/><stop offset="1" stop-color="#b9e33a"/></linearGradient></defs><g stroke="url(#gi%s)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8l25 25M8 8h7M8 8v7M46 8L21 33M48 8h-7M48 8v7M29 39l10-10M17 29l10 10M37 35l9 9M19 35l-9 9"/><circle cx="47" cy="47" r="3"/><circle cx="9" cy="47" r="3"/></g></svg>' % (L['no'], L['no'])
+    return '<ul class="guide fx-only">' + ''.join(f'<li><b>{esc(k)}</b>{esc(v)}</li>' for k, v in L['flow']).replace('<li>', '<li>' + ico, 1) + '</ul>'
 for L in letter:
     w(f'''<article data-rv id="ab{L['no']}" class="proj{' ab-long' if L.get('secs') else ''}">
-      <div class="phead">
+      {f'<div class="side fx-only"><span>자기소개</span><b>{esc(L["title"])}</b></div>' if L.get('secs') else ''}<div class="phead">
         <div class="eyebrow pno">{L['no']}</div>
         <div class="pht">
           <div class="eyebrow pteam">{esc(L['title'])}</div>
           <h3 class="ptitle atitle">{esc(L['headline'])}</h3>
         </div>
       </div>
-      <div class="pdet adet">''' + (('<div class="asecs">' + ''.join(f'<section class="asec"><h4><span>{i+1:02d}</span>{esc(t)}</h4>' + ''.join(f'<p>{esc(L["paras"][k])}</p>' for k in ks) + '</section>' for i, (t, ks) in enumerate(L['secs'])) + '</div>') if L.get('secs') else ('<div class="abody">' + ''.join(f'<p>{esc(t)}</p>' for t in L['paras']) + '</div>')) + '''</div>
+      {guide(L)}<div class="pdet adet">''' + (('<div class="asecs" tabindex="0" role="region" aria-label="' + esc(L['title']) + ' 본문">' + ''.join(f'<section class="asec"><h4><span>{i+1:02d}</span>{esc(t)}</h4>' + ''.join(f'<p>{esc(L["paras"][k])}</p>' for k in ks) + '</section>' for i, (t, ks) in enumerate(L['secs'])) + '</div>') if L.get('secs') else ('<div class="abody">' + ''.join(f'<p>{esc(t)}</p>' for t in L['paras']) + '</div>')) + '''</div>
     </article>''')
 w(f'''</div>
 </section>
@@ -943,7 +955,7 @@ JS = r'''
 
   var els = [].slice.call(document.querySelectorAll('[data-rv]'));
   var E = 'cubic-bezier(.2,.7,.2,1)';
-  els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = 'translateY(32px)'; });
+  els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = el.matches('.big-intro,.ab-long') ? 'none' : 'translateY(32px)'; });   // 이 둘은 안쪽 요소가 따로 움직임 (theme_dark.css)
   function set(el, on, d){ el.dataset.on = on ? '1' : ''; el.style.transition = 'opacity .65s ' + E + ' ' + d + 's, transform .65s ' + E + ' ' + d + 's'; el.style.opacity = on ? '1' : '0'; if (on) el.style.transform = 'none'; }
   function inv(el){ var r = el.getBoundingClientRect(); return r.top < innerHeight - 8 && r.bottom > 8; }
   var raf = 0;
@@ -955,7 +967,13 @@ JS = r'''
   }
   addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
   addEventListener('resize', function(){ if (!raf) raf = requestAnimationFrame(sync); });
-  addEventListener('wheel', function(e){ if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
+  var inner = 0;   // 자기소개 본문 안을 스크롤하는 동안에는 맨 위로 돌아가지 않음
+  [].forEach.call(document.querySelectorAll('.asecs'), function(b){ b.addEventListener('scroll', function(){ inner = Date.now(); }, { passive: true }); });
+  addEventListener('wheel', function(e){
+    var b = e.target.closest && e.target.closest('.asecs');
+    if (b && b.scrollTop + b.clientHeight < b.scrollHeight - 2) return;
+    if (Date.now() - inner < 700) { inner = Date.now(); return; }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && e.deltaY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: false });
   setTimeout(sync, 60);
   setTimeout(sync, 700);
 })();
@@ -1021,6 +1039,9 @@ JS = r'''
 })();
 '''
 
+_here = os.path.dirname(os.path.abspath(__file__))
+CSS += open(os.path.join(_here, 'theme_dark.css'), encoding='utf-8').read()   # 화면 전용 어두운 테마
+JS += open(os.path.join(_here, 'theme_dark.js'), encoding='utf-8').read()
 doc = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
