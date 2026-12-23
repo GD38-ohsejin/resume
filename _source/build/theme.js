@@ -1,11 +1,11 @@
 
-/* 글자 입자 배경: # @ x 글자로 된 게임패드가 터지고, 흩어진 글자들이 이름과 사람 아이콘을 만든 뒤, 화면 전체로 흩날렸다가 아래쪽에 둥글게 선 판 모양으로 정리됩니다. 다음 화면으로 넘어가면 그 화면의 아이콘으로 바뀝니다. */
+/* 글자 입자 배경: # @ x 글자로 된 게임패드가 터지고, 흩어진 글자들이 이름과 사람 아이콘을 만든 뒤, 화면 전체로 흩날렸다가 아래쪽에서 느슨하게 줄지어 둥근 띠를 이룹니다. 다음 화면으로 넘어가면 그 화면의 아이콘으로 바뀝니다. */
 (function(){
   var root = document.documentElement, cv = document.querySelector('.glyphs'); if (!cv || !cv.getContext) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!still) root.classList.add('fx');
   [].forEach.call(document.querySelectorAll('.pidx,.asecs'), function(l){ [].forEach.call(l.children, function(c, k){ c.style.setProperty('--n', k + 1); }); });
-  var g = cv.getContext('2d'), PN = 22, PC = 9, PR = 16, N = PN * PC * PR,   /* 판 수, 판 하나의 가로·세로 글자 수 */
+  var g = cv.getContext('2d'), ROW = 10, COL = 300, N = ROW * COL,   /* 띠의 줄 수, 한 줄의 글자 수 */
      W = 0, H = 0, D = 1, CH = '#@x+·';
 
   /* 글자 그림을 색깔별로 미리 그려 둠 */
@@ -43,7 +43,7 @@
   }
 
   /* 입자 하나 = 글자 하나. from 에서 to 로 움직임 */
-  var P = []; for (var i = 0; i < N; i++) P.push({ x: 0, y: 0, s: 0, a: 0, c: 0, fx: 0, fy: 0, fs: 0, fa: 0, tx: 0, ty: 0, ts: 0, ta: 0, tw: 1, wd: 1, u: 0, v: 0, k: 0, r: Math.random(), q: Math.random(), X: Math.random(), Y: Math.random() });
+  var P = []; for (var i = 0; i < N; i++) P.push({ x: 0, y: 0, s: 0, a: 0, c: 0, fx: 0, fy: 0, fs: 0, fa: 0, tx: 0, ty: 0, ts: 0, ta: 0, u: 0, v: 0, k: 0, r: Math.random(), q: Math.random(), X: Math.random(), Y: Math.random() });
   var name = '', t0 = 0, busy = false, birth = 0, geo = null, burst = false, OUT = 2100, END = 2900;   // OUT = 터지는 때, END = 다시 모이기 시작하는 때 (ms)
   function nameCells(){   // 화면에 놓일 이름 글자를 작은 칸으로 나눈 좌표
     var el = document.querySelector('.cover-n'), t = el && el.firstChild; if (!t || t.nodeType !== 3) return null;
@@ -60,7 +60,7 @@
     var list = shape === 'field' || shape === 'loose' || shape === 'ring' ? null : cells(shape, n), m = list ? list.length : 0, seen = -1, last = -1;
     P.forEach(function(p, i){
       p.fx = p.x; p.fy = p.y; p.fs = p.s; p.fa = p.a; p.w = 0;
-      if (shape === 'ring') { var pn = Math.floor(i / (PC * PR)), at = i % (PC * PR); p.f = pn; p.u = (at % PC + .5) / PC - .5; p.v = 1 - (Math.floor(at / PC) + .5) / PR; p.n = pn % 5 === 2 ? 1 : 0; p.ta = 0; return; }
+      if (shape === 'ring') { p.n = p.q < .24 ? 1 : 0; p.ta = 0; return; }
       if (shape === 'loose') { p.tx = p.X * W; p.ty = p.Y * H; p.ts = p.q < .07 ? 26 + p.r * 16 : 9 + p.q * 9; p.n = p.r < .5 ? 1 : 0; p.ta = i % 3 ? 0 : .35 + .5 * p.r; return; }   // 화면 전체에 흩날림
       if (!list) { var gap = 26; p.tx = Math.floor(p.r * W / gap) * gap; p.ty = Math.floor(p.q * H / gap) * gap; p.ts = 9; p.ta = i % 9 ? 0 : .13; p.n = 0; return; }
       if (word && i % 2) { var l = Math.floor(i * word.length / N), o = word[l]; p.w = 1; p.tx = o[0]; p.ty = o[1]; p.ts = o[2]; p.ta = l === last ? 0 : 1; last = l; p.n = 0; return; }
@@ -72,20 +72,18 @@
   }
   var raf = 0, timer = 0;
   function wake(){ if (!raf) { clearTimeout(timer); timer = 0; raf = requestAnimationFrame(draw); } }
-  /* 둥글게 선 판들. 천천히 돌고, 글자마다 화면 위 자리(tx, ty)·크기·밝기를 매번 계산함 */
+  /* 둥근 띠: 글자들이 줄을 맞춰 돌지만 저마다 조금씩 어긋나 있음. 글자마다 화면 위 자리(tx, ty)·크기·밝기를 매번 계산함 */
   function ring(now){
-    var small = W < 720, R = Math.min(W * (small ? .56 : .4), 860), ph = Math.min(H * .3, R * (small ? .9 : .5)), pw = R * .27, cy = H * (small ? .87 : .97), D3 = R * 2.7, sp = .2, cp = .98, turn = still ? .2 : now / 21000, gap = Math.min(pw / PC, ph / PR) * 1.05;
-    for (var f = 0, i = 0; f < PN; f++) {
-      var t = f / PN * Math.PI * 2 + turn, ct = Math.cos(t), st = Math.sin(t), d = t + Math.PI / 2 + .85, dx = Math.cos(d), dz = Math.sin(d), dim = f % 5 === 2 ? .95 : .4 + .5 * ((f * 7) % 10) / 10;
-      for (var q = 0; q < PC * PR; q++, i++) {
-        var p = P[i], X = R * ct + p.u * pw * dx, Z = R * st + p.u * pw * dz, Y = p.v * ph, k = D3 / (D3 - Z * cp - Y * sp);
-        p.tx = W / 2 + X * k; p.ty = cy - (Y * cp - Z * sp) * k; p.ts = gap * k;
-        p.tw = Math.max(.22, Math.min(1, Math.abs(dx + dz * cp * X * k / D3) * 1.25));   // 옆으로 선 판은 글자도 얇게
-        var near = Math.min(1, Math.max(0, (k - .7) / .85)), col = q % PC, row = Math.floor(q / PC), rim = !col || col === PC - 1 || !row || row === PR - 1;
-        p.ta = dim * (.35 + .65 * p.tw) * (.3 + .7 * near) * (rim ? 1 : .55);
-        if (Math.abs(p.tx - W / 2) < 34 && p.ty > H - (small ? 160 : 125)) p.ta *= .15;   // Scroll 글자 자리
-        if (p.ty > H - 76) p.ta *= Math.max(0, (H - 30 - p.ty) / 46);
-      }
+    var small = W < 720, R = Math.min(W * (small ? .56 : .4), 860), ph = Math.min(H * .15, R * .34), D3 = R * 2.7, sp = Math.max(.1, Math.min(.34, H * .105 / R)), cp = Math.sqrt(1 - sp * sp), cy = H * (small ? .85 : .92) - 1.59 * R * sp, tm = still ? 0 : now;
+    for (var i = 0; i < N; i++) {
+      var p = P[i], row = i % ROW, lane = (row + .5) / ROW - .5, stray = p.r > .9 ? 1 : 0, wide = .35 + Math.abs(lane) * 1.3;   // 가장자리 줄일수록 더 흐트러짐
+      var t = (Math.floor(i / ROW) + (p.X - .5) * .7) / COL * Math.PI * 2 + tm / 26000 * (1 + (row % 3 - 1) * .12);
+      var rad = R * (1 + (p.Y - .5) * (stray ? .42 : .1 * wide)), X = rad * Math.cos(t), Z = rad * Math.sin(t);
+      var Y = ph * (.5 + lane + (p.q - .5) * (stray ? 1.3 : .2 * wide) + .13 * Math.sin(t * 3 + tm / 1900) + .03 * Math.sin(tm / 900 + p.X * 40)), k = D3 / (D3 - Z * cp - Y * sp), near = Math.min(1, Math.max(0, (k - .7) / .8));
+      p.tx = W / 2 + X * k; p.ty = cy - (Y * cp - Z * sp) * k; p.ts = Math.max(R * .0205, 8.5) * k * (.75 + p.Y * .6);
+      p.ta = (small && i % 20 >= 10 ? 0 : 1) * (.3 + .7 * Math.abs(Math.sin(t))) * (.24 + .76 * near) * (.35 + .65 * p.X) * (stray ? .55 : 1.05 - Math.abs(lane) * 1.1);
+      var cx = (p.tx - W / 2) / 60, cv2 = (p.ty - (H - (small ? 126 : 92))) / 52, c = cx * cx + cv2 * cv2; if (c < 1) p.ta *= .1 + .9 * c * c;   // Scroll 글자 자리
+      if (p.ty > H - 76) p.ta *= Math.max(0, (H - 30 - p.ty) / 46);
     }
   }
   function draw(now){
@@ -120,8 +118,7 @@
         if (!still && (e < 1 ? (i + tick) % 5 === 0 : (i * 7 + tick) % 61 === 0) || !p.k && p.k !== 0) p.k = (i * 13 + tick * 5) % 10 < 5 ? 0 : (i + tick) % (round ? 3 : 4);   // 글자가 조금씩 바뀜
       }
       if (p.a < .02 || p.x < -60 || p.y < -60 || p.x > W + 60 || p.y > H + 60) continue;
-      p.wd += ((round ? p.tw : 1) - p.wd) * (still ? 1 : .08); var pwid = p.s * p.wd;
-      g.globalAlpha = Math.min(1, p.a); g.drawImage(spr[p.c][p.k], p.x - pwid / 2, p.y - p.s / 2, pwid, p.s);
+      g.globalAlpha = Math.min(1, p.a); g.drawImage(spr[p.c][p.k], p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
     }
     if (still || document.hidden) return;
     if (pad || moving || air || round) raf = requestAnimationFrame(draw);
