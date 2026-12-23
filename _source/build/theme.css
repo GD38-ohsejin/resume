@@ -114,6 +114,10 @@ html[data-scene=intro] .foot,html[data-scene=cover] .foot{background:linear-grad
 [style*="--gc:#d4912a"],[style*="--gc:#e0a526"]{--gc:#f2b63c!important}
 [style*="--gc:#6b7079"]{--gc:#5c5f67!important}
 .gdot{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.gg{color:var(--gc);font-weight:600}.gg[style*="#6b7079"]{color:var(--mut);font-weight:400}
+#play .glist .gitem,#play .refs-list li{position:relative;padding-left:10px}
+#play .glist .gmeta{column-gap:4px}#play .glist .gtag{padding:0 5px}
+.gitem::before,.refs-list li::before{content:'';position:absolute;left:0;top:11px;bottom:11px;width:3px;background:var(--gc)}
 .pie-leg li,.gauges,.gauge,.refs-list li,.gitem{border-color:var(--line)}
 .leg-incv,.gsub,.gunit,.leg-v small,.leg-inc,.gmeta,.gplat,.gflab,.refs-sub,.refs-no,.gempty{color:var(--mut)}
 .leg-incv span{background:var(--soft)!important;color:#cfd1d5;border-radius:0}
