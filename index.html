@@ -295,8 +295,11 @@ a:hover,a:active{color:#1a3866}
 .proj.has-bg.is-on .pshots a{color:rgba(255,255,255,.72)}
 @media screen and (min-width:1200px){
 .proj.has-bg .pcard:has(.with-shots){max-width:none;align-self:stretch}
-.pdet.with-shots{--sw:min(20vw,34vh,300px);position:relative;max-width:none;padding-right:calc(var(--sw) + 36px)}
-.with-shots .pshots{position:absolute;top:50%;right:0;transform:translateY(-50%);width:var(--sw);margin:0;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.2vh,12px)}
+.pdet.with-shots{--sw:min(20vw,34vh,300px);max-width:none;padding-right:calc(var(--sw) + 36px)}
+.pdet.with-shots .drow{font-size:clamp(12px,1.45vh,13.5px);padding:clamp(5px,1vh,10px) 0;grid-template-columns:76px minmax(0,1fr)}
+.pdet.with-shots .drow-k{font-size:12px}
+.with-shots .pvbtn{height:38px;padding:0 16px;font-size:13px}
+.with-shots .pshots{position:absolute;top:50%;right:32px;transform:translateY(-50%);width:var(--sw);margin:0;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.2vh,12px)}
 }
 @media (max-width:720px){.pshots{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pshots li:first-child{grid-column:1/-1}.pshots img{border-radius:6px}.pshots span{font-size:11px}}
 .pvico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
