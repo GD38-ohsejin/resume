@@ -1,11 +1,12 @@
 
-/* 글자 입자 배경: # @ x 글자로 된 게임패드가 터지고, 흩어진 글자들이 이름과 사람 아이콘을 만듭니다. 다음 화면으로 넘어가면 그 화면의 아이콘으로 바뀝니다. */
+/* 글자 입자 배경: # @ x 글자로 된 게임패드가 터지고, 흩어진 글자들이 이름과 사람 아이콘을 만든 뒤, 화면 전체로 흩날렸다가 아래쪽에 둥글게 선 판 모양으로 정리됩니다. 다음 화면으로 넘어가면 그 화면의 아이콘으로 바뀝니다. */
 (function(){
   var root = document.documentElement, cv = document.querySelector('.glyphs'); if (!cv || !cv.getContext) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!still) root.classList.add('fx');
   [].forEach.call(document.querySelectorAll('.pidx,.asecs'), function(l){ [].forEach.call(l.children, function(c, k){ c.style.setProperty('--n', k + 1); }); });
-  var g = cv.getContext('2d'), N = 2600, W = 0, H = 0, D = 1, CH = '#@x+·';
+  var g = cv.getContext('2d'), PN = 22, PC = 9, PR = 16, N = PN * PC * PR,   /* 판 수, 판 하나의 가로·세로 글자 수 */
+     W = 0, H = 0, D = 1, CH = '#@x+·';
 
   /* 글자 그림을 색깔별로 미리 그려 둠 */
   var INK = ['#f5f5f6', '#ff6242'], spr = INK.map(function(col){ return CH.split('').map(function(c){
@@ -42,7 +43,7 @@
   }
 
   /* 입자 하나 = 글자 하나. from 에서 to 로 움직임 */
-  var P = []; for (var i = 0; i < N; i++) P.push({ x: 0, y: 0, s: 0, a: 0, c: 0, fx: 0, fy: 0, fs: 0, fa: 0, tx: 0, ty: 0, ts: 0, ta: 0, u: 0, v: 0, k: 0, r: Math.random(), q: Math.random() });
+  var P = []; for (var i = 0; i < N; i++) P.push({ x: 0, y: 0, s: 0, a: 0, c: 0, fx: 0, fy: 0, fs: 0, fa: 0, tx: 0, ty: 0, ts: 0, ta: 0, tw: 1, wd: 1, u: 0, v: 0, k: 0, r: Math.random(), q: Math.random(), X: Math.random(), Y: Math.random() });
   var name = '', t0 = 0, busy = false, birth = 0, geo = null, burst = false, OUT = 2100, END = 2900;   // OUT = 터지는 때, END = 다시 모이기 시작하는 때 (ms)
   function nameCells(){   // 화면에 놓일 이름 글자를 작은 칸으로 나눈 좌표
     var el = document.querySelector('.cover-n'), t = el && el.firstChild; if (!t || t.nodeType !== 3) return null;
@@ -56,21 +57,40 @@
   }
   function aim(shape, cx, cy, size, n, now, word){
     name = shape; burst = false; t0 = now; busy = true; geo = { x: cx, y: cy, r: size };
-    var list = shape === 'field' ? null : cells(shape, n), m = list ? list.length : 0, seen = -1, last = -1;
+    var list = shape === 'field' || shape === 'loose' || shape === 'ring' ? null : cells(shape, n), m = list ? list.length : 0, seen = -1, last = -1;
     P.forEach(function(p, i){
       p.fx = p.x; p.fy = p.y; p.fs = p.s; p.fa = p.a; p.w = 0;
+      if (shape === 'ring') { var pn = Math.floor(i / (PC * PR)), at = i % (PC * PR); p.f = pn; p.u = (at % PC + .5) / PC - .5; p.v = 1 - (Math.floor(at / PC) + .5) / PR; p.n = pn % 5 === 2 ? 1 : 0; p.ta = 0; return; }
+      if (shape === 'loose') { p.tx = p.X * W; p.ty = p.Y * H; p.ts = p.q < .07 ? 26 + p.r * 16 : 9 + p.q * 9; p.n = p.r < .5 ? 1 : 0; p.ta = i % 3 ? 0 : .35 + .5 * p.r; return; }   // 화면 전체에 흩날림
       if (!list) { var gap = 26; p.tx = Math.floor(p.r * W / gap) * gap; p.ty = Math.floor(p.q * H / gap) * gap; p.ts = 9; p.ta = i % 9 ? 0 : .13; p.n = 0; return; }
       if (word && i % 2) { var l = Math.floor(i * word.length / N), o = word[l]; p.w = 1; p.tx = o[0]; p.ty = o[1]; p.ts = o[2]; p.ta = l === last ? 0 : 1; last = l; p.n = 0; return; }
       var j = Math.floor(i * m / N), q = list[j]; p.u = q[0]; p.v = q[1];
       p.tx = cx + q[0] * size; p.ty = cy + q[1] * size; p.ts = size / n * 1.18;
-      p.ta = j === seen ? 0 : .8 + .2 * (.5 - q[1]) * 2; seen = j; p.n = 1; p.z = q[2];
+      p.ta = j === seen ? 0 : .8 + .2 * (.5 - q[1]); seen = j; p.n = 1; p.z = q[2];
     });
     wake();
   }
   var raf = 0, timer = 0;
   function wake(){ if (!raf) { clearTimeout(timer); timer = 0; raf = requestAnimationFrame(draw); } }
+  /* 둥글게 선 판들. 천천히 돌고, 글자마다 화면 위 자리(tx, ty)·크기·밝기를 매번 계산함 */
+  function ring(now){
+    var small = W < 720, R = Math.min(W * (small ? .56 : .4), 860), ph = Math.min(H * .3, R * (small ? .9 : .5)), pw = R * .27, cy = H * (small ? .87 : .97), D3 = R * 2.7, sp = .2, cp = .98, turn = still ? .2 : now / 21000, gap = Math.min(pw / PC, ph / PR) * 1.05;
+    for (var f = 0, i = 0; f < PN; f++) {
+      var t = f / PN * Math.PI * 2 + turn, ct = Math.cos(t), st = Math.sin(t), d = t + Math.PI / 2 + .85, dx = Math.cos(d), dz = Math.sin(d), dim = f % 5 === 2 ? .95 : .4 + .5 * ((f * 7) % 10) / 10;
+      for (var q = 0; q < PC * PR; q++, i++) {
+        var p = P[i], X = R * ct + p.u * pw * dx, Z = R * st + p.u * pw * dz, Y = p.v * ph, k = D3 / (D3 - Z * cp - Y * sp);
+        p.tx = W / 2 + X * k; p.ty = cy - (Y * cp - Z * sp) * k; p.ts = gap * k;
+        p.tw = Math.max(.22, Math.min(1, Math.abs(dx + dz * cp * X * k / D3) * 1.25));   // 옆으로 선 판은 글자도 얇게
+        var near = Math.min(1, Math.max(0, (k - .7) / .85)), col = q % PC, row = Math.floor(q / PC), rim = !col || col === PC - 1 || !row || row === PR - 1;
+        p.ta = dim * (.35 + .65 * p.tw) * (.3 + .7 * near) * (rim ? 1 : .55);
+        if (Math.abs(p.tx - W / 2) < 34 && p.ty > H - (small ? 160 : 125)) p.ta *= .15;   // Scroll 글자 자리
+        if (p.ty > H - 76) p.ta *= Math.max(0, (H - 30 - p.ty) / 46);
+      }
+    }
+  }
   function draw(now){
-    var pad = name === 'start', T = now - birth;
+    if (name === 'person' && now - t0 > 2300) aim('loose', 0, 0, 0, 0, now); else if (name === 'loose' && now - t0 > 1250) aim('ring', 0, 0, 0, 0, now);
+    var pad = name === 'start', T = now - birth, air = name === 'loose', round = name === 'ring'; if (round) ring(now);
     raf = 0; if (pad && T >= END) { intro = false; place(); return; }
     if (pad && T >= OUT && !burst) {   // 터짐: 가운데에서 바깥으로 튀어 나감
       burst = true; P.forEach(function(p){ var a = Math.atan2(p.y - geo.y, p.x - geo.x) + (p.q - .5) * 1.1, v = (.12 + .88 * p.r) * Math.max(W, H) * .62; p.fx = p.x; p.fy = p.y; p.fs = p.s; p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v; if (!p.ta) p.a = .7; p.fa = p.a; p.g = p.q < .12 ? 3.2 : p.q; p.c = p.r < .3 ? 1 : 0; });
@@ -94,16 +114,17 @@
         p.k = p.z ? (p.r < .45 ? 1 : 0) : 2; p.c = p.z === 2 || hit > p.q + .15 ? 1 : 0; p.a = p.ta ? (p.z ? .95 : .34 + .5 * hit) * show : 0;
       } else {
         var e = still ? 1 : Math.min(1, Math.max(0, (dt - p.r * 420) / 1150)); if (e < 1) moving = true; if (e > .45) p.c = p.n;
-        var w = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, b = Math.sin(Math.PI * w) * 70 * (p.q - .5);
-        p.x = p.fx + (p.tx - p.fx) * w + b; p.y = p.fy + (p.ty - p.fy) * w - b * .8; p.s = p.fs + (p.ts - p.fs) * w; p.a = p.fa + (p.ta - p.fa) * w;
+        var w = air ? 1 - Math.pow(1 - e, 3) : e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, b = Math.sin(Math.PI * w) * 70 * (p.q - .5);
+        p.x = p.fx + (p.tx - p.fx) * w + b; p.y = p.fy + (p.ty - p.fy) * w - b * .8; if (air) { p.x += Math.sin(now / 1900 + p.X * 40) * 14 * w; p.y += Math.cos(now / 2300 + p.Y * 40) * 14 * w; } p.s = p.fs + (p.ts - p.fs) * w; p.a = p.fa + (p.ta - p.fa) * w;
         if (p.w) { if (dt < 1950) moving = true; if (dt > 1600) p.a = Math.max(0, 1 - (dt - 1600) / 350) * p.ta; }   // 이름은 다 모이면 진짜 글자로 바뀜
-        if (!still && (e < 1 ? (i + tick) % 5 === 0 : (i * 7 + tick) % 61 === 0) || !p.k && p.k !== 0) p.k = (i * 13 + tick * 5) % 10 < 5 ? 0 : (i + tick) % 4;   // 글자가 조금씩 바뀜
+        if (!still && (e < 1 ? (i + tick) % 5 === 0 : (i * 7 + tick) % 61 === 0) || !p.k && p.k !== 0) p.k = (i * 13 + tick * 5) % 10 < 5 ? 0 : (i + tick) % (round ? 3 : 4);   // 글자가 조금씩 바뀜
       }
       if (p.a < .02 || p.x < -60 || p.y < -60 || p.x > W + 60 || p.y > H + 60) continue;
-      g.globalAlpha = p.a; g.drawImage(spr[p.c][p.k], p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+      p.wd += ((round ? p.tw : 1) - p.wd) * (still ? 1 : .08); var pwid = p.s * p.wd;
+      g.globalAlpha = Math.min(1, p.a); g.drawImage(spr[p.c][p.k], p.x - pwid / 2, p.y - p.s / 2, pwid, p.s);
     }
     if (still || document.hidden) return;
-    if (pad || moving) raf = requestAnimationFrame(draw);
+    if (pad || moving || air || round) raf = requestAnimationFrame(draw);
     else timer = setTimeout(wake, name === 'field' ? 400 : 140);   // 다 모인 뒤에는 가끔만 다시 그림
   }
 
@@ -123,7 +144,8 @@
     spots.forEach(function(s){ var r = s.el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) hit = s; });
     if (hit === cur && name && name !== 'start' && force !== true) return;
     cur = hit; root.setAttribute('data-scene', hit ? (hit.icon === 'person' ? 'cover' : 'side') : 'off');
-    if (hit && hit.icon === 'person') { var sub = document.querySelector('.cover-r'), h = Math.max(120, Math.min(H * .42, W * .74, H - 126 - (off(sub)[1] - off(hit.el)[1] + 72 + sub.offsetHeight) - 26)); /* 직무 글자에 닿지 않게 */ aim('person', W / 2, H - 126 - h / 2, h, 42, now, first ? nameCells() : null); return; }
+    if (hit && hit.icon === 'person' && !first) { aim('ring', 0, 0, 0, 0, now); return; }
+    if (hit && hit.icon === 'person') { var sub = document.querySelector('.cover-r'), h = Math.max(120, Math.min(H * .42, W * .74, H - 126 - (off(sub)[1] - off(hit.el)[1] + 72 + sub.offsetHeight) - 26)); /* 직무 글자에 닿지 않게 */ aim('person', W / 2, H - 126 - h / 2, h, 42, now, nameCells()); return; }
     var gs = hit ? parseFloat(getComputedStyle(hit.t).getPropertyValue('--gs-on')) ? parseFloat(getComputedStyle(hit.t).paddingTop) - 30 : 0 : 0;
     if (!gs) { aim('field', 0, 0, 0, 0, now); return; }
     var o = off(hit.t), q = off(hit.el);
