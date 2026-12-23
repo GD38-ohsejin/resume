@@ -1,5 +1,5 @@
 
-/* 유리판 링: 지금 보이는 화면에 맞춰 자리를 옮깁니다 (아래 / 왼쪽 / 오른쪽 / 숨김) */
+/* 판 링: 지금 보이는 화면에 맞춰 자리를 옮깁니다 (아래 / 왼쪽 / 오른쪽 / 숨김) */
 (function(){
   var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ring = document.querySelector('.ring-b'); if (!ring) return;
