@@ -87,8 +87,7 @@
       var Y = ph * (.5 + lane + (p.q - .5) * (stray ? 1.3 : .2 * wide) + .13 * Math.sin(t * 3 + tm / 1900) + .03 * Math.sin(tm / 900 + p.X * 40)), k = D3 / (D3 - Z * cp - Y * sp), near = Math.min(1, Math.max(0, (k - .7) / .8));
       p.tx = W / 2 + X * k; p.ty = cy - (Y * cp - Z * sp) * k; p.ts = Math.max(R * .0205, 8.5) * k * (.75 + p.Y * .6);
       p.ta = (small && i % 20 >= 10 ? 0 : 1) * (.3 + .7 * Math.abs(Math.sin(t))) * (.24 + .76 * near) * (.35 + .65 * p.X) * (stray ? .55 : 1.05 - Math.abs(lane) * 1.1);
-      var cx = (p.tx - W / 2) / 110, cv2 = (p.ty - (H - (small ? 126 : 92))) / 52, c = cx * cx + cv2 * cv2; if (c < 1) p.ta *= .1 + .9 * c * c;   // PRESS ENTER 자리
-      if (box && p.ty < box[1] + 10) { var bx = Math.abs(p.tx - W / 2) / (box[0] / 2 + 30); if (bx < 1.3) p.ta *= bx < 1 ? .1 : .1 + .9 * (bx - 1) / .3; }   // 시작 메뉴 자리
+      if (box && p.ty < box[1] + 10) { var bx = Math.abs(p.tx - W / 2) / (box[0] / 2 + 30); if (bx < 1.3) p.ta *= bx < 1 ? .1 : .1 + .9 * (bx - 1) / .3; }   // PRESS START 자리
       if (p.ty > H - 76) p.ta *= Math.max(0, (H - 30 - p.ty) / 46);
     }
   }
@@ -131,7 +130,7 @@
     spots.forEach(function(s){ var r = s.el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) hit = s; });
     if (hit === cur && name && name !== 'lines' && force !== true) return;
     cur = hit; root.setAttribute('data-scene', hit ? (hit.icon === 'title' ? 'cover' : 'side') : 'off');
-    if (hit && hit.icon === 'title') { var mn = document.querySelector('.tmenu'); box = [mn.offsetWidth, off(mn)[1] + mn.offsetHeight]; aim('title', 0, 0, 0, 0, now); if (scrollY <= 40) settled = true; return; }
+    if (hit && hit.icon === 'title') { var mn = document.querySelector('.pstart'); box = [mn.offsetWidth, off(mn)[1] + mn.offsetHeight]; aim('title', 0, 0, 0, 0, now); if (scrollY <= 40) settled = true; return; }
     var gs = hit ? parseFloat(getComputedStyle(hit.t).getPropertyValue('--gs-on')) ? parseFloat(getComputedStyle(hit.t).paddingTop) - 30 : 0 : 0;
     if (!gs) { aim('field', 0, 0, 0, 0, now); return; }
     var o = off(hit.t), q = off(hit.el);
@@ -142,15 +141,11 @@
   addEventListener('resize', fit);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) return; if (intro) place(true); wake(); });
   root.setAttribute('data-glyph', ''); fit();
-  /* 시작 메뉴: 게임처럼 위아래 키로 고르고 Enter 로 시작 */
-  var items = [].slice.call(document.querySelectorAll('.tmenu a')), sel = 0;
-  function pick(k){ sel = (k + items.length) % items.length; items.forEach(function(a, i){ a.classList.toggle('on', i === sel); }); }
-  items.forEach(function(a, i){ a.addEventListener('mouseenter', function(){ pick(i); }); a.addEventListener('focus', function(){ pick(i); }); });
+  /* 게임 타이틀처럼 Enter 로 시작 */
   addEventListener('keydown', function(e){
-    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || scrollY > 40 || root.getAttribute('data-scene') !== 'cover' || root.style.overflow === 'hidden') return;
-    var t = document.activeElement; if (t && t !== document.body && items.indexOf(t) < 0) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pick(sel + (e.key === 'ArrowDown' ? 1 : -1)); if (items.indexOf(t) >= 0) items[sel].focus({ preventScroll: true }); }
-    else if (e.key === 'Enter' && items.indexOf(t) < 0) { e.preventDefault(); items[sel].click(); }
+    if (e.key !== 'Enter' || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || scrollY > 40 || root.getAttribute('data-scene') !== 'cover' || root.style.overflow === 'hidden') return;
+    var t = document.activeElement; if (t && t !== document.body) return;
+    e.preventDefault(); document.querySelector('.pstart').click();
   });
   addEventListener('load', function(){ if (!intro) place(true); });
 })();
