@@ -20,23 +20,21 @@ a{color:var(--ink)}a:hover,a:active{color:var(--ac)}
 .glyphs{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
 
 /* 시작 화면 */
-.cover{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 72px);padding:clamp(28px,9vh,96px) 24px 110px;text-align:center;scroll-snap-align:start;position:relative}
-.cover-n{margin-right:-.24em;font-size:min(11vw,21vh,176px);line-height:1.15;font-weight:700;letter-spacing:.24em;color:var(--ink)}
-html[data-glyph] .cover-n{color:transparent}   /* 이름은 theme.js 가 글자 입자로 그림 */
-.cover-r{margin:10px -.42em 0 0;font-size:clamp(14px,1.5vw,21px);font-weight:400;letter-spacing:.42em;color:var(--mut)}
-.pstart{position:relative;margin-top:clamp(24px,6.5vh,64px);padding:10px 40px;font-size:clamp(17px,1.6vw,24px);font-weight:700;letter-spacing:.3em;text-indent:.3em;color:var(--ink);animation:blink 1.6s ease-in-out infinite}
-.pstart::before{content:'';position:absolute;left:10px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:11px solid var(--ac)}
-.pstart:hover,.pstart:focus-visible{animation:none;color:var(--ac)}
-@keyframes blink{0%,45%,100%{opacity:1}65%,85%{opacity:.2}}
-.cover-r{transition:opacity .8s ease 1.2s,transform 1s cubic-bezier(.2,.7,.2,1) 1.2s}
-.foot{transition:opacity .8s ease 1.6s}
-html[data-scene=intro] .cover-r,html[data-scene=intro] .nav,html[data-scene=intro] .foot{opacity:0;transition:none}
-html[data-scene=intro] .cover-r{transform:translateY(16px)}
-.pstart{transition:visibility 0s 1.7s,color .2s}
-html[data-scene=intro] .pstart{visibility:hidden;transition:none}
+.cover{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 72px);padding:calc(21vh - 72px) 0 90px;text-align:center;scroll-snap-align:start;position:relative}
+.cover-n{width:min(50vw,88vh);aspect-ratio:368/100;font-size:min(12vw,20vh);line-height:1;font-weight:700;color:var(--ink);white-space:nowrap}
+html[data-glyph] .cover-n{color:transparent;overflow:hidden}   /* 이름은 theme.js 가 선으로 그림 */
+.cover-r{position:relative;margin-top:7vh;min-height:1.6em;font-size:clamp(15px,1.5vw,24px);line-height:1.6;font-weight:300;letter-spacing:.5em;text-indent:.5em;color:#e4e5e8;white-space:pre}
+.cover-r.cur::after{content:'';position:absolute;top:.1em;margin-left:-.1em;width:.72em;height:1.3em;background:#fff}
+.pstart{margin-top:13vh;padding:12px 24px;font-size:clamp(14px,1.15vw,20px);line-height:1.4;font-weight:600;letter-spacing:.32em;text-indent:.32em;color:transparent;visibility:hidden}
+html[data-press] .pstart,html:not([data-glyph]) .pstart{color:#fff;visibility:visible}
+html[data-press] .pstart:hover,html[data-press] .pstart:focus-visible{color:var(--ac)}
+.foot{transition:opacity .8s ease}
+html[data-scene=intro] .nav,html[data-scene=intro] .foot{opacity:0;transition:none}
+.bgfx{transition:opacity .8s}
+html[data-scene=intro] .bgfx,html[data-scene=cover] .bgfx{opacity:0}
 
 /* 메뉴와 버튼 */
-.nav{background:linear-gradient(rgba(11,11,13,.96) 60%,rgba(11,11,13,0));transition:background .6s,opacity .8s ease 1.3s}
+.nav{background:linear-gradient(rgba(11,11,13,.96) 60%,rgba(11,11,13,0));transition:background .6s,opacity .8s ease}
 html[data-scene=intro] .nav,html[data-scene=cover] .nav{background:transparent}
 .nav-in{position:relative}
 .brand,.brand:hover{color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.16em}
@@ -202,7 +200,7 @@ html[data-scene=intro] .foot,html[data-scene=cover] .foot{background:linear-grad
 /* 막대가 차오르는 움직임 */
 .fx .pie-card .sseg,.fx .pie-card .gfill{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
 .fx .pie-card[data-on="1"] .sseg,.fx .pie-card[data-on="1"] .gfill{transform:none}
-@media (max-width:720px){html{scroll-padding-top:124px}.nav{background:rgba(11,11,13,.96)}html[data-scene=intro] .nav,html[data-scene=cover] .nav{background:var(--bg)}.cover-n{font-size:min(18vw,96px)}.cover-r{margin-top:14px}.big{font-size:44px;line-height:1.25;letter-spacing:.04em}.ab-long .pno{display:none}.ab-long .atitle{font-size:24px}.nav-links{font-size:14px;letter-spacing:0}.guide{padding-left:0;font-size:14px}.guide svg{display:none}.ab-long .asecs{font-size:15px;line-height:1.7}.ab-long .asec h4{padding:9px 14px}}
+@media (max-width:720px){html{scroll-padding-top:124px}.nav{background:rgba(11,11,13,.96)}html[data-scene=intro] .nav,html[data-scene=cover] .nav{background:var(--bg)}.cover{padding-top:calc(25vh - 100px)}.cover-n{width:80vw}.big{font-size:44px;line-height:1.25;letter-spacing:.04em}.ab-long .pno{display:none}.ab-long .atitle{font-size:24px}.nav-links{font-size:14px;letter-spacing:0}.guide{padding-left:0;font-size:14px}.guide svg{display:none}.ab-long .asecs{font-size:15px;line-height:1.7}.ab-long .asec h4{padding:9px 14px}}
 }
 @media screen and (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
