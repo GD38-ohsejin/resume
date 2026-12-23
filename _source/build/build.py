@@ -66,6 +66,7 @@ skill_groups = [('게임 엔진', ['ue', 'unity']),
 projects = [
   dict(no='01', team='TEAM 5', game='Aftermath', period='2026.09.22 – 2026.12.03', days='73일', detail='프로젝트 게임의 전체 스토리, 설정 구성',
        bg='aftermath-bg.mp4', demo='aftermath-demo-web.mp4',
+       shots=[('aftermath-shot-title.jpg', '타이틀 화면'), ('aftermath-shot-roles.jpg', '국왕 · 귀족 · 기사 역할 선택'), ('aftermath-shot-battle.jpg', '밤 웨이브 방어')],
        intro=['3인 온라인 협동 실시간 디펜스 · PC · Unity 6.3',
               '멸망 직전의 마지막 저항국에서 국왕·귀족·기사가 역할을 나눠, 엘프군의 침공으로부터 본성을 지켜 내는 게임'],
        work=['세계관·시나리오 — 마나 고갈로 시작된 엘프 왕국의 침공과, 수백 년 전 인간 왕국이 은폐한 변이 마나 사고로 이어지는 전체 스토리와 설정 구성',
@@ -474,6 +475,10 @@ def drows(p):
 def pvbtn(p):
     if not p.get('demo'): return ''
     return f'<button type="button" class="pvbtn" data-video="{p["demo"]}" data-title="{esc(p["game"])}" data-click="프로젝트 영상 · {esc(p["game"])}"><span class="pvico" aria-hidden="true"></span>프로젝트 영상</button>'
+def pshots(p):
+    # 프로젝트 영상에서 캡처한 장면 (shots=[(파일, 설명)]). 누르면 원본 크기로 새 탭에서 열립니다.
+    if not p.get('shots'): return ''
+    return '<ul class="pshots">' + ''.join(f'<li><a href="{f}" target="_blank" rel="noopener" data-click="프로젝트 스크린샷 · {esc(p["game"])} · {esc(t)}"><img src="{f}" width="960" height="480" alt="{esc(p["game"])} {esc(t)}"><span>{esc(t)}</span></a></li>' for f, t in p['shots']) + '</ul>'
 for p in projects:
     bg = (f'''<div class="proj-bg" aria-hidden="true"><video class="proj-vid" muted loop playsinline preload="none"><source src="{p['bg']}" type="video/mp4"></video><div class="proj-fade"></div></div>
       ''' if p.get('bg') else '')
@@ -485,7 +490,7 @@ for p in projects:
           <h3 class="ptitle">{esc(p['game'])}</h3>
         </div>
       </div>
-      <div class="pdet">{drows(p)}{pvbtn(p)}</div></div>
+      <div class="pdet{" with-shots" if p.get("shots") else ""}">{pshots(p)}{drows(p)}{pvbtn(p)}</div></div>
     </article>''')
 w('''</div>
 </section>''')
@@ -832,6 +837,17 @@ a:hover,a:active{color:#1a3866}
 #vdlg-v{display:block;width:100%;max-height:calc(100vh - 140px);background:#000000;border-radius:6px}
 .pvbtn{align-self:flex-start;margin-top:clamp(12px,2.2vh,24px);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:8px;border:1px solid #c9cdd3;background:#ffffff;color:#181d26;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
 .pvbtn:hover{border-color:#1f6b4e;color:#1f6b4e}
+.pshots{list-style:none;margin:0 0 clamp(6px,1.2vh,14px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pshots a{display:block;color:#5b616b;text-decoration:none}
+.pshots img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:8px}
+.pshots span{display:block;margin-top:5px;font-size:12.5px;line-height:1.4}
+.proj.has-bg.is-on .pshots a{color:rgba(255,255,255,.72)}
+@media screen and (min-width:1200px){
+.proj.has-bg .pcard:has(.with-shots){max-width:none;align-self:stretch}
+.pdet.with-shots{--sw:min(20vw,34vh,300px);position:relative;max-width:none;padding-right:calc(var(--sw) + 36px)}
+.with-shots .pshots{position:absolute;top:50%;right:0;transform:translateY(-50%);width:var(--sw);margin:0;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.2vh,12px)}
+}
+@media (max-width:720px){.pshots{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pshots li:first-child{grid-column:1/-1}.pshots img{border-radius:6px}.pshots span{font-size:11px}}
 .pvico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
 .proj.has-bg.is-on .pvbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#ffffff}
 .proj.has-bg.is-on .pvbtn:hover{background:#ffffff;border-color:#ffffff;color:#181d26}
