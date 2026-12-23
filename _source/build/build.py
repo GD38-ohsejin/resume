@@ -414,15 +414,16 @@ w('</div></figure>')
 _byname = {g['name']: g for g in games}
 _refs = [_byname[n] for n in REFS]
 _dirs = [_byname[n] for n in DIRECTION]
-_rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
+_gg = lambda x: f'<span class="gg" style="--gc:{gcol(x)}">{esc(x)}</span>'   # 장르 이름 (화면에서는 장르 색으로 표시)
+_rmeta = lambda g: f'<i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{_gg(g["genre"])}' + ('<span class="gtag end">엔딩</span>' if g['ending'] else '') + ('<span class="gplat">' + esc(' · '.join(g['plat'])) + '</span>' if g['plat'] else '')
 w(f'<section data-rv class="pie-card refs" aria-label="CYBER KNIGHT 레퍼런스 게임 {len(_PRIO)}개"><div class="refs-h"><h3 class="pie-t">CYBER KNIGHT 레퍼런스</h3><span class="refs-sub">전투 시스템 구상에 참고한 게임 {len(_PRIO)}개</span></div>')
 w(f'<div class="refs-g" id="refs-ref"><h4 class="refs-gt"><span class="gbadge ref">레퍼런스</span>직접 참고한 시스템 · {len(_refs)}개<button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs-ref" data-click="플레이 내역 · 레퍼런스 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><ol class="refs-list">')
 for i, g in enumerate(_refs, 1):
-    w(f'<li><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
+    w(f'<li style="--gc:{gcol(g["genre"])}"><span class="refs-no">{i:02d}</span><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span><p class="refs-p">{esc(g["ref"])}</p></div></li>')
 w(f'</ol></div><div class="refs-g" id="refs-dir"><h4 class="refs-gt"><span class="gbadge dir">전투 기획에 영감을 준 게임</span>{esc(DIRECTION_DESC)} · {len(_dirs)}개<button type="button" class="refs-tg" aria-expanded="false" aria-controls="refs-dir" data-click="플레이 내역 · 기획 영감 펼치기"><span class="refs-tg-o">내용 보기</span><span class="refs-tg-c">접기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><ul class="refs-list refs-dir">')
 for g in _dirs:
     _p = f'<p class="refs-p">{esc(DIRECTION[g["name"]])}</p>' if DIRECTION[g['name']] else ''
-    w(f'<li><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span>{_p}</div></li>')
+    w(f'<li style="--gc:{gcol(g["genre"])}"><div class="refs-b"><span class="refs-n">{esc(g["name"])}</span><span class="gmeta">{_rmeta(g)}</span>{_p}</div></li>')
 w('</ul></div></section>')
 w('''</div>
     </div>
@@ -458,7 +459,7 @@ for g in games:
     # 목록에서는 짧게: 레퍼런스 / 기획 영감 (전체 이름은 위 레퍼런스 카드에)
     _badge = ('<span class="gbadge ref" title="CYBER KNIGHT 레퍼런스">레퍼런스</span>' if g.get('ref') else '') + ('<span class="gbadge dir" title="전투 기획에 영감을 준 게임">기획 영감</span>' if g.get('dir') else '')
     if _badge: _badge = f'<span class="gbadges">{_badge}</span>'   # 레퍼런스이면서 영감을 준 게임이면 두 표시를 나란히
-    w(f'<li class="{_cls}" data-grp="{esc("|".join(_grps(g)))}" data-genre="{esc("|".join([g["genre"]] + g.get("genres2", [])))}" data-plat="{esc("|".join(_pgrps(g)))}" data-h10="{1 if g["h10"] else 0}"{' data-end="1"' if g['ending'] else ''}{_sa}>{_badge}<span class="gname">{esc(g["name"])}</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i>{esc(" · ".join([g["genre"]] + g.get("genres2", [])))}{tags}{_pl}</span></li>')
+    w(f'<li class="{_cls}" style="--gc:{gcol(g["genre"])}" data-grp="{esc("|".join(_grps(g)))}" data-genre="{esc("|".join([g["genre"]] + g.get("genres2", [])))}" data-plat="{esc("|".join(_pgrps(g)))}" data-h10="{1 if g["h10"] else 0}"{' data-end="1"' if g['ending'] else ''}{_sa}>{_badge}<span class="gname">{esc(g["name"])}</span><span class="gmeta"><i class="gdot" aria-hidden="true" style="--gc:{gcol(g["genre"])}"></i><span>{" · ".join(_gg(x) for x in [g["genre"]] + g.get("genres2", []))}</span>{tags}{_pl}</span></li>')
 w('''</ul>
       <p class="gempty" id="gempty" hidden>이 조건에 맞는 게임이 없어요.</p>
       <button type="button" class="gmore" id="gmore" hidden data-click="플레이 내역 · 더 보기">더 보기</button>
