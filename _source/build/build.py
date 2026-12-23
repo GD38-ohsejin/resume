@@ -78,6 +78,7 @@ projects = [
        intent=['전투 — 입력이 부담스러운 플레이어도 기술 연계에 입문하도록, 커맨드 입력을 요구하는 부분과 짧은 시간 안에 커맨드를 입력해야 하는 부분을 원버튼으로 완화하고, 스킬에 긴 후딜을 두어 다음 기술로 캔슬하며 이어 갈 이유를 구조로 만듦',
                '전리품·진행 — 전리품이 전투 행동을 바꾸도록 수치형 대신 스킬 아이템을 주고, 추가 교전과 우회 중 어디까지 싸울지가 빌드와 보스 강화를 함께 바꾸게 함']),
   dict(no='03', team='흑막님 팀', game='흑막님 돌맞을 시간입니다', period='2026.05 – 2026.06', days='14일', detail='뱀서라이크 장르에 맞는 전투 요소 구현에 필요한 시스템 문서 작성',
+       shots=[('heukmak-fig-target.png', '기획 그림 · 타겟팅 방식'), ('heukmak-fig-shapes.png', '기획 그림 · 무기별 공격 모양'), ('heukmak-fig-dash.png', '기획 그림 · 이동속도별 대시')], figs=True,   # _source/make_heukmak_figs.py 로 그린 설명 그림
        intent=['전투 — 공격은 자동으로 나가게 하고 조작은 이동·대시·궁극기로 줄임. 근거리는 바라보는 방향, 원거리는 가까운 적을 노리게 해, 어디에 서서 어디를 볼지가 플레이어의 판단이 되도록 함',
                '성장 — 무기마다 근거리 · 일직선 · 양방향 · 범위형으로 공격 모양을 달리하고, 이동속도를 올리면 대시가 최대 3회까지 늘게 해, 성장이 화면과 조작에서 바로 느껴지도록 함']),
   dict(no='04', team='화이트로그 팀', game='화이트 로그', period='2026.04 – 2026.04', days='10일', detail='시나리오 원안을 작성하고, PM님이 잡은 스토리 진행 흐름에 맞춰 대화 흐름을 구성',
@@ -489,7 +490,7 @@ for p in projects:
           <h3 class="ptitle">{esc(p['game'])}</h3>
         </div>
       </div>
-      <div class="pdet{" with-shots" if p.get("shots") else ""}">{pshots(p)}{drows(p)}{pvbtn(p)}</div></div>
+      <div class="pdet{" with-shots" if p.get("shots") else ""}{" with-figs" if p.get("figs") else ""}">{pshots(p)}{drows(p)}{pvbtn(p)}</div></div>
     </article>''')
 w('''</div>
 </section>''')
@@ -843,6 +844,7 @@ a:hover,a:active{color:#1a3866}
 .proj.has-bg.is-on .pshots a{color:rgba(255,255,255,.72)}
 @media screen and (min-width:1200px){
 .proj.has-bg .pcard:has(.with-shots){max-width:none;align-self:stretch}
+.proj:not(.has-bg) .pcard:has(.with-shots){position:relative}
 .pdet.with-shots{--sw:min(calc(170px + 6.5vh),230px);max-width:none;padding-right:calc(var(--sw) + 36px)}
 .pdet.with-shots .drow{font-size:clamp(12px,1.45vh,13.5px);padding:clamp(5px,1vh,10px) 0;grid-template-columns:76px minmax(0,1fr)}
 .pdet.with-shots .drow-k{font-size:12px}
@@ -850,6 +852,9 @@ a:hover,a:active{color:#1a3866}
 .with-shots .pshots li,.with-shots .pshots a{display:flex;flex-direction:column;min-height:0;flex:1}
 .with-shots .pshots img{flex:1;min-height:0;height:0;aspect-ratio:auto}
 .with-shots .pshots{position:absolute;top:clamp(18px,3vh,32px);bottom:clamp(18px,3vh,32px);right:32px;grid-template-rows:repeat(3,minmax(0,1fr));width:var(--sw);margin:0;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.2vh,12px)}
+.proj:not(.has-bg) .with-shots .pshots{top:0;bottom:0;right:0}
+.pdet.with-figs{--sw:min(calc(180px + 12vh),300px)}
+.with-figs .pshots span{display:none}
 }
 @media (max-width:720px){.pshots{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pshots li:first-child{grid-column:1/-1}.pshots img{border-radius:6px}.pshots span{font-size:11px}}
 .pvico{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
