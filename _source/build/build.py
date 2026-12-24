@@ -33,7 +33,7 @@ def SV(n, color):
     return f"url('{u}') center / contain no-repeat"
 
 ACC = '#1f6b4e'
-profile = dict(name='오세진', role='전투 시스템 기획자', phone='010-5703-5406', email='gccx1903@naver.com', portfolio='포트폴리오')
+profile = dict(name='오세진', role='전투 시스템 기획자', phone='010-8831-1903', email='gccx1903@naver.com', portfolio='포트폴리오')
 mailto = f"mailto:{profile['email']}"
 DRIVE = 'https://drive.google.com/drive/folders/1CHsS_aN1KsW5pksvAhXzX_cLN66UHsDw?usp=drive_link'
 nav = [('경험', '#experience'), ('플레이 내역', '#play'), ('프로젝트', '#projects-sec'), ('자기소개', '#about-sec')]
