@@ -25,7 +25,7 @@ def SV(n, color):
 
 ACC = '#1f6b4e'
 DRIVE = 'https://drive.google.com/drive/folders/1CHsS_aN1KsW5pksvAhXzX_cLN66UHsDw?usp=drive_link'
-profile = dict(name='오세진', role='전투 시스템 기획자', phone='010-5703-5406', email='gccx1903@naver.com',
+profile = dict(name='오세진', role='전투 시스템 기획자', phone='010-8831-1903', email='gccx1903@naver.com',
                birth='1992. 01. 28 (만 34세)', address='서울 관악구', portfolio='포트폴리오')
 facts = [('생년월일', [profile['birth']]), ('주소', [profile['address']]),
          ('학력', ['2017 연성대학교 졸업 · 컴퓨터소프트웨어과', '2010 영락고등학교 졸업 · 문과']), ('병역', ['군필'])]
